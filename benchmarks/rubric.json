@@ -1,0 +1,21 @@
+{
+  "scale": "0-3",
+  "criteria": [
+    "semantic_fidelity",
+    "persian_naturalness",
+    "character_voice",
+    "cultural_preservation",
+    "context_understanding",
+    "japanese_discrepancy_detection"
+  ],
+  "machine_metrics": [
+    "schema_validity",
+    "json_parse_success",
+    "latency_p50",
+    "latency_p95",
+    "tokens_per_second",
+    "human_edit_count",
+    "api_cost"
+  ],
+  "winner_rule": "No model is a winner until two reviewers score the fixed dataset and correction rate is acceptable."
+}

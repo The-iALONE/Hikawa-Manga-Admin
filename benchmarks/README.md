@@ -1,0 +1,127 @@
+# Phase 0 Benchmarks
+
+این پوشه benchmark harness اولیه‌ی فاز صفر است. دیتاست فعلی synthetic و permission-safe است و هیچ دیتای واقعی با copyright ندارد.
+
+## Setup
+
+```powershell
+cd "f:\i ALONE\Projects\Hikawa-Manga-Admin"
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -e .
+```
+
+For the selected OCR POC on Windows, install CPU-only PyTorch first (the GTX 1650 has limited VRAM and is used by local Qwen), then the optional engines:
+
+```powershell
+.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python.exe -m pip install -e ".[ocr]"
+```
+
+EasyOCR downloads language models on first initialization; Manga OCR downloads an approximately 400 MB model on first use.
+The OCR POC uses CPU-only inference and synthetic English/Japanese speech-bubble crops. With `--limit-per-language 40`, it renders 275 samples (40 English and 15 Japanese base texts across five variants: clean, small-font, low-contrast, rotated, and blurred). English is intentionally the larger benchmark, while Japanese remains in scope. This is still a synthetic POC, not a representative manga OCR score. On this Windows machine, set `HF_HUB_DISABLE_XET=1` before the command because Application Control blocks the optional `hf_xet` DLL; the standard Hub downloader works.
+
+Latest baseline run: EasyOCR English achieved 58/200 exact matches (mean CER 0.0505, WER 0.2214); EasyOCR Japanese achieved 40/75 (CER 0.0838); Manga OCR Japanese achieved 8/75 (CER 0.4169). The expanded text includes punctuation, numbers, contractions, and ellipses; scores on the original 20 English and 3 Japanese base texts were unchanged.
+
+The selected packages are [EasyOCR 1.7.2](https://pypi.org/project/easyocr/1.7.2/) and [Manga OCR 0.1.16](https://pypi.org/project/manga-ocr/0.1.16/). Both projects report Apache-2.0; verify model-weight terms separately before production use.
+
+## Comparing OCR engines
+
+The comparison harness can run EasyOCR and PaddleOCR for English and Japanese, docTR for English, and Manga OCR for Japanese. The newly added engines are optional and pinned to the versions below. Use a separate environment so their framework dependencies cannot disturb the existing Qwen/OCR environment:
+
+```powershell
+py -3.12 -m venv .venv-ocr-compare
+.\.venv-ocr-compare\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.\.venv-ocr-compare\Scripts\python.exe -m pip install -e ".[ocr,ocr-paddle,ocr-doctr]"
+```
+
+Pinned comparison packages: PaddleOCR 3.8.0 with PaddlePaddle CPU 3.2.0, and docTR 1.2.0. PaddleOCR's current pipeline includes English and Japanese; docTR is only scored for English in this benchmark. First use may download model weights. On this Windows machine, set `HF_HUB_DISABLE_XET=1` before running if model downloads are blocked by Application Control.
+
+On the current Windows host, PaddleOCR 3.8.0 import is blocked when `pandas._libs.testing` loads by Windows Application Control; do not disable or work around the policy. docTR 1.2.0 initially hit a similar `h5py.h5f` load denial, but a subsequent run succeeded. The full comparison includes docTR; PaddleOCR remains unavailable unless an approved runtime/package route is provided.
+
+On the same 200 synthetic English crops, docTR achieved 170/200 exact matches (CER 0.0587, WER 0.0939; 1.192 s/crop), while EasyOCR achieved 58/200 (CER 0.0505, WER 0.2214; 0.810 s/crop). docTR was stronger on exact match and WER, but its rotated-variant CER was 0.2547. On Japanese, EasyOCR scored 40/75 and Manga OCR 8/75; docTR was not evaluated. See [the standalone results note](OCR_BENCHMARK_RESULTS.md) and raw [engine comparison report](../reports/ocr-engine-comparison.json).
+
+Run the same synthetic benchmark set through the selected engines:
+
+```powershell
+$env:HF_HUB_DISABLE_XET='1'
+.\.venv-ocr-compare\Scripts\hikawa-p0.exe ocr-compare `
+  --engines easyocr doctr manga-ocr `
+  --limit-per-language 40 `
+  --output reports\ocr-engine-comparison.json
+```
+
+The report contains per-crop predictions, exact matches, CER/WER where applicable, confidence when exposed by an engine, and inference time. The two pages in `Manga-test-dep` are test-only qualitative inputs: they are not read by this command, added to the synthetic dataset, or included in benchmark reports.
+
+PaddleOCR remains available as an explicit `--engines paddleocr` option for environments where its dependencies are approved and executable. It is not in the default engine list on this Windows host because Application Control currently blocks a required pandas DLL.
+
+## Page-region and reading-order benchmark
+
+`region-benchmark` turns the existing 55 English/Japanese text samples into 10 synthetic multi-region pages. It measures bubble-box and text-box precision/recall/F1 at IoU 0.5, false merges, and exact page reading order. Reading layouts cover English left-to-right, Japanese right-to-left horizontal, and Japanese vertical right-to-left. The annotated reading mode is supplied to the order evaluator; automatic writing-direction classification is not measured.
+
+The default color-connected-components baseline is a harness sanity check, not a manga detector. To also run EasyOCR's full-page text detector (without OCR recognition), first install the `ocr` extra and run:
+
+```powershell
+.\.venv\Scripts\hikawa-p0.exe region-benchmark `
+  --limit-per-language 40 `
+  --easyocr `
+  --output reports\region-benchmark.json
+```
+
+Current synthetic result: 55/55 bubble boxes and 55/55 text blocks matched by the simple high-contrast baseline, with exact order on 10/10 pages. EasyOCR line detection matched 89/111 annotated text lines overall (precision 0.7008, recall 0.8018, F1 0.7479; 38 false positives and 22 misses). English scored precision 0.8316 / recall 0.9405 / F1 0.8827; Japanese scored 0.3125 / 0.3704 / 0.3390, showing a clear weakness on the synthetic vertical/Japanese layouts. Mean EasyOCR detection time was 2.539 seconds per page on CPU, excluding model initialization.
+
+These synthetic results are not representative of real pages: bubble fills and outlines are deliberately separable, the reading mode is known, and SFX, panel segmentation, overlaps, effects, and real manga are not covered. Comic Text Detector was not run: its [repository identifies GPL-3.0](https://github.com/dmMaze/comic-text-detector), and its separately distributed pretrained checkpoint needs its own license/provenance review before adoption. The two pages in `Manga-test-dep` remain excluded from this formal dataset and report. See the raw [region benchmark report](../reports/region-benchmark.json) and generated previews under `reports/region-benchmark/images/`.
+
+## Commands
+
+```powershell
+.venv\Scripts\hikawa-p0 environment
+.venv\Scripts\hikawa-p0 validate-dataset
+.venv\Scripts\hikawa-p0 cost --input 2 --output 10
+.venv\Scripts\hikawa-p0 image-poc --output reports\persian-render-poc.png
+$env:HF_HUB_DISABLE_XET='1'
+.venv\Scripts\hikawa-p0 ocr-poc --limit-per-language 40
+.venv-ocr-compare\Scripts\hikawa-p0.exe ocr-compare --limit-per-language 40
+.\.venv\Scripts\hikawa-p0.exe region-benchmark --limit-per-language 40 --easyocr
+.venv\Scripts\hikawa-p0 smoke --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --output reports/qwen-smoke.json
+.venv\Scripts\hikawa-p0 benchmark --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --limit 5 --strategy both
+```
+
+## Run the verified Qwen GGUF with llama.cpp
+
+The model file is expected at:
+
+```text
+C:\Users\i ALONE\Downloads\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf
+```
+
+The harness owner installs the official Windows CUDA 12.4 llama.cpp release under `D:\Hikawa-P0\llama.cpp`. Once `llama-server.exe` is present, start an initial conservative local server:
+
+```powershell
+D:\Hikawa-P0\llama.cpp\llama-server.exe `
+  -m "C:\Users\i ALONE\Downloads\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf" `
+  -ngl 0 -c 4096 -fa on -np 1 `
+  --spec-type draft-mtp --spec-draft-n-max 2 `
+  --reasoning off --no-reasoning-preserve -n 1024 `
+  --host 127.0.0.1 --port 8080
+```
+
+Use `-ngl 0` for the CPU/MTP baseline on this 4GB GTX 1650. Explicitly offloading 5 layers to CUDA0 was much slower on this machine (0.61 prompt tokens/s), so GPU layer tuning should be a separate experiment. The harness binds to loopback; do not expose this model server to a public network.
+Smoke requests default to `max_tokens=384`; benchmark requests default to `max_tokens=1024` because the one-call strategy returns three candidates. The server's `-n 1024` is a second guard against unbounded generation.
+
+After the server reports ready, open another PowerShell and run:
+
+```powershell
+.venv\Scripts\hikawa-p0 benchmark `
+  --base-url http://127.0.0.1:8080/v1 `
+  --model Qwen3.6-35B-A3B-UD-Q2_K_XL `
+  --max-tokens 1024 `
+  --limit 5 `
+  --strategy both `
+  --output reports/qwen-local-benchmark.json
+```
+
+The benchmark runs the same dialogue set using one structured call and three individual calls, validates the outputs, records latency/provider token usage and writes per-example responses. Human quality scoring remains a separate step; the reference translations are not sent to the model.
+
+`image-poc` checks exact preservation outside a synthetic approved mask and renders a Persian RAQM-vs-basic comparison when the installed Pillow build supports libraqm. On Windows builds without libraqm, it reports the rendering blocker without producing a misleading image; Pango comparison remains pending until a Pango runtime is available.
+
+Cloud-compatible endpoints can use `--api-key-env`; API keys are read from environment variables, never stored in frontend or source.

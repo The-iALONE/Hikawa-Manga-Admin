@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hikawa-phase0"
+version = "0.1.0"
+description = "Phase 0 benchmark harness for Hikawa Manga Admin"
+requires-python = ">=3.12"
+dependencies = ["Pillow>=11.0.0"]
+
+[project.optional-dependencies]
+ocr = [
+    "easyocr==1.7.2",
+    "manga-ocr==0.1.16",
+]
+ocr-paddle = [
+    "paddleocr==3.8.0",
+    "paddlepaddle==3.2.0",
+]
+ocr-doctr = [
+    "python-doctr==1.2.0",
+]
+
+[project.scripts]
+hikawa-p0 = "hikawa_p0.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

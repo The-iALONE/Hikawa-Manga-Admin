@@ -1,0 +1,405 @@
+import argparse
+import json
+import platform
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .benchmark import run_benchmark, write_report
+from .cost import CostEstimate
+from .dataset import load_dialogues
+from .image_poc import run_image_poc
+from .ocr_compare import (
+    OcrEngineUnavailableError,
+    run_ocr_comparison,
+    write_ocr_comparison_report,
+)
+from .ocr_poc import run_ocr_poc
+from .provider import OpenAICompatibleProvider
+from .region_benchmark import run_region_benchmark, write_region_benchmark_report
+from .schema import validate_candidate
+
+
+ROOT = Path(__file__).resolve().parents[2]
+DATASET = ROOT / "benchmarks" / "data" / "dialogues.jsonl"
+
+
+def nvidia_gpu_summary() -> dict[str, str]:
+    nvidia_smi = shutil.which("nvidia-smi")
+    if not nvidia_smi:
+        return {"available": "false"}
+    result = subprocess.run(
+        [
+            nvidia_smi,
+            "--query-gpu=name,memory.total,driver_version",
+            "--format=csv,noheader",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        return {"available": "unknown", "error": result.stderr.strip()}
+    return {"available": "true", "summary": result.stdout.strip()}
+
+
+def command_validate(args: argparse.Namespace) -> int:
+    records = load_dialogues(args.dataset)
+    print(json.dumps({
+        "valid": True,
+        "record_count": len(records),
+        "dataset": str(args.dataset),
+        "categories": sorted({record["category"] for record in records}),
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_cost(args: argparse.Namespace) -> int:
+    one_call = CostEstimate("one_structured_call", 650, 900, args.input, args.output)
+    three_calls = CostEstimate("three_separate_calls", 1350, 900, args.input, args.output)
+    table = {}
+    for estimate in (one_call, three_calls):
+        table[estimate.approach] = {
+            str(count): round(estimate.cost(count), 6)
+            for count in (100, 1_000, 10_000)
+        }
+    print(json.dumps(table, indent=2))
+    return 0
+
+
+def command_smoke(args: argparse.Namespace) -> int:
+    records = load_dialogues(args.dataset)
+    provider = OpenAICompatibleProvider(
+        base_url=args.base_url,
+        model=args.model,
+        api_key_env=args.api_key_env,
+        timeout_seconds=args.timeout,
+        max_tokens=args.max_tokens,
+    )
+    candidate_type = args.candidate_type
+    record = records[0]
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Return exactly one valid JSON object for a Persian manga dialogue "
+                "translation. Preserve traceability and do not return markdown. "
+                "semantic_notes, cultural_notes, character_voice_notes, and "
+                "uncertainties must each be arrays of strings, even if empty; "
+                "never return a string for these fields."
+            ),
+        },
+        {
+            "role": "user",
+            "content": json.dumps(
+                {
+                    "candidate_type": candidate_type,
+                    "source_english": record["source_english"],
+                    "character": record["character"],
+                    "required_json": {
+                        "candidate_type": candidate_type,
+                        "source_english": "string",
+                        "persian": "string",
+                        "semantic_notes": ["string"],
+                        "cultural_notes": ["string"],
+                        "character_voice_notes": ["string"],
+                        "uncertainties": ["string"],
+                    },
+                },
+                ensure_ascii=False,
+            ),
+        },
+    ]
+    result = provider.complete_json(messages)
+    valid, errors = validate_candidate(result.payload)
+    report = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "platform": platform.platform(),
+        "gpu": nvidia_gpu_summary(),
+        "provider": {"base_url": args.base_url, "model": args.model},
+        "dataset_record": record["id"],
+        "elapsed_seconds": round(result.elapsed_seconds, 3),
+        "usage": result.usage,
+        "schema_valid": valid,
+        "schema_errors": errors,
+        "payload": result.payload,
+    }
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if valid else 2
+
+
+def command_benchmark(args: argparse.Namespace) -> int:
+    provider = OpenAICompatibleProvider(
+        base_url=args.base_url,
+        model=args.model,
+        api_key_env=args.api_key_env,
+        timeout_seconds=args.timeout,
+        max_tokens=args.max_tokens,
+    )
+    report = run_benchmark(
+        provider=provider,
+        dataset=args.dataset,
+        limit=args.limit,
+        strategy=args.strategy,
+    )
+    report["environment"]["gpu"] = nvidia_gpu_summary()
+    write_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "record_count": report["record_count"],
+        "strategies": {
+            name: {key: value for key, value in summary.items() if key != "entries"}
+            for name, summary in report["strategies"].items()
+        },
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_environment(args: argparse.Namespace) -> int:
+    report = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "gpu": nvidia_gpu_summary(),
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_image_poc(args: argparse.Namespace) -> int:
+    report = run_image_poc(args.output, args.font)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["raqm_available"] and report["pixel_preservation"]["passed"] else 2
+
+
+def command_ocr_poc(args: argparse.Namespace) -> int:
+    print(
+        "Running synthetic OCR samples on CPU; first use may download model weights.",
+        flush=True,
+    )
+    report = run_ocr_poc(
+        dataset=args.dataset,
+        image_directory=args.image_directory,
+        limit_per_language=args.limit_per_language,
+    )
+    write_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "sample_count": report["sample_count"],
+        "engines": report["engines"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_ocr_compare(args: argparse.Namespace) -> int:
+    print(
+        "Running selected OCR engines on synthetic English/Japanese samples; "
+        "first use may download model weights.",
+        flush=True,
+    )
+    try:
+        report = run_ocr_comparison(
+            dataset=args.dataset,
+            image_directory=args.image_directory,
+            limit_per_language=args.limit_per_language,
+            engine_names=args.engines,
+        )
+    except OcrEngineUnavailableError as exc:
+        print(f"OCR engine unavailable: {exc}", file=sys.stderr)
+        return 2
+    write_ocr_comparison_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "sample_count": report["sample_count"],
+        "engines": report["engines"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_region_benchmark(args: argparse.Namespace) -> int:
+    print(
+        "Rendering synthetic multi-region pages and evaluating the segmentation baseline.",
+        flush=True,
+    )
+    report = run_region_benchmark(
+        dataset=args.dataset,
+        image_directory=args.image_directory,
+        limit_per_language=args.limit_per_language,
+        iou_threshold=args.iou_threshold,
+        include_easyocr=args.easyocr,
+    )
+    write_region_benchmark_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "record_count": report["record_count"],
+        "page_count": report["page_count"],
+        "summary": report["summary"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="hikawa-p0")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    validate = sub.add_parser("validate-dataset")
+    validate.add_argument("--dataset", type=Path, default=DATASET)
+    validate.set_defaults(handler=command_validate)
+
+    cost = sub.add_parser("cost")
+    cost.add_argument("--input", type=float, default=2.0)
+    cost.add_argument("--output", type=float, default=10.0)
+    cost.set_defaults(handler=command_cost)
+
+    environment = sub.add_parser("environment")
+    environment.set_defaults(handler=command_environment)
+
+    image_poc = sub.add_parser("image-poc")
+    image_poc.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "persian-render-poc.png",
+    )
+    image_poc.add_argument(
+        "--font",
+        type=Path,
+        default=Path(r"C:\Windows\Fonts\tahoma.ttf"),
+    )
+    image_poc.set_defaults(handler=command_image_poc)
+
+    ocr_poc = sub.add_parser("ocr-poc")
+    ocr_poc.add_argument(
+        "--dataset",
+        type=Path,
+        default=ROOT / "benchmarks" / "data" / "ocr_regions.jsonl",
+    )
+    ocr_poc.add_argument(
+        "--image-directory",
+        type=Path,
+        default=ROOT / "reports" / "ocr-poc" / "images",
+    )
+    ocr_poc.add_argument(
+        "--limit-per-language",
+        type=int,
+        default=1,
+        help="number of base phrases per language; each is rendered in five variants",
+    )
+    ocr_poc.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "ocr-poc.json",
+    )
+    ocr_poc.set_defaults(handler=command_ocr_poc)
+
+    ocr_compare = sub.add_parser("ocr-compare")
+    ocr_compare.add_argument(
+        "--dataset",
+        type=Path,
+        default=ROOT / "benchmarks" / "data" / "ocr_regions.jsonl",
+    )
+    ocr_compare.add_argument(
+        "--image-directory",
+        type=Path,
+        default=ROOT / "reports" / "ocr-compare" / "images",
+    )
+    ocr_compare.add_argument(
+        "--limit-per-language",
+        type=int,
+        default=40,
+        help="maximum number of base phrases per language",
+    )
+    ocr_compare.add_argument(
+        "--engines",
+        nargs="+",
+        choices=("easyocr", "paddleocr", "doctr", "manga-ocr"),
+        default=["easyocr", "doctr", "manga-ocr"],
+    )
+    ocr_compare.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "ocr-engine-comparison.json",
+    )
+    ocr_compare.set_defaults(handler=command_ocr_compare)
+
+    region_benchmark = sub.add_parser("region-benchmark")
+    region_benchmark.add_argument(
+        "--dataset",
+        type=Path,
+        default=ROOT / "benchmarks" / "data" / "ocr_regions.jsonl",
+    )
+    region_benchmark.add_argument(
+        "--image-directory",
+        type=Path,
+        default=ROOT / "reports" / "region-benchmark" / "images",
+    )
+    region_benchmark.add_argument(
+        "--limit-per-language",
+        type=int,
+        default=40,
+        help="maximum number of English and Japanese source texts to render",
+    )
+    region_benchmark.add_argument(
+        "--iou-threshold",
+        type=float,
+        default=0.5,
+        help="minimum box IoU for a detection to count as a match",
+    )
+    region_benchmark.add_argument(
+        "--easyocr",
+        action="store_true",
+        help="also evaluate EasyOCR text-line detection (requires the ocr extra)",
+    )
+    region_benchmark.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "region-benchmark.json",
+    )
+    region_benchmark.set_defaults(handler=command_region_benchmark)
+
+    smoke = sub.add_parser("smoke")
+    smoke.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
+    smoke.add_argument("--model", default="qwen3.6")
+    smoke.add_argument("--api-key-env", default="")
+    smoke.add_argument("--timeout", type=int, default=120)
+    smoke.add_argument("--max-tokens", type=int, default=384)
+    smoke.add_argument("--candidate-type", default="faithful")
+    smoke.add_argument("--dataset", type=Path, default=DATASET)
+    smoke.add_argument("--output", type=Path)
+    smoke.set_defaults(handler=command_smoke)
+
+    benchmark = sub.add_parser("benchmark")
+    benchmark.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
+    benchmark.add_argument("--model", default="Qwen3.6-35B-A3B-UD-Q2_K_XL")
+    benchmark.add_argument("--api-key-env", default="")
+    benchmark.add_argument("--timeout", type=int, default=180)
+    benchmark.add_argument("--max-tokens", type=int, default=1024)
+    benchmark.add_argument("--dataset", type=Path, default=DATASET)
+    benchmark.add_argument("--limit", type=int, default=5)
+    benchmark.add_argument(
+        "--strategy",
+        choices=("both", "one_call", "three_calls"),
+        default="both",
+    )
+    benchmark.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "qwen-local-benchmark.json",
+    )
+    benchmark.set_defaults(handler=command_benchmark)
+
+    return parser
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    args = build_parser().parse_args()
+    raise SystemExit(args.handler(args))
