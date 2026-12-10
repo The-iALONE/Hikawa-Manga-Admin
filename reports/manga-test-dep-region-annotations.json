@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "purpose": "Local exploratory annotations for page-region and reading-order evaluation",
+  "annotation_status": "provisional_unreviewed",
+  "scope": {
+    "image_count": 2,
+    "source_set": "Manga-test-dep",
+    "formal_benchmark": false,
+    "source_images_included": false,
+    "source_image_note": "The original test images remain excluded from the repository; evaluation can be reproduced only by supplying those local inputs.",
+    "geometry": "Axis-aligned xyxy pixel coordinates; right and bottom edges are exclusive",
+    "text_transcription_included": false,
+    "reading_order_basis": "Visual estimate for a right-to-left manga page; dialogue and narration only",
+    "limitations": [
+      "Only two local test pages are annotated.",
+      "Boxes were visually estimated and have not received an independent human review.",
+      "Bubble outlines and sound-effect extents are approximate; polygons are not annotated.",
+      "Reading order is provisional; titles, sound effects, and punctuation-only marks are excluded from the numbered dialogue/narration sequence."
+    ]
+  },
+  "class_definitions": {
+    "dialogue": "Text inside a speech balloon, including thought or reaction text.",
+    "narration": "Narrative text not enclosed in a speech balloon.",
+    "title": "Chapter or page title text.",
+    "character_caption": "Character-identification caption.",
+    "sound_effect": "Onomatopoeia or other stylized sound text.",
+    "punctuation_only": "A standalone punctuation mark or punctuation sequence without adjacent words."
+  },
+  "images": [
+    {
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "width": 1350,
+      "height": 1920,
+      "horizontal_text_direction": "left_to_right",
+      "page_reading_direction": "right_to_left",
+      "reading_order_confidence": "low",
+      "bubbles": [
+        {
+          "id": "p1-b01",
+          "bbox": [56, 128, 405, 626],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p1-b02",
+          "bbox": [1093, 753, 1227, 1024],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p1-b03",
+          "bbox": [892, 852, 1101, 1172],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p1-b04",
+          "bbox": [78, 766, 307, 1105],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p1-b05",
+          "bbox": [198, 1196, 365, 1435],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p1-b06",
+          "bbox": [385, 1495, 727, 1905],
+          "kind": "emphasis_balloon",
+          "confidence": "low"
+        },
+        {
+          "id": "p1-b07",
+          "bbox": [866, 1686, 1206, 1796],
+          "kind": "caption_box",
+          "confidence": "medium"
+        }
+      ],
+      "text_regions": [
+        {
+          "id": "p1-r01",
+          "bbox": [969, 146, 1193, 399],
+          "kind": "narration",
+          "panel_index": 1,
+          "reading_order_index": 1,
+          "bubble_id": null
+        },
+        {
+          "id": "p1-r02",
+          "bbox": [106, 264, 359, 485],
+          "kind": "dialogue",
+          "panel_index": 1,
+          "reading_order_index": 2,
+          "bubble_id": "p1-b01"
+        },
+        {
+          "id": "p1-r03",
+          "bbox": [897, 566, 1223, 630],
+          "kind": "title",
+          "panel_index": 1,
+          "reading_order_index": null,
+          "bubble_id": null
+        },
+        {
+          "id": "p1-r04",
+          "bbox": [746, 707, 803, 739],
+          "kind": "sound_effect",
+          "script": "Japanese",
+          "panel_index": 2,
+          "reading_order_index": null,
+          "bubble_id": null,
+          "easyocr_raw_detection_bbox": [746, 707, 803, 739]
+        },
+        {
+          "id": "p1-r05",
+          "bbox": [1102, 834, 1208, 957],
+          "kind": "dialogue",
+          "panel_index": 2,
+          "reading_order_index": 3,
+          "bubble_id": "p1-b02"
+        },
+        {
+          "id": "p1-r06",
+          "bbox": [926, 898, 1066, 1114],
+          "kind": "dialogue",
+          "panel_index": 2,
+          "reading_order_index": 4,
+          "bubble_id": "p1-b03"
+        },
+        {
+          "id": "p1-r07",
+          "bbox": [140, 819, 238, 1003],
+          "kind": "dialogue",
+          "panel_index": 2,
+          "reading_order_index": 5,
+          "bubble_id": "p1-b04",
+          "contains_special_mark_ids": ["p1-m01"]
+        },
+        {
+          "id": "p1-r08",
+          "bbox": [1073, 1243, 1213, 1530],
+          "kind": "narration",
+          "panel_index": 3,
+          "reading_order_index": 6,
+          "bubble_id": null
+        },
+        {
+          "id": "p1-r09",
+          "bbox": [229, 1267, 339, 1355],
+          "kind": "dialogue",
+          "panel_index": 3,
+          "reading_order_index": 7,
+          "bubble_id": "p1-b05"
+        },
+        {
+          "id": "p1-r10",
+          "bbox": [440, 1584, 646, 1834],
+          "kind": "dialogue",
+          "panel_index": 3,
+          "reading_order_index": 8,
+          "bubble_id": "p1-b06"
+        },
+        {
+          "id": "p1-r11",
+          "bbox": [895, 1707, 1172, 1781],
+          "kind": "character_caption",
+          "panel_index": 3,
+          "reading_order_index": null,
+          "bubble_id": "p1-b07"
+        }
+      ],
+      "special_marks": [
+        {
+          "id": "p1-m01",
+          "bbox": [194, 1008, 211, 1056],
+          "kind": "punctuation_only",
+          "mark": "vertical_ellipsis",
+          "parent_region_id": "p1-r07",
+          "easyocr_assessment": "The nearest raw detection extends only to y=1010 and does not localize the full three-dot mark.",
+          "nearest_easyocr_raw_detection_bbox": [140, 878, 238, 1010]
+        }
+      ]
+    },
+    {
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "width": 1350,
+      "height": 1920,
+      "horizontal_text_direction": "left_to_right",
+      "page_reading_direction": "right_to_left",
+      "reading_order_confidence": "low",
+      "bubbles": [
+        {
+          "id": "p2-b01",
+          "bbox": [957, 69, 1293, 587],
+          "kind": "speech_balloon",
+          "confidence": "medium"
+        },
+        {
+          "id": "p2-b02",
+          "bbox": [104, 1337, 526, 1920],
+          "kind": "speech_balloon",
+          "confidence": "low"
+        },
+        {
+          "id": "p2-b03",
+          "bbox": [69, 704, 291, 1113],
+          "kind": "punctuation_balloon",
+          "confidence": "medium"
+        }
+      ],
+      "text_regions": [
+        {
+          "id": "p2-r01",
+          "bbox": [1002, 186, 1264, 452],
+          "kind": "dialogue",
+          "panel_index": 1,
+          "reading_order_index": 1,
+          "bubble_id": "p2-b01"
+        },
+        {
+          "id": "p2-r02",
+          "bbox": [148, 1388, 414, 1842],
+          "kind": "dialogue",
+          "panel_index": 2,
+          "reading_order_index": 2,
+          "bubble_id": "p2-b02"
+        },
+        {
+          "id": "p2-r03",
+          "bbox": [430, 1755, 800, 1920],
+          "kind": "sound_effect",
+          "script": "Japanese",
+          "panel_index": 2,
+          "reading_order_index": null,
+          "bubble_id": null,
+          "truncated_at_page_edge": true
+        }
+      ],
+      "special_marks": [
+        {
+          "id": "p2-m01",
+          "bbox": [151, 743, 208, 1007],
+          "kind": "punctuation_only",
+          "mark": "exclamation_mark",
+          "parent_region_id": null,
+          "bubble_id": "p2-b03",
+          "easyocr_assessment": "No raw EasyOCR text-line detection overlaps this mark."
+        }
+      ]
+    }
+  ]
+}
