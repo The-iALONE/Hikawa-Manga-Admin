@@ -1325,18 +1325,18 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 
 **Goal:** انکار ریسک‌های core قبل از coding production.
 
-**Progress snapshot (2026-12-08):**
+**Progress snapshot (2026-12-10):**
 
 | آزمایش | نتیجه‌ی فعلی | محدودیت |
 |---|---|---|
 | Local Qwen3.6 UD-Q2_K_XL | smoke با JSON معتبر؛ CPU/MTP حدود 8.2 completion tokens/s | فقط 1 synthetic dialogue در مقایسه‌ی strategyها؛ امتیاز انسانی انجام نشده |
 | One call vs three calls | هر دو strategy برای 1 رکورد schema-valid؛ 111.4s در برابر 78.2s | نتیجه برای انتخاب provider کافی نیست؛ خروجی‌ها حجم متفاوت دارند |
 | English/Japanese OCR | docTR انگلیسی: 170/200 exact، CER برابر 0.0587 و WER برابر 0.0939؛ EasyOCR انگلیسی: 58/200 exact، CER برابر 0.0505 و WER برابر 0.2214؛ EasyOCR ژاپنی: 40/75 exact و CER برابر 0.0838؛ Manga OCR ژاپنی: 8/75 exact و CER برابر 0.4169 | CPU؛ 40 متن پایه‌ی انگلیسی و 15 متن ژاپنی با 5 variant؛ تک‌خطی/افقی و synthetic، نتیجه برای انتخاب production کافی نیست. docTR روی ژاپنی ارزیابی نشد؛ PaddleOCR به‌علت Windows Application Control هنگام import اجرا نشد |
-| Page regions / reading order | 55 region روی 10 صفحه‌ی synthetic؛ EasyOCR line detection انگلیسی: P/R/F1 برابر 0.8316/0.9405/0.8827؛ ژاپنی: 0.3125/0.3704/0.3390؛ ترتیب دقیق 10/10 صفحه با writing mode معلوم | high-contrast synthetic؛ reading mode از annotation می‌آید؛ baseline حباب‌ها color-connected-components است؛ داده‌ی واقعی، SFX، panel segmentation و تشخیص خودکار جهت هنوز ارزیابی نشده‌اند |
+| Page regions / reading order | 55 region روی 10 صفحه‌ی synthetic؛ grouping مکانی EasyOCR: precision 0.9643، recall 0.9818، F1 0.9730؛ English 40/40 و Japanese 14/15؛ reading order دقیق 2/10 (pairwise 0.78). Grouping متکی به bubble components: F1 برابر 0.9818 و order دقیق 9/10 (pairwise 1.0) | هر دو نتیجه synthetic هستند؛ روش دوم از bubbleهای high-contrast کمک می‌گیرد و upper-bound مقایسه است، نه detector مستقل. reading mode از annotation می‌آید؛ صفحه‌ی واقعی، SFX، panel segmentation و تشخیص خودکار جهت هنوز ارزیابی نشده‌اند |
 | Cleaning pixel invariant | 0 تغییر از 432 پیکسل خارج mask؛ 144 پیکسل داخل mask تغییر کرد | تست synthetic؛ هنوز inpainting یا manga artwork ارزیابی نشده |
 | Persian shaping | Pillow 13 نصب است، اما wheel موجود RAQM ندارد؛ `pango-view` هم در PATH پیدا نشد | مقایسه‌ی Pango/RAQM هنوز اجرا نشده و rendering نهایی تأیید نیست |
 
-OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga OCR 0.1.16 با PyTorch CPU؛ مدل ژاپنی حدود 424 MiB در cache دارد. دیتاست فعلی 15 گفت‌وگوی ترجمه و 55 متن پایه‌ی OCR (40 انگلیسی، 15 ژاپنی) دارد که با پنج حالت تصویری به 275 crop تبدیل شده‌اند. اجرای baseline شامل 350 inference و مقایسه‌ی EasyOCR/docTR/Manga OCR شامل 550 inference بوده است. مجموعه‌ی گسترش‌یافته شامل نشانه‌گذاری و قالب‌های متنی متنوع‌تری است، اما همچنان synthetic است؛ نتایج OCR تک‌خطی/افقی و نتایج ناحیه‌ی صفحه‌ی فعلی برای انتخاب production یا go/no-go کافی نیستند. گزارش OCR در `benchmarks/OCR_BENCHMARK_RESULTS.md` و گزارش region/order در `reports/region-benchmark.json`.
+OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga OCR 0.1.16 با PyTorch CPU؛ مدل ژاپنی حدود 424 MiB در cache دارد. دیتاست فعلی 15 گفت‌وگوی ترجمه و 55 متن پایه‌ی OCR (40 انگلیسی، 15 ژاپنی) دارد که با پنج حالت تصویری به 275 crop تبدیل شده‌اند. اجرای baseline شامل 350 inference و مقایسه‌ی EasyOCR/docTR/Manga OCR شامل 550 inference بوده است. مجموعه‌ی گسترش‌یافته شامل نشانه‌گذاری و قالب‌های متنی متنوع‌تری است، اما همچنان synthetic است؛ نتایج OCR تک‌خطی/افقی و نتایج ناحیه‌ی صفحه‌ی فعلی برای انتخاب production یا go/no-go کافی نیستند. دو صفحه‌ی `Manga-test-dep` جداگانه فقط برای مشاهده‌ی کیفی بررسی شده‌اند و ground truth ندارند؛ در dataset یا امتیاز رسمی وارد نشده‌اند. گزارش OCR در `benchmarks/OCR_BENCHMARK_RESULTS.md` و گزارش region/order در `reports/region-benchmark.json`.
 
 **Features:**
 - synthetic dataset

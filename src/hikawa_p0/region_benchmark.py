@@ -420,6 +420,176 @@ def _detect_easyocr_text_lines(
     return boxes
 
 
+def _interval_gap(
+    first_start: int,
+    first_end: int,
+    second_start: int,
+    second_end: int,
+) -> int:
+    if first_end < second_start:
+        return second_start - first_end
+    if second_end < first_start:
+        return first_start - second_end
+    return 0
+
+
+def _group_text_lines(
+    boxes: list[tuple[int, int, int, int]],
+    mode: str,
+) -> list[tuple[int, int, int, int]]:
+    parents = list(range(len(boxes)))
+
+    def find(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def union(first: int, second: int) -> None:
+        first_root = find(first)
+        second_root = find(second)
+        if first_root != second_root:
+            parents[second_root] = first_root
+
+    for first_index, first in enumerate(boxes):
+        first_width = first[2] - first[0]
+        first_height = first[3] - first[1]
+        for second_index in range(first_index + 1, len(boxes)):
+            second = boxes[second_index]
+            second_width = second[2] - second[0]
+            second_height = second[3] - second[1]
+            horizontal_gap = _interval_gap(
+                first[0],
+                first[2],
+                second[0],
+                second[2],
+            )
+            vertical_gap = _interval_gap(
+                first[1],
+                first[3],
+                second[1],
+                second[3],
+            )
+            if mode.startswith("horizontal_"):
+                line_height = max(first_height, second_height)
+                horizontal_overlap = max(
+                    0,
+                    min(first[2], second[2]) - max(first[0], second[0]),
+                )
+                overlap_ratio = horizontal_overlap / max(
+                    1,
+                    min(first_width, second_width),
+                )
+                same_line = vertical_gap == 0 and horizontal_gap <= 0.5 * line_height
+                adjacent_lines = (
+                    vertical_gap <= 0.75 * line_height
+                    and overlap_ratio >= 0.25
+                )
+                should_merge = same_line or adjacent_lines
+            elif mode == "vertical_rtl":
+                column_width = max(first_width, second_width)
+                vertical_overlap = max(
+                    0,
+                    min(first[3], second[3]) - max(first[1], second[1]),
+                )
+                overlap_ratio = vertical_overlap / max(
+                    1,
+                    min(first_height, second_height),
+                )
+                same_column = horizontal_gap == 0 and vertical_gap <= 0.5 * column_width
+                adjacent_columns = (
+                    horizontal_gap <= 0.75 * column_width
+                    and overlap_ratio >= 0.25
+                )
+                should_merge = same_column or adjacent_columns
+            else:
+                raise ValueError(f"unsupported reading mode: {mode}")
+            if should_merge:
+                union(first_index, second_index)
+
+    groups: dict[int, list[tuple[int, int, int, int]]] = {}
+    for index, box in enumerate(boxes):
+        groups.setdefault(find(index), []).append(box)
+    return [
+        (
+            min(box[0] for box in group),
+            min(box[1] for box in group),
+            max(box[2] for box in group),
+            max(box[3] for box in group),
+        )
+        for group in groups.values()
+    ]
+
+
+def _group_text_lines_by_bubble(
+    text_lines: list[tuple[int, int, int, int]],
+    bubbles: list[tuple[int, int, int, int]],
+) -> list[tuple[int, int, int, int]]:
+    assigned_lines: list[list[tuple[int, int, int, int]]] = [
+        [] for _ in bubbles
+    ]
+    unassigned_lines = []
+    for line in text_lines:
+        center_x = (line[0] + line[2]) / 2
+        center_y = (line[1] + line[3]) / 2
+        containing_bubbles = [
+            index
+            for index, bubble in enumerate(bubbles)
+            if bubble[0] <= center_x <= bubble[2]
+            and bubble[1] <= center_y <= bubble[3]
+        ]
+        if not containing_bubbles:
+            unassigned_lines.append(line)
+            continue
+        bubble_index = min(
+            containing_bubbles,
+            key=lambda index: (
+                (bubbles[index][2] - bubbles[index][0])
+                * (bubbles[index][3] - bubbles[index][1])
+            ),
+        )
+        assigned_lines[bubble_index].append(line)
+
+    grouped = [
+        (
+            min(line[0] for line in lines),
+            min(line[1] for line in lines),
+            max(line[2] for line in lines),
+            max(line[3] for line in lines),
+        )
+        for lines in assigned_lines
+        if lines
+    ]
+    grouped.extend(unassigned_lines)
+    return grouped
+
+
+def _grouped_region_order_boxes(
+    groups: list[tuple[int, int, int, int]],
+    bubbles: list[tuple[int, int, int, int]],
+) -> list[tuple[int, int, int, int]]:
+    order_boxes = []
+    for group in groups:
+        center_x = (group[0] + group[2]) / 2
+        center_y = (group[1] + group[3]) / 2
+        containing_bubbles = [
+            bubble
+            for bubble in bubbles
+            if bubble[0] <= center_x <= bubble[2]
+            and bubble[1] <= center_y <= bubble[3]
+        ]
+        if containing_bubbles:
+            order_boxes.append(min(
+                containing_bubbles,
+                key=lambda bubble: (
+                    (bubble[2] - bubble[0]) * (bubble[3] - bubble[1])
+                ),
+            ))
+        else:
+            order_boxes.append(group)
+    return order_boxes
+
+
 def _reading_order(
     boxes: list[tuple[int, int, int, int]],
     mode: str,
@@ -441,13 +611,17 @@ def _reading_metrics(
     expected: list[tuple[int, int, int, int]],
     mode: str,
     threshold: float,
+    predicted_order_boxes: list[tuple[int, int, int, int]] | None = None,
 ) -> dict[str, Any]:
     matches = _match_boxes(predicted, expected, threshold)
     prediction_to_reference = {
         prediction_index: reference_index
         for prediction_index, reference_index, _ in matches
     }
-    ordered_predictions = _reading_order(predicted, mode)
+    ordered_predictions = _reading_order(
+        predicted_order_boxes if predicted_order_boxes is not None else predicted,
+        mode,
+    )
     observed_order = [
         prediction_to_reference[index]
         for index in ordered_predictions
@@ -467,6 +641,21 @@ def _reading_metrics(
             concordant_pairs / pair_count if pair_count else 1.0,
             4,
         ),
+    }
+
+
+def _reading_order_summary(results: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "page_exact_count": sum(result["exact"] for result in results),
+        "page_count": len(results),
+        "page_exact_accuracy": round(
+            sum(result["exact"] for result in results) / len(results),
+            4,
+        ) if results else 0.0,
+        "mean_pairwise_accuracy": round(
+            sum(result["pairwise_accuracy"] for result in results) / len(results),
+            4,
+        ) if results else 0.0,
     }
 
 
@@ -588,6 +777,8 @@ def run_region_benchmark(
 
     page_results = []
     reading_results = []
+    easyocr_reading_results = []
+    proximity_reading_results = []
     for page in pages:
         with Image.open(page["image"]) as opened:
             image = opened.convert("RGB")
@@ -609,6 +800,16 @@ def run_region_benchmark(
                 readers[page["language"]],
                 page["image"],
             )
+        easyocr_region_boxes = (
+            _group_text_lines_by_bubble(easyocr_boxes, bubble_boxes)
+            if include_easyocr
+            else []
+        )
+        proximity_region_boxes = (
+            _group_text_lines(easyocr_boxes, page["reading_mode"])
+            if include_easyocr
+            else []
+        )
         easyocr_seconds = round(time.perf_counter() - easyocr_started, 3)
         easyocr_metrics = (
             _box_metrics(
@@ -623,13 +824,56 @@ def run_region_benchmark(
             if include_easyocr
             else None
         )
+        easyocr_region_metrics = (
+            _box_metrics(
+                easyocr_region_boxes,
+                expected_text,
+                iou_threshold,
+            )
+            if include_easyocr
+            else None
+        )
+        proximity_region_metrics = (
+            _box_metrics(
+                proximity_region_boxes,
+                expected_text,
+                iou_threshold,
+            )
+            if include_easyocr
+            else None
+        )
         order_metrics = _reading_metrics(
             bubble_boxes,
             expected_bubbles,
             page["reading_mode"],
             iou_threshold,
         )
+        easyocr_order_metrics = (
+            _reading_metrics(
+                easyocr_region_boxes,
+                expected_text,
+                page["reading_mode"],
+                iou_threshold,
+                _grouped_region_order_boxes(easyocr_region_boxes, bubble_boxes),
+            )
+            if include_easyocr
+            else None
+        )
         reading_results.append(order_metrics)
+        if easyocr_order_metrics is not None:
+            easyocr_reading_results.append(easyocr_order_metrics)
+        proximity_order_metrics = (
+            _reading_metrics(
+                proximity_region_boxes,
+                expected_text,
+                page["reading_mode"],
+                iou_threshold,
+            )
+            if include_easyocr
+            else None
+        )
+        if proximity_order_metrics is not None:
+            proximity_reading_results.append(proximity_order_metrics)
         page_results.append({
             "id": page["id"],
             "language": page["language"],
@@ -638,8 +882,12 @@ def run_region_benchmark(
             "bubble_detection": bubble_metrics,
             "text_detection": text_metrics,
             "easyocr_text_line_detection": easyocr_metrics,
+            "easyocr_text_region_detection": easyocr_region_metrics,
+            "easyocr_proximity_region_detection": proximity_region_metrics,
             "easyocr_inference_seconds": easyocr_seconds if include_easyocr else None,
             "reading_order": order_metrics,
+            "easyocr_reading_order": easyocr_order_metrics,
+            "easyocr_proximity_reading_order": proximity_order_metrics,
             "ground_truth": page["regions"],
             "predicted_bubble_boxes": [list(box) for box in bubble_boxes],
             "predicted_text_boxes": [
@@ -647,6 +895,12 @@ def run_region_benchmark(
                 for box in text_boxes
             ],
             "predicted_easyocr_line_boxes": [list(box) for box in easyocr_boxes],
+            "predicted_easyocr_region_boxes": [
+                list(box) for box in easyocr_region_boxes
+            ],
+            "predicted_easyocr_proximity_region_boxes": [
+                list(box) for box in proximity_region_boxes
+            ],
         })
 
     return {
@@ -670,6 +924,17 @@ def run_region_benchmark(
             ),
         },
         "text_detector": "easyocr" if include_easyocr else "pixel-baseline-only",
+        "region_grouping_methods": (
+            {
+                "proximity": "spatial grouping of EasyOCR line boxes",
+                "bubble_anchored": (
+                    "union of EasyOCR line boxes assigned to high-contrast "
+                    "connected-component bubble boxes"
+                ),
+            }
+            if include_easyocr
+            else None
+        ),
         "initialization_seconds": initialization_seconds,
         "iou_threshold": iou_threshold,
         "scope": (
@@ -712,6 +977,60 @@ def run_region_benchmark(
                 if include_easyocr
                 else None
             ),
+            "easyocr_text_region_detection": (
+                _aggregate_box_metrics(
+                    page_results,
+                    "predicted_easyocr_region_boxes",
+                    "text_bbox",
+                    iou_threshold,
+                )
+                if include_easyocr
+                else None
+            ),
+            "easyocr_text_region_detection_by_language": (
+                {
+                    language: _aggregate_box_metrics(
+                        [
+                            page
+                            for page in page_results
+                            if page["language"] == language
+                        ],
+                        "predicted_easyocr_region_boxes",
+                        "text_bbox",
+                        iou_threshold,
+                    )
+                    for language in sorted({page["language"] for page in page_results})
+                }
+                if include_easyocr
+                else None
+            ),
+            "easyocr_proximity_region_detection": (
+                _aggregate_box_metrics(
+                    page_results,
+                    "predicted_easyocr_proximity_region_boxes",
+                    "text_bbox",
+                    iou_threshold,
+                )
+                if include_easyocr
+                else None
+            ),
+            "easyocr_proximity_region_detection_by_language": (
+                {
+                    language: _aggregate_box_metrics(
+                        [
+                            page
+                            for page in page_results
+                            if page["language"] == language
+                        ],
+                        "predicted_easyocr_proximity_region_boxes",
+                        "text_bbox",
+                        iou_threshold,
+                    )
+                    for language in sorted({page["language"] for page in page_results})
+                }
+                if include_easyocr
+                else None
+            ),
             "easyocr_mean_inference_seconds": (
                 round(
                     sum(page["easyocr_inference_seconds"] for page in page_results)
@@ -721,20 +1040,17 @@ def run_region_benchmark(
                 if include_easyocr and page_results
                 else None
             ),
-            "reading_order": {
-                "page_exact_count": sum(result["exact"] for result in reading_results),
-                "page_count": len(reading_results),
-                "page_exact_accuracy": round(
-                    sum(result["exact"] for result in reading_results)
-                    / len(reading_results),
-                    4,
-                ) if reading_results else 0.0,
-                "mean_pairwise_accuracy": round(
-                    sum(result["pairwise_accuracy"] for result in reading_results)
-                    / len(reading_results),
-                    4,
-                ) if reading_results else 0.0,
-            },
+            "reading_order": _reading_order_summary(reading_results),
+            "easyocr_grouped_reading_order": (
+                _reading_order_summary(easyocr_reading_results)
+                if include_easyocr
+                else None
+            ),
+            "easyocr_proximity_reading_order": (
+                _reading_order_summary(proximity_reading_results)
+                if include_easyocr
+                else None
+            ),
         },
         "pages": page_results,
     }
