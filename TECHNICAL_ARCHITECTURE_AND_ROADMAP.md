@@ -864,10 +864,20 @@ Mask format:
 
 ## 11.4 Inpainting
 
-1. OpenCV Telea یا Navier-Stokes برای masks کوچک.
-2. LaMa برای masks بزرگتر و texture reconstruction.
-3. manga-specific wrappers فقط به‌عنوان adapters benchmark شوند.
-4. هیچ diffusion-based regeneration برای whole page.
+مسیر تأییدشده در benchmark تاریخ ۲۰۲۶-۱۲-۱۲:
+
+1. روش اصلی **LaMa** است: mask از کادرهای متن + ۳px، سپس composite فقط داخل mask.
+2. OpenCV Telea و Navier-Stokes فقط برای mask کوچک یا fallback سریع؛ روی پنل تیره لکه‌ی تار جا می‌گذارند.
+3. mask پیش از inpainting بر اساس زبان فیلتر می‌شود (`--input-language en`). SFX ژاپنی روی صورت شخصیت باید دست‌نخورده بماند. این فیلتر در Phase 0 اجرا و چشمی بررسی شد: صفحه ۲ که پیش‌تر با LaMa سیاه شده بود، حالا دو حباب خالی و تمیز دارد و طرح شخصیت سالم است.
+4. خروجی LaMa روی حباب و پنل تیره تمیز است؛ خط حباب و نقاشی اطراف mask تغییر نمی‌کند.
+5. manga-specific wrappers همچنان فقط adapter آزمایشی هستند و diffusion برای whole page مجاز نیست.
+
+بقیه‌ی کار پیش از production:
+
+- mask بر اساس پیکسل حروف، نه کادر کامل، تا screentone و گرادیان داخل حباب حفظ شود.
+- محدودکردن patch ارسالی به LaMa تا خط نازک مرز mask حذف شود.
+- اجرای LaMa روی GPU تا ۳۵ ثانیه‌ی هر صفحه روی CPU به چند ثانیه برسد.
+- ارزیابی روی صفحه‌ی واقعی با SFX روی نقاشی و با متن انگلیسی روی grayscale.
 
 ## 11.5 Pixel preservation invariant
 
@@ -1325,7 +1335,7 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 
 **Goal:** انکار ریسک‌های core قبل از coding production.
 
-**Progress snapshot (2026-12-10):**
+**Progress snapshot (2026-12-12):**
 
 | آزمایش | نتیجه‌ی فعلی | محدودیت |
 |---|---|---|
@@ -1333,7 +1343,7 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 | One call vs three calls | هر دو strategy برای 1 رکورد schema-valid؛ 111.4s در برابر 78.2s | نتیجه برای انتخاب provider کافی نیست؛ خروجی‌ها حجم متفاوت دارند |
 | English/Japanese OCR | docTR انگلیسی: 170/200 exact، CER برابر 0.0587 و WER برابر 0.0939؛ EasyOCR انگلیسی: 58/200 exact، CER برابر 0.0505 و WER برابر 0.2214؛ EasyOCR ژاپنی: 40/75 exact و CER برابر 0.0838؛ Manga OCR ژاپنی: 8/75 exact و CER برابر 0.4169 | CPU؛ 40 متن پایه‌ی انگلیسی و 15 متن ژاپنی با 5 variant؛ تک‌خطی/افقی و synthetic، نتیجه برای انتخاب production کافی نیست. docTR روی ژاپنی ارزیابی نشد؛ PaddleOCR به‌علت Windows Application Control هنگام import اجرا نشد |
 | Page regions / reading order | 55 region روی 10 صفحه‌ی synthetic؛ grouping مکانی EasyOCR: precision 0.9643، recall 0.9818، F1 0.9730؛ English 40/40 و Japanese 14/15؛ reading order دقیق 2/10 (pairwise 0.78). Grouping متکی به bubble components: F1 برابر 0.9818 و order دقیق 9/10 (pairwise 1.0) | هر دو نتیجه synthetic هستند؛ روش دوم از bubbleهای high-contrast کمک می‌گیرد و upper-bound مقایسه است، نه detector مستقل. reading mode از annotation می‌آید؛ صفحه‌ی واقعی، SFX، panel segmentation و تشخیص خودکار جهت هنوز ارزیابی نشده‌اند |
-| Cleaning pixel invariant | 0 تغییر از 432 پیکسل خارج mask؛ 144 پیکسل داخل mask تغییر کرد. بنچمارک پاک‌سازی روی ۲ صفحه‌ی annotate شده (۱۴ ناحیه‌ی متن، maskهای ۳۴۶٬۸۲۷ و ۲۵۶٬۲۱۹ پیکسل): Telea، Navier-Stokes و LaMa هر سه **۰ پیکسل خارج mask** را تغییر دادند، هم در خروجی خام و هم بعد از ترکیب؛ نسبت حذف متن (کاهش تیرگی یا کاهش روشنایی، هر کدام بیشتر): صفحه ۱ (متن تیره) ۰.۹۹۱ / ۰.۹۸۹ / ۰.۹۹۴ و صفحه ۲ (متن روشن روی پنل سیاه) ۰.۴۷۹ / ۰.۶۰۷ / ۰.۷۴۰؛ زمان هر صفحه Telea ‏۰.۳۲s، NS ‏۰.۲۸s و LaMa ‏۳۰.۵s و ۳۴.۳s روی CPU | در بررسی چشمی، OpenCV لکه‌های تار جا می‌گذارد و LaMa در ناحیه‌ی SFX که روی صورت شخصیت افتاده بود کل ناحیه را سیاه کرد و طرح را پاک کرد؛ mask همان کادر متن + ۳px است، پس روی متن‌های روی نقاشی هر دو روش بخشی از طرح را از دست می‌دهند. mask بر اساس پیکسل حروف و patch محدود برای LaMa لازم است؛ ترتیب خواندن و mask دقیق هنوز ارزیابی نشده |
+| Cleaning (English-only mask + LaMa) | اجرای ۲۰۲۶-۱۲-۱۲ با `--input-language en`: از ۱۴ ناحیه‌ی annotate شده فقط ناحیه‌های انگلیسی پاک شدند و دو SFX ژاپنی (`p1-r04`، `p2-r03`) دست‌نخورده ماندند. هر سه روش **۰ پیکسل خارج mask** را تغییر دادند (خام و بعد از ترکیب). صفحه ۲: LaMa ‏۳۴.۶۸s روی CPU، نسبت حذف متن ۰.۷۲۰۳، هر دو حباب خالی و صاف و طرح شخصیت سالم؛ خروجی کامل و mask در `reports/cleaning-benchmark-english/work/` | LaMa روی CPU کند است (حدود ۳۵s هر صفحه) و داخل حباب گرادیان صاف می‌سازد، پس screentone حباب بازسازی نمی‌شود و خط نازک مرز mask دیده می‌شود. mask همان کادر متن + ۳px است؛ mask بر اساس پیکسل حروف و patch محدود هنوز آزمایش نشده |
 | Persian shaping | wheel رسمی Pillow 13 با اضافه‌کردن `fribidi.dll` نسخه 1.0.18 (از پکیج MSYS2) به PATH فعال شد؛ RAQM در `image-poc` متن فارسی را چسبیده و با ترتیب RTL درست رندر کرد (9015 پیکسل با basic تفاوت داشت). `bubble-fit` روی ۱۵ متن دیتاست × ۱۰ حباب annotate شده: هر ۱۵۰ جفت جا شدند، کمترین اندازه ۲۱px و میانه ۴۵.۵px؛ ۴۶ مورد به سقف ۶۴px رسیدند و هیچ موردی زیر ۱۸px نبود | جفت‌شدن مصنوعی است (هر جمله در هر حباب) و شکل گرد حباب نادیده گرفته می‌شود؛ Pango و `pango-view` با Smart App Control ویندوز مسدود می‌شوند (`WinError 4551` روی `libpango-1.0-0.dll`) و استثنای تک‌فایل ندارند؛ مقایسه در WSL Ubuntu 26.04 اجرا شد (pango-view 1.57.0، Pillow 13.0.0 با RAQM، Vazirmatn، اندازه ۳۴px): جعبه‌ی مرکب Pango ‏۶۵۹×۳۶ و RAQM ‏۶۵۵×۳۶، ارتفاع برابر، اختلاف پهنا ۴px (۰.۶٪) و `aligned_diff_ratio` ‏۰.۱۹۸۵ (تفاوت‌های ضدلبه و hinting هم در آن حساب می‌شوند)؛ mixed text اندازه‌گیری نشده |
 
 OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga OCR 0.1.16 با PyTorch CPU؛ مدل ژاپنی حدود 424 MiB در cache دارد. دیتاست فعلی 15 گفت‌وگوی ترجمه و 55 متن پایه‌ی OCR (40 انگلیسی، 15 ژاپنی) دارد که با پنج حالت تصویری به 275 crop تبدیل شده‌اند. اجرای baseline شامل 350 inference و مقایسه‌ی EasyOCR/docTR/Manga OCR شامل 550 inference بوده است. مجموعه‌ی گسترش‌یافته شامل نشانه‌گذاری و قالب‌های متنی متنوع‌تری است، اما همچنان synthetic است؛ نتایج OCR تک‌خطی/افقی و نتایج ناحیه‌ی صفحه‌ی فعلی برای انتخاب production یا go/no-go کافی نیستند. دو صفحه‌ی `Manga-test-dep` جداگانه فقط برای مشاهده‌ی کیفی بررسی شده‌اند و ground truth ندارند؛ در dataset یا امتیاز رسمی وارد نشده‌اند. گزارش OCR در `benchmarks/OCR_BENCHMARK_RESULTS.md` و گزارش region/order در `reports/region-benchmark.json`.
@@ -1343,6 +1353,7 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - OCR benchmark
 - Pango rendering benchmark
 - cleaning pixel invariant
+- language-filtered cleaning mask (English regions only, Japanese SFX kept)
 - provider smoke tests
 
 **Technologies:** Python, OpenCV, Pango, Manga OCR, FastAPI
@@ -1475,9 +1486,11 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 
 **Tasks:**
 - detector/adapters
+- language-scoped mask filter before inpainting (SFX و متن زبان دیگر پاک نشود) — در Phase 0 اجرا و تأیید شد
 - brush/eraser mask
-- OpenCV fallback
-- LaMa GPU adapter
+- OpenCV fallback برای mask کوچک
+- LaMa GPU adapter؛ baseline فعلی LaMa روی CPU حدود ۳۵s هر صفحه است
+- glyph-level mask و patch محدود برای حذف مرز mask و حفظ screentone
 - preview and approved version
 - invariant compositing
 

@@ -147,6 +147,44 @@ class OpenCvTests(unittest.TestCase):
             run_opencv_inpaint(original, mask, "opencv-unknown")
 
 
+def make_mixed_language_page(directory: Path) -> tuple[Path, Path]:
+    """Write a page with English dialogue and a Japanese sound effect."""
+    image = Image.new("RGB", (200, 160), "white")
+    image_path = directory / "page.png"
+    image.save(image_path)
+
+    annotations = {
+        "schema_version": 1,
+        "annotation_status": "reviewed",
+        "images": [{
+            "image": "page.png",
+            "width": 200,
+            "height": 160,
+            "bubbles": [],
+            "text_regions": [
+                {
+                    "id": "english-line",
+                    "bbox": [30, 40, 90, 60],
+                    "kind": "dialogue",
+                    "language": "en",
+                    "bubble_id": None,
+                },
+                {
+                    "id": "japanese-sfx",
+                    "bbox": [110, 100, 160, 140],
+                    "kind": "sound_effect",
+                    "language": "ja",
+                    "bubble_id": None,
+                },
+            ],
+            "special_marks": [],
+        }],
+    }
+    annotation_path = directory / "annotations.json"
+    annotation_path.write_text(json.dumps(annotations), encoding="utf-8")
+    return annotation_path, directory
+
+
 class LoaderTests(unittest.TestCase):
     def test_loads_text_region_boxes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -156,6 +194,40 @@ class LoaderTests(unittest.TestCase):
 
         self.assertEqual(len(pages), 1)
         self.assertEqual(pages[0]["boxes"], [[30, 40, 90, 60]])
+
+    def test_english_input_skips_japanese_sound_effect(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            annotation_path, root = make_mixed_language_page(Path(directory))
+
+            pages = load_cleaning_pages(
+                annotation_path, root, input_languages=["en"]
+            )
+
+        self.assertEqual(pages[0]["boxes"], [[30, 40, 90, 60]])
+        self.assertEqual(pages[0]["region_ids"], ["english-line"])
+        self.assertEqual(
+            [region["id"] for region in pages[0]["skipped_regions"]],
+            ["japanese-sfx"],
+        )
+        self.assertEqual(
+            pages[0]["skipped_regions"][0]["reason"],
+            "language_not_selected",
+        )
+
+    def test_untagged_region_is_skipped_not_guessed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            annotation_path, root = make_page(Path(directory))
+
+            with self.assertRaises(CleaningBenchmarkError):
+                load_cleaning_pages(annotation_path, root, input_languages=["en"])
+
+    def test_without_language_filter_every_region_is_used(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            annotation_path, root = make_mixed_language_page(Path(directory))
+
+            pages = load_cleaning_pages(annotation_path, root)
+
+        self.assertEqual(len(pages[0]["boxes"]), 2)
 
     def test_rejects_missing_annotation_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

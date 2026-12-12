@@ -328,7 +328,11 @@ def command_cleaning_benchmark(args: argparse.Namespace) -> int:
         flush=True,
     )
     try:
-        pages = load_cleaning_pages(args.annotations, args.image_root)
+        pages = load_cleaning_pages(
+            args.annotations,
+            args.image_root,
+            input_languages=args.input_language,
+        )
         report = run_cleaning_benchmark(
             pages,
             args.methods,
@@ -337,6 +341,7 @@ def command_cleaning_benchmark(args: argparse.Namespace) -> int:
             args.lama_script,
             margin=args.margin,
             radius=args.radius,
+            input_languages=args.input_language,
         )
     except CleaningBenchmarkError as exc:
         print(f"Cleaning benchmark failed: {exc}", file=sys.stderr)
@@ -345,6 +350,8 @@ def command_cleaning_benchmark(args: argparse.Namespace) -> int:
     print(json.dumps({
         "report": str(args.output),
         "page_count": len(pages),
+        "input_languages": report["input_languages"],
+        "skipped_region_count": len(report["skipped_regions"]),
         "summary": {
             name: method["summary"] for name, method in report["methods"].items()
         },
@@ -587,6 +594,16 @@ def build_parser() -> argparse.ArgumentParser:
     cleaning.add_argument("--image-root", type=Path, default=ROOT)
     cleaning.add_argument(
         "--methods", nargs="+", choices=ALL_METHODS, default=list(ALL_METHODS)
+    )
+    cleaning.add_argument(
+        "--input-language",
+        nargs="+",
+        choices=("en", "ja"),
+        default=["en"],
+        help=(
+            "source languages to clean; text in other languages, such as "
+            "Japanese sound effects, stays on the artwork"
+        ),
     )
     cleaning.add_argument("--margin", type=int, default=3)
     cleaning.add_argument("--radius", type=int, default=3)

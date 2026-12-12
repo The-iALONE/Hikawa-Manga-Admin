@@ -27,7 +27,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from .region_annotations import validate_region_annotations
+from .region_annotations import (
+    SUPPORTED_REGION_LANGUAGES,
+    region_language,
+    validate_region_annotations,
+)
 
 DARK_PIXEL_THRESHOLD = 128
 LIGHT_PIXEL_THRESHOLD = 200
@@ -46,29 +50,91 @@ class InpaintingUnavailableError(RuntimeError):
     pass
 
 
+def normalize_languages(input_languages: list[str] | None) -> set[str] | None:
+    """Return the requested source languages as a lowercase set, or None."""
+    if input_languages is None:
+        return None
+    languages = {
+        str(language).strip().lower()
+        for language in input_languages
+        if str(language).strip()
+    }
+    if not languages:
+        raise CleaningBenchmarkError("at least one input language is required")
+    unknown = sorted(languages - set(SUPPORTED_REGION_LANGUAGES))
+    if unknown:
+        raise CleaningBenchmarkError(
+            "unsupported input language(s): "
+            + ", ".join(unknown)
+            + "; supported: "
+            + ", ".join(SUPPORTED_REGION_LANGUAGES)
+        )
+    return languages
+
+
 def load_cleaning_pages(
     annotation_path: Path,
     image_root: Path,
+    input_languages: list[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Return one entry per annotated page: image path plus its text boxes."""
+    """Return one entry per page: image path plus the text boxes to clean.
+
+    When ``input_languages`` is given, only text regions written in those
+    languages are cleaned. A Japanese sound effect on the artwork stays
+    untouched when the admin selects English-only input, which keeps the
+    original lettering. Regions with no declared language are skipped rather
+    than guessed.
+    """
+    languages = normalize_languages(input_languages)
     validation = validate_region_annotations(annotation_path, image_root)
     pages = []
+    skipped_regions = []
     for validated in validation["pages"]:
         page = validated["page"]
-        boxes = [region["bbox"] for region in page["text_regions"]]
-        if not boxes:
+        selected = []
+        skipped = []
+        for region in page["text_regions"]:
+            language = region_language(region)
+            if languages is not None and language not in languages:
+                reason = (
+                    "language_unknown" if language is None else "language_not_selected"
+                )
+                skipped.append({
+                    "id": region["id"],
+                    "kind": region["kind"],
+                    "language": language,
+                    "reason": reason,
+                })
+                skipped_regions.append({
+                    "image": validated["image"],
+                    "id": region["id"],
+                    "kind": region["kind"],
+                    "language": language,
+                    "reason": reason,
+                })
+                continue
+            selected.append(region)
+        if not selected and not skipped:
             continue
         pages.append({
             "image": validated["image"],
             "path": validated["source_path"],
             "width": validated["width"],
             "height": validated["height"],
-            "region_ids": [region["id"] for region in page["text_regions"]],
-            "boxes": boxes,
+            "region_ids": [region["id"] for region in selected],
+            "boxes": [region["bbox"] for region in selected],
+            "skipped_regions": skipped,
         })
-    if not pages:
+    if not any(page["boxes"] for page in pages):
+        if languages is None:
+            raise CleaningBenchmarkError(
+                "annotation file has no page with text_regions to clean"
+            )
         raise CleaningBenchmarkError(
-            "annotation file has no page with text_regions to clean"
+            "no text region matches input language "
+            + "/".join(sorted(languages))
+            + "; tag each text_region with its language (for example "
+            '"language": "en" or "ja") before cleaning'
         )
     return pages
 
@@ -263,6 +329,7 @@ def run_cleaning_benchmark(
     lama_script: Path,
     margin: int = 3,
     radius: int = 3,
+    input_languages: list[str] | None = None,
 ) -> dict[str, Any]:
     """Run every method on every page and return the report."""
     unknown = [name for name in methods if name not in ALL_METHODS]
@@ -274,10 +341,18 @@ def run_cleaning_benchmark(
     preview_directory.mkdir(parents=True, exist_ok=True)
     report_methods: dict[str, Any] = {}
     unavailable: dict[str, str] = {}
+    pages_without_regions = []
+    skipped_regions = []
+    for page in pages:
+        skipped_regions.extend(page["skipped_regions"])
 
     for method in methods:
         page_results = []
         for page in pages:
+            if not page["boxes"]:
+                if page["image"] not in pages_without_regions:
+                    pages_without_regions.append(page["image"])
+                continue
             image = Image.open(page["path"]).convert("RGB")
             original = np.asarray(image)
             mask = build_mask(page["width"], page["height"], page["boxes"], margin)
@@ -360,9 +435,13 @@ def run_cleaning_benchmark(
                 "pages": page_results,
             }
 
+    languages = normalize_languages(input_languages)
     return {
         "margin_px": margin,
         "radius": radius,
+        "input_languages": sorted(languages) if languages else None,
+        "pages_without_selected_regions": pages_without_regions,
+        "skipped_regions": skipped_regions,
         "dark_pixel_threshold": DARK_PIXEL_THRESHOLD,
         "light_pixel_threshold": LIGHT_PIXEL_THRESHOLD,
         "methods": report_methods,

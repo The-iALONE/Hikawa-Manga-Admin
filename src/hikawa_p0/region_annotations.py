@@ -5,8 +5,33 @@ from typing import Any
 from PIL import Image, ImageDraw
 
 
+SUPPORTED_REGION_LANGUAGES = ("en", "ja")
+_SCRIPT_LANGUAGES = {
+    "en": "en",
+    "english": "en",
+    "latin": "en",
+    "ja": "ja",
+    "japanese": "ja",
+}
+
+
 class RegionAnnotationError(ValueError):
     pass
+
+
+def region_language(region: dict[str, Any]) -> str | None:
+    """Return the declared text language of a region, or None if unknown.
+
+    A region uses the explicit ``language`` field first and falls back to the
+    older ``script`` field, so existing annotations keep working.
+    """
+    language = region.get("language")
+    if isinstance(language, str) and language.strip():
+        return language.strip().lower()
+    script = region.get("script")
+    if isinstance(script, str) and script.strip():
+        return _SCRIPT_LANGUAGES.get(script.strip().lower())
+    return None
 
 
 def validate_region_annotations(
@@ -105,6 +130,13 @@ def validate_region_annotations(
             if bubble_id is not None and bubble_id not in bubble_ids:
                 raise RegionAnnotationError(
                     f"{region_context}.bubble_id references unknown id {bubble_id!r}"
+                )
+            language = region.get("language")
+            if language is not None and (
+                not isinstance(language, str) or not language.strip()
+            ):
+                raise RegionAnnotationError(
+                    f"{region_context}.language must be a non-empty string or null"
                 )
             reading_rank = region.get("reading_order_index")
             if reading_rank is not None:
