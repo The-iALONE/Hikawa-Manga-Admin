@@ -71,6 +71,19 @@ Current synthetic result: the high-contrast pixel baseline matched 55/55 bubble 
 
 These results are synthetic-only: bubble fills and outlines are deliberately separable, the bubble-anchored grouping exploits those components, the reading mode is known, and SFX, panel segmentation, overlaps, effects, and real manga are not covered. The two pages in `Manga-test-dep` were checked separately for qualitative visualization only; they have no ground truth and are excluded from this formal dataset and score. Comic Text Detector was not run: its [repository identifies GPL-3.0](https://github.com/dmMaze/comic-text-detector), and its separately distributed pretrained checkpoint needs its own license/provenance review before adoption. See the raw [region benchmark report](../reports/region-benchmark.json) and generated previews under `reports/region-benchmark/images/`.
 
+### Preparing manually annotated pages
+
+Use the `review-region-annotations` command to validate a version-1 JSON annotation file against its source images and render review overlays. It checks image dimensions, in-bounds `xyxy` boxes, unique IDs, annotation references, and contiguous reading-order ranks. It does not infer annotations or claim detector accuracy.
+
+```powershell
+.\.venv\Scripts\hikawa-p0.exe review-region-annotations `
+  --annotations path\to\annotations.json `
+  --image-root path\to\image-root `
+  --output-directory reports\region-annotation-previews
+```
+
+Keep source pages local unless they are approved for repository inclusion. `Manga-test-dep` remains qualitative-only; its provisional labels are not blind ground truth and must not be used as a formal score. For a meaningful manual evaluation set, annotate a separate set of pages before viewing detector overlays, then run the detectors and compare their outputs to those fixed annotations.
+
 ## Commands
 
 ```powershell
@@ -82,6 +95,7 @@ $env:HF_HUB_DISABLE_XET='1'
 .venv\Scripts\hikawa-p0 ocr-poc --limit-per-language 40
 .venv-ocr-compare\Scripts\hikawa-p0.exe ocr-compare --limit-per-language 40
 .\.venv\Scripts\hikawa-p0.exe region-benchmark --limit-per-language 40 --easyocr
+.\.venv\Scripts\hikawa-p0.exe review-region-annotations --annotations path\to\annotations.json --image-root path\to\image-root
 .venv\Scripts\hikawa-p0 smoke --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --output reports/qwen-smoke.json
 .venv\Scripts\hikawa-p0 benchmark --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --limit 5 --strategy both
 ```
@@ -123,5 +137,20 @@ After the server reports ready, open another PowerShell and run:
 The benchmark runs the same dialogue set using one structured call and three individual calls, validates the outputs, records latency/provider token usage and writes per-example responses. Human quality scoring remains a separate step; the reference translations are not sent to the model.
 
 `image-poc` checks exact preservation outside a synthetic approved mask and renders a Persian RAQM-vs-basic comparison when the installed Pillow build supports libraqm. On Windows builds without libraqm, it reports the rendering blocker without producing a misleading image; Pango comparison remains pending until a Pango runtime is available.
+
+### Enable RAQM (FriBiDi) on Windows
+
+Official Pillow wheels include libraqm, but load `fribidi.dll` at runtime. Without it `features.check("raqm")` is `False`. The verified fix on this host:
+
+1. Download `mingw-w64-x86_64-fribidi` from the MSYS2 mingw64 repository (verified: 1.0.18-1).
+2. Extract `mingw64/bin/libfribidi-0.dll` from the `.pkg.tar.zst` (Windows `bsdtar` reads zstd).
+3. Copy it to `.venv\Scripts\` and also name a copy `fribidi.dll` in the same folder.
+4. Add that folder to `PATH` for the run, because Windows does not search the script folder for `LoadLibrary`:
+
+```bash
+PATH="$PWD/.venv/Scripts:$PATH" .venv/Scripts/hikawa-p0.exe image-poc --output reports/persian-render-poc.png
+```
+
+Verified result on 2026-12-12: `raqm_available: true`, `raqm_vs_basic_different_pixels: 9015`, pixel preservation passed, exit code 0. The RAQM sample joins Persian letters in correct RTL order; the basic sample shows disconnected, reversed letters. `pango-view` is still not installed, so the Pango comparison remains open.
 
 Cloud-compatible endpoints can use `--api-key-env`; API keys are read from environment variables, never stored in frontend or source.

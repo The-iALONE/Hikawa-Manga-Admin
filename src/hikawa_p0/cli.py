@@ -18,6 +18,10 @@ from .ocr_compare import (
 )
 from .ocr_poc import run_ocr_poc
 from .provider import OpenAICompatibleProvider
+from .region_annotations import (
+    RegionAnnotationError,
+    render_region_annotation_previews,
+)
 from .region_benchmark import run_region_benchmark, write_region_benchmark_report
 from .schema import validate_candidate
 
@@ -246,6 +250,20 @@ def command_region_benchmark(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_review_region_annotations(args: argparse.Namespace) -> int:
+    try:
+        report = render_region_annotation_previews(
+            args.annotations,
+            args.image_root,
+            args.output_directory,
+        )
+    except RegionAnnotationError as exc:
+        print(f"Invalid region annotations: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="hikawa-p0")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -363,6 +381,16 @@ def build_parser() -> argparse.ArgumentParser:
         default=ROOT / "reports" / "region-benchmark.json",
     )
     region_benchmark.set_defaults(handler=command_region_benchmark)
+
+    review_annotations = sub.add_parser("review-region-annotations")
+    review_annotations.add_argument("--annotations", type=Path, required=True)
+    review_annotations.add_argument("--image-root", type=Path, default=ROOT)
+    review_annotations.add_argument(
+        "--output-directory",
+        type=Path,
+        default=ROOT / "reports" / "region-annotation-previews",
+    )
+    review_annotations.set_defaults(handler=command_review_region_annotations)
 
     smoke = sub.add_parser("smoke")
     smoke.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
