@@ -8,6 +8,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .benchmark import run_benchmark, write_report
+from .bubble_fit import (
+    BubbleFitError,
+    load_bubble_boxes,
+    load_persian_texts,
+    run_bubble_fit,
+)
 from .cost import CostEstimate
 from .dataset import load_dialogues
 from .image_poc import run_image_poc
@@ -184,6 +190,32 @@ def command_image_poc(args: argparse.Namespace) -> int:
     return 0 if report["raqm_available"] and report["pixel_preservation"]["passed"] else 2
 
 
+def command_bubble_fit(args: argparse.Namespace) -> int:
+    try:
+        texts = load_persian_texts(args.dataset, limit=args.limit)
+        boxes = load_bubble_boxes(args.annotations)
+        report = run_bubble_fit(
+            texts,
+            boxes,
+            args.font,
+            max_font_size=args.max_font_size,
+            min_font_size=args.min_font_size,
+            padding_px=args.padding,
+            readable_font_size=args.readable_font_size,
+        )
+    except BubbleFitError as exc:
+        print(f"Bubble fit failed: {exc}", file=sys.stderr)
+        return 2
+    write_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "raqm_available": report["raqm_available"],
+        "case_count": report.get("case_count"),
+        "summary": report["summary"],
+    }, ensure_ascii=False, indent=2))
+    return 0 if report["raqm_available"] else 2
+
+
 def command_ocr_poc(args: argparse.Namespace) -> int:
     print(
         "Running synthetic OCR samples on CPU; first use may download model weights.",
@@ -292,6 +324,32 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path(r"C:\Windows\Fonts\tahoma.ttf"),
     )
     image_poc.set_defaults(handler=command_image_poc)
+
+    bubble_fit = sub.add_parser("bubble-fit")
+    bubble_fit.add_argument(
+        "--annotations",
+        type=Path,
+        default=ROOT / "reports" / "manga-test-dep-region-annotations.json",
+    )
+    bubble_fit.add_argument("--dataset", type=Path, default=DATASET)
+    bubble_fit.add_argument(
+        "--font",
+        type=Path,
+        default=Path(r"C:\Windows\Fonts\tahoma.ttf"),
+    )
+    bubble_fit.add_argument("--max-font-size", type=int, default=64)
+    bubble_fit.add_argument("--readable-font-size", type=int, default=18)
+    bubble_fit.add_argument("--min-font-size", type=int, default=8)
+    bubble_fit.add_argument("--padding", type=int, default=6)
+    bubble_fit.add_argument(
+        "--limit", type=int, default=None, help="maximum number of dataset texts"
+    )
+    bubble_fit.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "bubble-fit.json",
+    )
+    bubble_fit.set_defaults(handler=command_bubble_fit)
 
     ocr_poc = sub.add_parser("ocr-poc")
     ocr_poc.add_argument(

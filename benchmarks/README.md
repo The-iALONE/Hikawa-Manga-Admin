@@ -153,8 +153,33 @@ PATH="$PWD/.venv/Scripts:$PATH" .venv/Scripts/hikawa-p0.exe image-poc --output r
 
 Verified result on 2026-12-12: `raqm_available: true`, `raqm_vs_basic_different_pixels: 9015`, pixel preservation passed, exit code 0. The RAQM sample joins Persian letters in correct RTL order; the basic sample shows disconnected, reversed letters.
 
+### Persian bubble fit (RAQM)
+
+`hikawa-p0 bubble-fit` measures how Persian dialogue fits annotated speech-bubble boxes. For each text and box it tries the largest font size down to the smallest, wraps on spaces with measured widths, and reports the chosen size, line count and overflow ratio. Boxes come from `reports/manga-test-dep-region-annotations.json`; texts come from `reference_persian` in `benchmarks/data/dialogues.jsonl`.
+
+```bash
+PATH="$PWD/.venv/Scripts:$PATH" .venv/Scripts/hikawa-p0.exe bubble-fit --output reports/bubble-fit.json
+```
+
+Options: `--max-font-size` (default 64), `--min-font-size` (8), `--padding` (6), `--readable-font-size` (18), `--limit`, `--font`, `--annotations`, `--dataset`. Font sizes are absolute pixels on the source page.
+
+Measured on 2026-12-12 (RAQM, Tahoma, 15 dataset texts × 10 annotated bubbles = 150 pairs): all 150 pairs fit, the smallest chosen size was 21 px, the median 45.5 px, 46 pairs hit the 64 px cap, and no pair fell below the 18 px readable size. This is a synthetic pairing: every dataset sentence is tested in every bubble, so it is not a real page layout result. Bubble outlines are treated as rectangles, so the round bubble shape is ignored.
+
 ### Pango is blocked on this host
 
-Pango 1.59.0 was extracted from the MSYS2 mingw64 packages (27-package dependency closure) into an external tools folder, and `pango-view.exe` is present. It cannot run: Windows Application Control returns `WinError 4551` (`An Application Control policy has blocked this file`) when loading `libpango-1.0-0.dll` and `libpangocairo-1.0-0.dll`. The GTK3 runtime installer is blocked the same way. Do not disable the policy. The Pango comparison needs an approved Pango runtime or a policy exception; until then, RAQM is the only verified shaper on this machine. Cairo, HarfBuzz, FreeType and fontconfig DLLs do load.
+Pango 1.59.0 was extracted from the MSYS2 mingw64 packages (27-package dependency closure) into an external tools folder, and `pango-view.exe` is present. It cannot run: Windows returns `WinError 4551` (`An Application Control policy has blocked this file`) when loading `libpango-1.0-0.dll` and `libpangocairo-1.0-0.dll`. The GTK3 runtime installer is blocked the same way. The blocker is Smart App Control (`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy` → `VerifiedAndReputablePolicyState = 1`), which has no per-file allowlist. Do not disable it: turning it off cannot be undone without reinstalling Windows. Cairo, HarfBuzz, FreeType and fontconfig DLLs do load.
+
+### Run the Pango comparison on Linux
+
+Pango is native on Linux, so the comparison runs there (WSL, a Linux VM, or a Linux CI runner). `benchmarks/pango_compare.py` renders the same sample text with `pango-view` and with Pillow/RAQM, then reports ink-box sizes and an aligned pixel-difference ratio.
+
+```bash
+sudo apt-get install -y pango1.0-tools libpango1.0-dev libraqm0 fonts-vazirmatn
+bash benchmarks/pango_compare.sh
+```
+
+The script needs a font with Arabic glyphs (`--font` overrides the default Vazirmatn/Noto lookup). It writes `reports/pango-persian.png`, `reports/raqm-persian.png`, `reports/pango-vs-raqm.png`, and with the wrapper `reports/pango-vs-raqm.json`. Exit codes: `2` = `pango-view` missing, `3` = font missing, `4` = Pillow has no RAQM.
+
+Status: the script is written but has not run on a Linux host yet, so Pango still has no measured result. Only the render and difference logic ran on Windows.
 
 Cloud-compatible endpoints can use `--api-key-env`; API keys are read from environment variables, never stored in frontend or source.
