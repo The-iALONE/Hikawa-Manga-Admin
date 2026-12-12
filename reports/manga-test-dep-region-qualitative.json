@@ -2,9 +2,10 @@
   "timestamp": "2026-12-10T14:25:03.130903+00:00",
   "purpose": "qualitative test-only full-page region detection; not a benchmark dataset or accuracy score",
   "engine": "EasyOCR detector only (English reader, CPU; recognition not run)",
-  "ground_truth_available": true,
-  "ground_truth_status": "provisional visual annotation added after the detector run; not independently reviewed",
-  "ground_truth_file": "reports\\manga-test-dep-region-annotations.json",
+  "ground_truth_available": false,
+  "annotation_available": true,
+  "annotation_status": "provisional visual review by one annotator after prior detector exposure; not blind or independent",
+  "annotation_file": "reports\\manga-test-dep-region-annotations.json",
   "images": [
     {
       "image": "this-is-just-for-test1.jpg",
@@ -454,6 +455,6 @@
   "region_grouping": {
     "method": "conservative spatial proximity over EasyOCR line boxes",
     "reading_order_scored": false,
-    "caveat": "the output remains a qualitative proposal; the later annotations and pilot metrics are provisional and not an independent benchmark"
+    "caveat": "the output remains a qualitative proposal; annotations were reviewed against originals but are not blind ground truth or an independent benchmark"
   }
 }

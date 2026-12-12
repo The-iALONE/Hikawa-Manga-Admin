@@ -1,14 +1,17 @@
 {
-  "purpose": "Local two-page pilot only; not a formal benchmark result",
-  "engine": "Existing EasyOCR detect() line boxes, grouped with spatial proximity; OCR recognition was not run for this region pass",
+  "reviewed_at": "2026-12-12",
+  "purpose": "Local two-page reviewed pilot only; not a formal benchmark or independent ground-truth score",
+  "engine": "Existing EasyOCR detect() line boxes grouped by the existing spatial-proximity heuristic; recognition was not run for this region pass",
   "iou_threshold": 0.5,
   "annotation_file": "reports/manga-test-dep-region-annotations.json",
+  "annotation_status": "provisional_reviewed_single_annotator_not_blind",
   "source_images_included": false,
   "caveats": [
-    "Only two pages; all annotations and reading-order labels are provisional and unreviewed.",
-    "Annotations were made after inspecting the detector previews, so region IoU scores may be biased high.",
-    "This detector does not predict bubble outlines or semantic classes; bubble detection and type classification are not scored.",
-    "The EasyOCR raw line box touching the ellipsis does not isolate it; tiny-mark localization is evaluated separately."
+    "Two pages only. Annotation boxes and reading-order labels were visually checked against original unoverlaid images by one reviewer.",
+    "The reviewer had inspected EasyOCR outputs earlier; this is not a blind review or independent ground truth, so region scores may be biased high.",
+    "Bubble/enclosure boxes are annotations only; EasyOCR bubble detection and semantic text classification were not run or scored.",
+    "Reading-order score uses a simple global geometry sort (top-to-bottom, then right-to-left) and does not infer panels or manga flow.",
+    "Special marks are checked against raw EasyOCR line-box localization; recognition was not run and text recognition accuracy is not measured."
   ],
   "summary": {
     "grouped_text_region_detection": {
@@ -54,10 +57,11 @@
       }
     },
     "reading_order": {
+      "baseline": "global center-coordinate sort: top-to-bottom, then right-to-left; no panel detection",
       "exact_pages": 1,
       "page_count": 2,
       "page_exact_accuracy": 0.5,
-      "pairwise_accuracy": 0.9311,
+      "pairwise_accuracy": 0.8966,
       "ordered_region_count": 10
     },
     "special_mark_localization": {
@@ -68,6 +72,12 @@
           "image": "Manga-test-dep/this-is-just-for-test1.jpg",
           "mark_id": "p1-m01",
           "kind": "vertical_ellipsis",
+          "bbox": [
+            194,
+            1008,
+            211,
+            1056
+          ],
           "best_raw_line_detection_iou": 0.0025,
           "localized_at_iou_0_5": false
         },
@@ -75,12 +85,18 @@
           "image": "Manga-test-dep/this-is-just-for-test2.jpg",
           "mark_id": "p2-m01",
           "kind": "exclamation_mark",
+          "bbox": [
+            157,
+            790,
+            200,
+            976
+          ],
           "best_raw_line_detection_iou": 0.0,
           "localized_at_iou_0_5": false
         }
       ]
     },
-    "bubble_detection": "not evaluated; bubble boxes are annotations only"
+    "enclosure_detection": "not evaluated; enclosure boxes are annotations only"
   },
   "pages": [
     {
@@ -101,7 +117,7 @@
       "reading_order": {
         "exact": false,
         "matched_region_count": 8,
-        "pairwise_accuracy": 0.9286
+        "pairwise_accuracy": 0.8929
       }
     },
     {
