@@ -165,6 +165,27 @@ Options: `--max-font-size` (default 64), `--min-font-size` (8), `--padding` (6),
 
 Measured on 2026-12-12 (RAQM, Tahoma, 15 dataset texts × 10 annotated bubbles = 150 pairs): all 150 pairs fit, the smallest chosen size was 21 px, the median 45.5 px, 46 pairs hit the 64 px cap, and no pair fell below the 18 px readable size. This is a synthetic pairing: every dataset sentence is tested in every bubble, so it is not a real page layout result. Bubble outlines are treated as rectangles, so the round bubble shape is ignored.
 
+### Cleaning benchmark (OpenCV vs LaMa)
+
+`cleaning-benchmark` builds a mask from the annotated text regions, runs Telea, Navier-Stokes and LaMa inpainting, and reports how many pixels changed outside the mask, how much text tone disappeared inside it, and the time per page. Outputs: `reports/cleaning-benchmark.json` and one preview strip per method and page in `reports/cleaning-benchmark/`.
+
+LaMa needs its own environment, because `simple-lama-inpainting` pins numpy < 2 and would downgrade numpy and Pillow for the main venv:
+
+```bash
+python -m venv .venv-lama
+.venv-lama/Scripts/python -m pip install simple-lama-inpainting
+```
+
+```bash
+PATH="$PWD/.venv/Scripts:$PATH" .venv/Scripts/hikawa-p0.exe cleaning-benchmark
+```
+
+The command finds `.venv-lama` by itself; `--lama-python` overrides it, and a missing LaMa environment is reported as unavailable instead of failing the run. On Linux use `.venv-lama/bin/python`.
+
+Measured on 2026-12-12 on the two annotated pages (14 text regions, masks of 346,827 and 256,219 pixels, margin 3 px, `cv2.inpaint` radius 3): all three methods changed **0 pixels outside the mask**, both in their raw output and after compositing only the masked area back onto the page. Text removal ratio (the larger of the dark-pixel drop and the light-pixel drop): page 1, dark text — Telea 0.991, NS 0.989, LaMa 0.994; page 2, white text on a black panel — Telea 0.479, NS 0.607, LaMa 0.740. Time per page: Telea 0.32 s, NS 0.28 s, LaMa 30.5 s and 34.3 s on CPU.
+
+Visual check of the previews: both OpenCV methods leave blurred smears where the letters were. LaMa fills cleanly on the flat bubble and the black panel, but on page 2 one text region sits on a character face (the SFX region); LaMa repainted that area as flat black and erased the drawing. The mask is the text box plus 3 px, so any method loses artwork when the text lies on top of the art. A mask limited to the glyph pixels, and a bounded LaMa patch, are needed before either method can be called production-ready.
+
 ### Pango is blocked on this host
 
 Pango 1.59.0 was extracted from the MSYS2 mingw64 packages (27-package dependency closure) into an external tools folder, and `pango-view.exe` is present. It cannot run: Windows returns `WinError 4551` (`An Application Control policy has blocked this file`) when loading `libpango-1.0-0.dll` and `libpangocairo-1.0-0.dll`. The GTK3 runtime installer is blocked the same way. The blocker is Smart App Control (`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy` → `VerifiedAndReputablePolicyState = 1`), which has no per-file allowlist. Do not disable it: turning it off cannot be undone without reinstalling Windows. Cairo, HarfBuzz, FreeType and fontconfig DLLs do load.

@@ -14,6 +14,14 @@ from .bubble_fit import (
     load_persian_texts,
     run_bubble_fit,
 )
+from .cleaning_benchmark import (
+    ALL_METHODS,
+    CleaningBenchmarkError,
+    default_lama_script,
+    load_cleaning_pages,
+    run_cleaning_benchmark,
+    write_cleaning_report,
+)
 from .cost import CostEstimate
 from .dataset import load_dialogues
 from .image_poc import run_image_poc
@@ -305,6 +313,46 @@ def command_region_benchmark(args: argparse.Namespace) -> int:
     return 0
 
 
+def default_lama_python() -> Path | None:
+    for relative in (".venv-lama/Scripts/python.exe", ".venv-lama/bin/python"):
+        candidate = ROOT / relative
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def command_cleaning_benchmark(args: argparse.Namespace) -> int:
+    print(
+        "Running inpainting on the annotated text regions; LaMa runs in "
+        "its own interpreter and may be slow on CPU.",
+        flush=True,
+    )
+    try:
+        pages = load_cleaning_pages(args.annotations, args.image_root)
+        report = run_cleaning_benchmark(
+            pages,
+            args.methods,
+            args.preview_directory,
+            args.lama_python or default_lama_python(),
+            args.lama_script,
+            margin=args.margin,
+            radius=args.radius,
+        )
+    except CleaningBenchmarkError as exc:
+        print(f"Cleaning benchmark failed: {exc}", file=sys.stderr)
+        return 2
+    write_cleaning_report(report, args.output)
+    print(json.dumps({
+        "report": str(args.output),
+        "page_count": len(pages),
+        "summary": {
+            name: method["summary"] for name, method in report["methods"].items()
+        },
+        "unavailable": report["unavailable"],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
 def command_webhook_test(args: argparse.Namespace) -> int:
     report = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -529,6 +577,37 @@ def build_parser() -> argparse.ArgumentParser:
         help="Svix application id or uid that receives the completed event",
     )
     benchmark.set_defaults(handler=command_benchmark)
+
+    cleaning = sub.add_parser("cleaning-benchmark")
+    cleaning.add_argument(
+        "--annotations",
+        type=Path,
+        default=ROOT / "reports" / "manga-test-dep-region-annotations.json",
+    )
+    cleaning.add_argument("--image-root", type=Path, default=ROOT)
+    cleaning.add_argument(
+        "--methods", nargs="+", choices=ALL_METHODS, default=list(ALL_METHODS)
+    )
+    cleaning.add_argument("--margin", type=int, default=3)
+    cleaning.add_argument("--radius", type=int, default=3)
+    cleaning.add_argument(
+        "--lama-python",
+        type=Path,
+        default=None,
+        help="interpreter of the environment that has simple-lama-inpainting",
+    )
+    cleaning.add_argument("--lama-script", type=Path, default=default_lama_script())
+    cleaning.add_argument(
+        "--preview-directory",
+        type=Path,
+        default=ROOT / "reports" / "cleaning-benchmark",
+    )
+    cleaning.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "reports" / "cleaning-benchmark.json",
+    )
+    cleaning.set_defaults(handler=command_cleaning_benchmark)
 
     webhook_test = sub.add_parser("webhook-test")
     webhook_test.add_argument(

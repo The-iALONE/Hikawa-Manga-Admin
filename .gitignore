@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .env
 .venv-ocr-compare/
+.venv-lama/
 dist/
 build/
 reports/
