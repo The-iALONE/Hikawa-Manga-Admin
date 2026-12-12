@@ -30,6 +30,11 @@ from .region_annotations import (
 )
 from .region_benchmark import run_region_benchmark, write_region_benchmark_report
 from .schema import validate_candidate
+from .webhooks import (
+    WebhookError,
+    send_benchmark_completed,
+    send_ocr_comparison_completed,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -146,6 +151,14 @@ def command_smoke(args: argparse.Namespace) -> int:
     return 0 if valid else 2
 
 
+def send_webhook(sender, app_id: str, report: dict) -> dict:
+    try:
+        return {"sent": True, **sender(app_id, report)}
+    except WebhookError as exc:
+        print(f"Webhook not sent: {exc}", file=sys.stderr)
+        return {"sent": False, "error": f"{type(exc).__name__}: {exc}"}
+
+
 def command_benchmark(args: argparse.Namespace) -> int:
     provider = OpenAICompatibleProvider(
         base_url=args.base_url,
@@ -162,14 +175,19 @@ def command_benchmark(args: argparse.Namespace) -> int:
     )
     report["environment"]["gpu"] = nvidia_gpu_summary()
     write_report(report, args.output)
-    print(json.dumps({
+    summary = {
         "report": str(args.output),
         "record_count": report["record_count"],
         "strategies": {
             name: {key: value for key, value in summary.items() if key != "entries"}
             for name, summary in report["strategies"].items()
         },
-    }, ensure_ascii=False, indent=2))
+    }
+    if args.webhook_app:
+        summary["webhook"] = send_webhook(
+            send_benchmark_completed, args.webhook_app, report
+        )
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -252,11 +270,16 @@ def command_ocr_compare(args: argparse.Namespace) -> int:
         print(f"OCR engine unavailable: {exc}", file=sys.stderr)
         return 2
     write_ocr_comparison_report(report, args.output)
-    print(json.dumps({
+    summary = {
         "report": str(args.output),
         "sample_count": report["sample_count"],
         "engines": report["engines"],
-    }, ensure_ascii=False, indent=2))
+    }
+    if args.webhook_app:
+        summary["webhook"] = send_webhook(
+            send_ocr_comparison_completed, args.webhook_app, report
+        )
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -279,6 +302,22 @@ def command_region_benchmark(args: argparse.Namespace) -> int:
         "page_count": report["page_count"],
         "summary": report["summary"],
     }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def command_webhook_test(args: argparse.Namespace) -> int:
+    report = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "dataset": "webhook-smoke-test",
+        "record_count": 0,
+        "strategies": {},
+    }
+    try:
+        delivery = send_benchmark_completed(args.app, report)
+    except WebhookError as exc:
+        print(f"Webhook not sent: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps({"webhook": delivery}, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -403,6 +442,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=ROOT / "reports" / "ocr-engine-comparison.json",
     )
+    ocr_compare.add_argument(
+        "--webhook-app",
+        default="",
+        help="Svix application id or uid that receives the completed event",
+    )
     ocr_compare.set_defaults(handler=command_ocr_compare)
 
     region_benchmark = sub.add_parser("region-benchmark")
@@ -479,7 +523,20 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=ROOT / "reports" / "qwen-local-benchmark.json",
     )
+    benchmark.add_argument(
+        "--webhook-app",
+        default="",
+        help="Svix application id or uid that receives the completed event",
+    )
     benchmark.set_defaults(handler=command_benchmark)
+
+    webhook_test = sub.add_parser("webhook-test")
+    webhook_test.add_argument(
+        "--app",
+        required=True,
+        help="Svix application id or uid that receives the sample event",
+    )
+    webhook_test.set_defaults(handler=command_webhook_test)
 
     return parser
 
