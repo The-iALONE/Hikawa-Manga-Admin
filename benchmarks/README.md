@@ -151,6 +151,10 @@ Official Pillow wheels include libraqm, but load `fribidi.dll` at runtime. Witho
 PATH="$PWD/.venv/Scripts:$PATH" .venv/Scripts/hikawa-p0.exe image-poc --output reports/persian-render-poc.png
 ```
 
-Verified result on 2026-12-12: `raqm_available: true`, `raqm_vs_basic_different_pixels: 9015`, pixel preservation passed, exit code 0. The RAQM sample joins Persian letters in correct RTL order; the basic sample shows disconnected, reversed letters. `pango-view` is still not installed, so the Pango comparison remains open.
+Verified result on 2026-12-12: `raqm_available: true`, `raqm_vs_basic_different_pixels: 9015`, pixel preservation passed, exit code 0. The RAQM sample joins Persian letters in correct RTL order; the basic sample shows disconnected, reversed letters.
+
+### Pango is blocked on this host
+
+Pango 1.59.0 was extracted from the MSYS2 mingw64 packages (27-package dependency closure) into an external tools folder, and `pango-view.exe` is present. It cannot run: Windows Application Control returns `WinError 4551` (`An Application Control policy has blocked this file`) when loading `libpango-1.0-0.dll` and `libpangocairo-1.0-0.dll`. The GTK3 runtime installer is blocked the same way. Do not disable the policy. The Pango comparison needs an approved Pango runtime or a policy exception; until then, RAQM is the only verified shaper on this machine. Cairo, HarfBuzz, FreeType and fontconfig DLLs do load.
 
 Cloud-compatible endpoints can use `--api-key-env`; API keys are read from environment variables, never stored in frontend or source.
