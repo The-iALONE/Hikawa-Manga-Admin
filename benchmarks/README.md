@@ -136,7 +136,7 @@ After the server reports ready, open another PowerShell and run:
 
 The benchmark runs the same dialogue set using one structured call and three individual calls, validates the outputs, records latency/provider token usage and writes per-example responses. Human quality scoring remains a separate step; the reference translations are not sent to the model.
 
-`image-poc` checks exact preservation outside a synthetic approved mask and renders a Persian RAQM-vs-basic comparison when the installed Pillow build supports libraqm. On Windows builds without libraqm, it reports the rendering blocker without producing a misleading image; Pango comparison remains pending until a Pango runtime is available.
+`image-poc` checks exact preservation outside a synthetic approved mask and renders a Persian RAQM-vs-basic comparison when the installed Pillow build supports libraqm. On Windows builds without libraqm, it reports the rendering blocker without producing a misleading image. The Pango comparison cannot run on this Windows host (see below); it ran in WSL instead.
 
 ### Enable RAQM (FriBiDi) on Windows
 
@@ -180,6 +180,6 @@ bash benchmarks/pango_compare.sh
 
 The script needs a font with Arabic glyphs (`--font` overrides the default Vazirmatn/Noto lookup). It writes `reports/pango-persian.png`, `reports/raqm-persian.png`, `reports/pango-vs-raqm.png`, and with the wrapper `reports/pango-vs-raqm.json`. Exit codes: `2` = `pango-view` missing, `3` = font missing, `4` = Pillow has no RAQM.
 
-Status: the script is written but has not run on a Linux host yet, so Pango still has no measured result. Only the render and difference logic ran on Windows.
+Measured on 2026-12-12 in WSL Ubuntu 26.04 (pango-view 1.57.0, Pillow 13.0.0 with RAQM, `Vazirmatn-Regular.ttf`, 34 px sample text, `--rtl` passed): Pango ink box 659×36 px, RAQM ink box 655×36 px, `aligned_diff_ratio` 0.1985. Both renderings shape the Persian letters joined and in the correct RTL order, and the ink heights match exactly. The width differs by 4 px (0.6 %), which points to glyph advances, not to different shaping. The 0.198 ratio is a per-pixel comparison after scaling both ink boxes to 200 px height, so anti-aliasing and hinting differences also count. Do not read it as a shaping error.
 
 Cloud-compatible endpoints can use `--api-key-env`; API keys are read from environment variables, never stored in frontend or source.
