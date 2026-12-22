@@ -1,6 +1,7 @@
 # نقشه‌راه معماری فنی و توسعه Hikawa Manga Admin
 
-**نسخه:** 2.0 — Revised<br>
+**نسخه:** 2.1 — Revised<br>
+**آخرین بازبینی:** 2026-12-22<br>
 **تاریخ تهیه:** 2026-12-08<br>
 **وضعیت:** Phase 0 prototype و benchmark در حال اجرا است؛ کد production هنوز شروع نشده است<br>
 
@@ -50,6 +51,14 @@
 9. Phase 0 اکنون English OCR، Japanese OCR، cleaning، Persian rendering، Qwen local و cloud benchmark را هم‌زمان و به‌روز اولویت می‌دهد.
 10. job deduplication، retry/lease، revision immutability و isolated GPU execution قوی‌تر تعریف می‌شوند.
 11. هر پروژه‌ی open-source بررسی license، dependencies، model license و coupling محدود می‌شود.
+
+## Significant Changes in Version 2.1
+
+- PolyStrata در کنار llama.cpp برای Qwen محلی benchmark شود.
+- دسترسی به OpenAI API اکنون اعلام شده است؛ smoke test و benchmark مدل‌های اقتصادی و قوی در اولویت هستند. کلید در محیط اجرایی و دسترسی به مدل‌ها هنوز تأیید نشده است.
+- مدل‌های رایگان و تخصصی فارسی و Pipeline ساده‌ی ترجمه دقیق → روان‌سازی → بررسی معنا → تأیید انسان آزمایش شوند.
+- Smart App Control اکنون خاموش است (مقدار رجیستری `0` در 2026-12-22)؛ اجرای Native Pango دوباره آزمایش شود.
+- پایان Phase 0 شامل پردازش آزمایشی یک صفحه کامل مانگا و اندازه‌گیری کیفیت، زمان و هزینه است.
 
 ---
 
@@ -675,6 +684,31 @@ Schema validation الزامی است؛ output بدون valid JSON ذخیره ن
 
 حداکثر 8–12K context برای ordinary dialogue و فقط در tasks پیچیده بیشتر باشد.
 
+## 8.4.1 Pipeline ترجمه‌ی چندمرحله‌ای (Hybrid)
+
+نمونه‌ی اولیه با سه مرحله‌ی متوالی و مدل قابل تنظیم برای هر مرحله ساخته شود. انتخاب اولیه یک فرضیه‌ی قابل آزمایش است:
+
+| مرحله | مدل اولیه | مسئولیت |
+|---|---|---|
+| ترجمه دقیق | Qwen3.6 + PolyStrata | انتقال مفهوم، لحن، اصطلاحات و Context |
+| روان‌سازی | بهترین مدل تخصصی فارسی در benchmark | فارسی طبیعی و محاوره‌ای بدون تغییر معنا |
+| بررسی صحت | GPT-6 Luna | مقایسه متن انگلیسی، ترجمه اولیه و روان‌شده؛ گزارش حذف، اضافه، تغییر مفهوم یا لحن و پیشنهاد اصلاح |
+| تأیید | مترجم انسانی | مشاهده تمام نسخه‌ها، انتخاب یا ویرایش و تأیید نهایی |
+
+هر مرحله از Context مرتبط و تأییدشده‌ی Story Memory، واژه‌نامه و دیالوگ‌های اطراف استفاده می‌کند. متن ژاپنی فقط در صورت alignment معتبر وارد بررسی شود. نسخه‌های میانی، گزارش و provenance به‌صورت immutable ذخیره شوند و هیچ پیشنهاد AI خودکار جایگزین draft دستی نشود. بررسی صحت معنایی معادل تأیید انسانی نیست.
+
+پیاده‌سازی MVP فقط به Provider Adapter، اجرای ترتیبی Pipeline، configuration مدل‌ها و validation خروجی نیاز دارد. هر مرحله قابل غیرفعال‌کردن و rerun مستقل است؛ مدل مشترک یا متفاوت قابل انتخاب است. Multi-Agent و routing خودکار پیچیده فعلاً لازم نیست. سه candidate مستقل بخش 8.2 همچنان قابل استفاده‌اند؛ روان‌سازی یک candidate نسخه‌ی مستقل دیگری محسوب نمی‌شود.
+
+| حالت | ترجمه | روان‌سازی | بررسی صحت |
+|---|---|---|---|
+| Offline | محلی | محلی | محلی |
+| Economy | محلی | محلی | Luna |
+| Balanced | مدل اقتصادی برنده | مدل فارسی برنده | Luna/Terra |
+| Quality | مدل برنده‌ی کیفیت | مدل فارسی برنده | Sol |
+| Custom | انتخاب کاربر | انتخاب کاربر | انتخاب کاربر |
+
+این ترکیب‌ها پس از benchmark تنظیم می‌شوند. ترجمه مستقیم، ترجمه با Context، ترجمه چند دیالوگ یک صحنه (با حفظ شناسه و ترتیب هر دیالوگ)، Pipeline کاملاً محلی و Pipeline محلی/API مقایسه شوند. روش چندمرحله‌ای فقط در صورت بهبود قابل اندازه‌گیری کیفیت یا هزینه انتخاب شود.
+
 ---
 
 ## 8.5 OCR architecture
@@ -700,7 +734,6 @@ flowchart LR
 
 | project/provider | role | license/action |
 |---|---|---|
-| Comic Text Detector | manga text/bubble mask detection | Apache/adapter; benchmark license with specific released commit |
 | Manga OCR | Japanese cropped-text recognition | Apache-2.0; recognition only, not bubble detection |
 | EasyOCR | generic English/Japanese fallback | Apache-2.0; benchmark, especially stylized manga text |
 | PaddleOCR / PP-OCR | detection/recognition with strong document pipeline | Apache-2.0; optional Windows/engine dependency benchmark |
@@ -848,7 +881,6 @@ PSD support در MVP کامل ادعا نمی‌شود. باید first with read
 
 Primary research:
 
-- `dmMaze/comic-text-detector` برای manga/comic text detection.
 - segmentation masks می‌توانند توسط detector یا custom OpenCV refined شوند.
 - vertical/horizontal writing با reading order جدا.
 - SFX نباید همیشه detected text برای cleaning یا translation باشد.
@@ -871,13 +903,16 @@ Mask format:
 3. mask پیش از inpainting بر اساس زبان فیلتر می‌شود (`--input-language en`). SFX ژاپنی روی صورت شخصیت باید دست‌نخورده بماند. این فیلتر در Phase 0 اجرا و چشمی بررسی شد: صفحه ۲ که پیش‌تر با LaMa سیاه شده بود، حالا دو حباب خالی و تمیز دارد و طرح شخصیت سالم است.
 4. خروجی LaMa روی حباب و پنل تیره تمیز است؛ خط حباب و نقاشی اطراف mask تغییر نمی‌کند.
 5. manga-specific wrappers همچنان فقط adapter آزمایشی هستند و diffusion برای whole page مجاز نیست.
+6. اجرای GPU (۲۰۲۶-۱۲-۲۲): LaMa با `torch 2.11.0+cu128` روی GTX 1650 روی صفحه‌ی ۲ (تست) ‏۳.۶۵s استنتاج داشت، در برابر ۳۴.۶۸s روی CPU. با بارگذاری مدل ۴.۷s می‌شود. خروجی GPU با CPU حداکثر ۱ سطح اختلاف دارد.
+7. صفحه‌های واقعی ۳ و ۷ (۲۰۲۶-۱۲-۲۲): با mask کادر+۳px همه‌ی متن‌های انگلیسی پاک شد (حذف جوهر ۰.۸۴۶ و ۰.۹۱۹) و ۰ پیکسل بیرون mask تغییر کرد. SFX ژاپنی (ダッ، イラ، ハハハ، ぐ، カッ) دست‌نخورده ماند. مشکل: کادر داخل حباب را سفید صاف می‌کند، خط حباب و گرادیان را می‌پوشاند و در حباب فلش صفحه ۳ (`WE'RE VERY SORRY!!!`) خروجی خراب شد.
 
 بقیه‌ی کار پیش از production:
 
-- mask بر اساس پیکسل حروف، نه کادر کامل، تا screentone و گرادیان داخل حباب حفظ شود.
+- detector و فیلتر SFX: هنوز detector مناسبی انتخاب نشده. فیلتر زبان باید از روی OCR یا کادر دستی بیاید.
+- mask بر اساس پیکسل حروف (glyph mask): تا خط‌های حباب فلش و نقاشی (مثل هایلایت گوش) پاک نشوند و screentone و گرادیان داخل حباب بماند.
 - محدودکردن patch ارسالی به LaMa تا خط نازک مرز mask حذف شود.
-- اجرای LaMa روی GPU تا ۳۵ ثانیه‌ی هر صفحه روی CPU به چند ثانیه برسد.
-- ارزیابی روی صفحه‌ی واقعی با SFX روی نقاشی و با متن انگلیسی روی grayscale.
+- adapter GPU داخل برنامه (فعلاً فقط helper خط فرمان `benchmarks/lama_inpaint.py --device` تست شده است).
+- ارزیابی روی صفحه‌های بیشتر با SFX روی نقاشی و با متن انگلیسی روی grayscale.
 
 ## 11.5 Pixel preservation invariant
 
@@ -1017,7 +1052,7 @@ Retries برای transient provider/network/job errors؛ no retry برای schem
 ```text
 Task Service
   -> provider route (local-qwen | local-small | economy-cloud | premium-cloud)
-  -> llama-server OpenAI-compatible API
+  -> llama-server / PolyStrata OpenAI-compatible API
   -> JSON schema validator
   -> provenance/audit store
 ```
@@ -1030,6 +1065,8 @@ Task Service
 - `-ngl` با GPU layers آزمایش شود؛ مدل 35B quantized weightها stream از RAM می‌گیرد.
 - MTP flags: repository instructions فعلی `--spec-type draft-mtp --spec-draft-n-max 2` و `-np 1` را پیشنهاد می‌کنند.
 - `-np > 1` و `--mmproj` در MTP mode ترکیب فعلی توسط upstream documentation تأیید نشده است؛ release/build local باید smoke-test شود.
+
+**PolyStrata:** [مخزن بالادستی](https://github.com/simplexai-labs/PolyStrata). کاربر سرعت بالاتر را گزارش کرده؛ محل نصب، نسخه و سرعت واقعی روی سیستم هنوز تأیید نشده‌اند. با llama.cpp روی GGUF/quantization، prompt و context یکسان (4K/8K/16K/32K) مقایسه شود: prefill و generation tok/s، تأخیر، peak RAM/VRAM، پایداری، JSON و کیفیت ترجمه. سازگاری endpoint محلی با adapter بررسی شود؛ موتور برنده پس از benchmark پیش‌فرض شود و fallback حفظ گردد.
 
 ### Measured baseline
 
@@ -1064,8 +1101,8 @@ official model card این model را vision encoder دارا و repository آن
 | Story Memory update | Qwen local as candidate only | human approval mandatory |
 | glossary suggestions | smaller local/Qwen local | human approved glossary |
 | translation candidates | benchmark-driven local vs economical cloud | premium cloud for difficult chapters |
-| manual polishing | premium cloud initially only until benchmark proves local | Qwen local for drafts/second pass |
-| quality analysis | premium cloud or two-model judge | human review always |
+| manual polishing | benchmark-driven Persian local or cloud | stronger cloud when quality requires it |
+| quality analysis | GPT-6 Luna as initial semantic checker | Terra/Sol when needed; human review always |
 | English-Japanese comparison | premium cloud | local benchmark only with aligned sources |
 | structured JSON | Qwen local after schema benchmark | economical cloud/premium on validator failure |
 | OCR correction/dialogue interpretation | local text model; OCR engine remains separate | human correction |
@@ -1088,10 +1125,10 @@ Routing انتخاب قطعی نیست؛ با fixed benchmark result باید ad
 
 ## 14.3 Routing recommendation
 
-- **Economical candidate model:** DeepSeek Flash
-- **High-quality first benchmark:** Claude Sonnet 5.5
-- **Alternatives:** GPT-6.2 Sol و DeepSeek V4 Pro
-- **Local test/fallback:** Qwen3.6-35B-A3B UD-Q2_K_XL; smaller local and TranslateGemma برای lightweight tasks اگر VRAM/latency مناسب باشد
+- **OpenAI (اولویت فعلی):** GPT-6 Luna برای ترجمه اقتصادی و بررسی معنا؛ GPT-6.1 Terra برای حد میانی؛ GPT-6.2 Sol برای مقایسه کیفیت. GPT-6.3 Astra فقط در صورت نیاز و بودجه.
+- **Local:** Qwen3.6-35B-A3B UD-Q2_K_XL با PolyStrata/llama.cpp به عنوان نامزد ترجمه اولیه، Story Memory و خلاصه‌سازی؛ با همان معیارها و داده‌های مدل‌های پولی ارزیابی شود.
+- **رایگان و تخصصی فارسی:** تحقیق نسخه‌های جدید Hugging Face و مدل‌های TranslateGemma، Gemma، Aya Expanse، NLLB-200، MADLAD-400، PersianMind و Dorna؛ همچنین مدل‌های رایگان OpenRouter و Hugging Face. پشتیبانی فارسی، مجوز وزن‌ها، قابلیت اجرا، محدودیت سهمیه/API و کیفیت واقعی پیش از انتخاب بررسی شوند.
+- **Alternatives:** DeepSeek، Claude و Gemini در صورت دسترسی بعدی؛ فعلاً وابستگی به خرید API دیگر لازم نیست.
 
 این recommendation production final نیست؛ final winner فقط از benchmark manual dataset انتخاب می‌شود.
 
@@ -1115,6 +1152,8 @@ Routing انتخاب قطعی نیست؛ با fixed benchmark result باید ad
 ## 14.6 Fixed benchmark strategy
 
 یک fixed set از manga dialogue برای همه‌ی providerها استفاده می‌شود؛ هیچ model با prompt/version متفاوت یا subset متفاوت ارزیابی نمی‌شود.
+
+مجموعه‌ی ثابت 50–100 دیالوگ (ترجیحاً 100، با داده‌ی واقعی مجاز و ترجمه مرجع انسانی) تهیه شود. هر مدل در ترجمه مستقیم، ترجمه همراه Context و روان‌سازی مستقل بررسی شود. Pipeline چندمرحله‌ای با همان نمونه‌ها و Context مقایسه شود؛ نام مدل هنگام امتیازدهی پنهان باشد و در صورت امکان دو مترجم فارسی داوری کنند. وزن کیفیت: دقت مفهوم 35٪، روانی فارسی 25٪، لحن شخصیت 20٪، درک Context 15٪ و تناسب با حباب 5٪. علاوه بر امتیاز، هزینه‌ی واقعی (شامل reasoning/retry)، latency، JSON validity، RAM/VRAM و زمان اصلاح انسانی ثبت شوند.
 
 پرسنل/دسته‌ها:
 
@@ -1264,15 +1303,7 @@ Repository: https://github.com/zyddnys/manga-image-translator
 - use as reference for pipelines and options
 - not as wholesale implementation
 
-## 17.4 comic-text-detector
-
-Repository: https://github.com/dmMaze/comic-text-detector
-
-- manga/comic text detection
-- use for detection benchmark
-- not assumed final because mask quality and licenses need validation
-
-## 17.5 LaMa
+## 17.4 LaMa
 
 Repository: https://github.com/advimman/lama
 
@@ -1282,11 +1313,11 @@ Repository: https://github.com/advimman/lama
 - benchmark manga texture quality
 - mandatory pixel compositing outside mask in our code
 
-## 17.6 KŌMA Studio
+## 17.5 KŌMA Studio
 
 Repository/project availability باید دقیق‌تر verify شود. بدون verified URL نباید dependency فرض شود. Use only after license/repository activity confirmed.
 
-## 17.7 OCR and licensing review
+## 17.6 OCR and licensing review
 
 | project | license | integration action |
 |---|---|---|
@@ -1294,7 +1325,6 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 | PaddleOCR / PP-OCR | Apache-2.0 | evaluate Windows dependencies and model weights separately |
 | docTR | Apache-2.0 | alternative document OCR provider; benchmark manga crops |
 | Manga OCR | Apache-2.0 | recognition-only adapter |
-| Comic Text Detector | [repository identifies GPL-3.0](https://github.com/dmMaze/comic-text-detector); verify exact commit and pretrained checkpoint terms | not adopted; keep as a candidate only after source/model license and dependency review |
 | LaMa | Apache-2.0 | model weights/license and training dependencies require separate review |
 
 هر OSS recommendation باید:
@@ -1335,7 +1365,7 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 
 **Goal:** انکار ریسک‌های core قبل از coding production.
 
-**Progress snapshot (2026-12-12):**
+**Progress snapshot (2026-12-22، شامل نتایج قبلی):**
 
 | آزمایش | نتیجه‌ی فعلی | محدودیت |
 |---|---|---|
@@ -1343,7 +1373,7 @@ Repository/project availability باید دقیق‌تر verify شود. بدون
 | One call vs three calls | هر دو strategy برای 1 رکورد schema-valid؛ 111.4s در برابر 78.2s | نتیجه برای انتخاب provider کافی نیست؛ خروجی‌ها حجم متفاوت دارند |
 | English/Japanese OCR | docTR انگلیسی: 170/200 exact، CER برابر 0.0587 و WER برابر 0.0939؛ EasyOCR انگلیسی: 58/200 exact، CER برابر 0.0505 و WER برابر 0.2214؛ EasyOCR ژاپنی: 40/75 exact و CER برابر 0.0838؛ Manga OCR ژاپنی: 8/75 exact و CER برابر 0.4169 | CPU؛ 40 متن پایه‌ی انگلیسی و 15 متن ژاپنی با 5 variant؛ تک‌خطی/افقی و synthetic، نتیجه برای انتخاب production کافی نیست. docTR روی ژاپنی ارزیابی نشد؛ PaddleOCR به‌علت Windows Application Control هنگام import اجرا نشد |
 | Page regions / reading order | 55 region روی 10 صفحه‌ی synthetic؛ grouping مکانی EasyOCR: precision 0.9643، recall 0.9818، F1 0.9730؛ English 40/40 و Japanese 14/15؛ reading order دقیق 2/10 (pairwise 0.78). Grouping متکی به bubble components: F1 برابر 0.9818 و order دقیق 9/10 (pairwise 1.0) | هر دو نتیجه synthetic هستند؛ روش دوم از bubbleهای high-contrast کمک می‌گیرد و upper-bound مقایسه است، نه detector مستقل. reading mode از annotation می‌آید؛ صفحه‌ی واقعی، SFX، panel segmentation و تشخیص خودکار جهت هنوز ارزیابی نشده‌اند |
-| Cleaning (English-only mask + LaMa) | اجرای ۲۰۲۶-۱۲-۱۲ با `--input-language en`: از ۱۴ ناحیه‌ی annotate شده فقط ناحیه‌های انگلیسی پاک شدند و دو SFX ژاپنی (`p1-r04`، `p2-r03`) دست‌نخورده ماندند. هر سه روش **۰ پیکسل خارج mask** را تغییر دادند (خام و بعد از ترکیب). صفحه ۲: LaMa ‏۳۴.۶۸s روی CPU، نسبت حذف متن ۰.۷۲۰۳، هر دو حباب خالی و صاف و طرح شخصیت سالم؛ خروجی کامل و mask در `reports/cleaning-benchmark-english/work/` | LaMa روی CPU کند است (حدود ۳۵s هر صفحه) و داخل حباب گرادیان صاف می‌سازد، پس screentone حباب بازسازی نمی‌شود و خط نازک مرز mask دیده می‌شود. mask همان کادر متن + ۳px است؛ mask بر اساس پیکسل حروف و patch محدود هنوز آزمایش نشده |
+| Cleaning (English-only mask + LaMa) | اجرای ۲۰۲۶-۱۲-۱۲ و ۲۰۲۶-۱۲-۲۲ با `--input-language en` روی صفحه‌ی ۲ و صفحه‌های واقعی ۳ و ۷ از `Manga-test-dep`. ناحیه‌های انگلیسی پاک شدند و SFX ژاپنی دست‌نخورده ماند. همه‌ی اجراها **۰ پیکسل خارج mask** را تغییر دادند (خام و بعد از ترکیب). LaMa روی GPU (GTX 1650، `torch 2.11.0+cu128`): روی صفحه‌ی ۲ (تست) ‏۳.۶۵s استنتاج در برابر ۳۴.۶۸s روی CPU؛ خروجی GPU با CPU حداکثر ۱ سطح اختلاف دارد. صفحه‌های ۳ و ۷ با mask کادر+۳px: حذف جوهر ۰.۸۴۶ و ۰.۹۱۹. خروجی‌ها در `reports/cleaning-real-pages*` | mask کادر+۳px داخل حباب سفید صاف می‌سازد، خط حباب و گرادیان را می‌پوشاند و در حباب فلش صفحه ۳ (`WE'RE VERY SORRY!!!`) خروجی خراب شد. صفحه‌ی ۲ فقط چشمی بررسی شد. ارزیابی فقط با معیار حذف جوهر است؛ امتیاز انسانی برای صفحه‌های ۳ و ۷ انجام نشده |
 | Persian shaping | wheel رسمی Pillow 13 با اضافه‌کردن `fribidi.dll` نسخه 1.0.18 (از پکیج MSYS2) به PATH فعال شد؛ RAQM در `image-poc` متن فارسی را چسبیده و با ترتیب RTL درست رندر کرد (9015 پیکسل با basic تفاوت داشت). `bubble-fit` روی ۱۵ متن دیتاست × ۱۰ حباب annotate شده: هر ۱۵۰ جفت جا شدند، کمترین اندازه ۲۱px و میانه ۴۵.۵px؛ ۴۶ مورد به سقف ۶۴px رسیدند و هیچ موردی زیر ۱۸px نبود | جفت‌شدن مصنوعی است (هر جمله در هر حباب) و شکل گرد حباب نادیده گرفته می‌شود؛ Pango و `pango-view` با Smart App Control ویندوز مسدود می‌شوند (`WinError 4551` روی `libpango-1.0-0.dll`) و استثنای تک‌فایل ندارند؛ مقایسه در WSL Ubuntu 26.04 اجرا شد (pango-view 1.57.0، Pillow 13.0.0 با RAQM، Vazirmatn، اندازه ۳۴px): جعبه‌ی مرکب Pango ‏۶۵۹×۳۶ و RAQM ‏۶۵۵×۳۶، ارتفاع برابر، اختلاف پهنا ۴px (۰.۶٪) و `aligned_diff_ratio` ‏۰.۱۹۸۵ (تفاوت‌های ضدلبه و hinting هم در آن حساب می‌شوند)؛ mixed text اندازه‌گیری نشده |
 
 OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga OCR 0.1.16 با PyTorch CPU؛ مدل ژاپنی حدود 424 MiB در cache دارد. دیتاست فعلی 15 گفت‌وگوی ترجمه و 55 متن پایه‌ی OCR (40 انگلیسی، 15 ژاپنی) دارد که با پنج حالت تصویری به 275 crop تبدیل شده‌اند. اجرای baseline شامل 350 inference و مقایسه‌ی EasyOCR/docTR/Manga OCR شامل 550 inference بوده است. مجموعه‌ی گسترش‌یافته شامل نشانه‌گذاری و قالب‌های متنی متنوع‌تری است، اما همچنان synthetic است؛ نتایج OCR تک‌خطی/افقی و نتایج ناحیه‌ی صفحه‌ی فعلی برای انتخاب production یا go/no-go کافی نیستند. دو صفحه‌ی `Manga-test-dep` جداگانه فقط برای مشاهده‌ی کیفی بررسی شده‌اند و ground truth ندارند؛ در dataset یا امتیاز رسمی وارد نشده‌اند. گزارش OCR در `benchmarks/OCR_BENCHMARK_RESULTS.md` و گزارش region/order در `reports/region-benchmark.json`.
@@ -1356,6 +1386,8 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - language-filtered cleaning mask (English regions only, Japanese SFX kept)
 - provider smoke tests
 
+**وضعیت جدید Pango:** خطای Application Control در جدول مربوط به اجرای قبلی است. Smart App Control در بازبینی 2026-12-22 خاموش بود؛ اجرای مجدد Native هنوز انجام نشده است. RAQM مسیر قابل استفاده‌ی تأییدشده باقی می‌ماند.
+
 **Technologies:** Python, OpenCV, Pango, Manga OCR, FastAPI
 
 **Dependencies:** hardware inventory, fonts, sample pages
@@ -1364,19 +1396,35 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - dataset 100–300 synthetic/permission-safe regions with fixed gold translations
 - English OCR benchmark: EasyOCR, PaddleOCR/PP-OCR, docTR and generic vision fallback
 - Japanese OCR benchmark: Manga OCR vs PaddleOCR/EasyOCR/docTR alternatives
-- text detection benchmark: synthetic EasyOCR line-detection and reading-order harness completed; Comic Text Detector and alternative model comparison remain pending (license, weights, and runtime approval need verification)
+- text detection benchmark: synthetic EasyOCR line-detection and reading-order harness completed; a real-page text detector and a reliable sound-effect filter are still pending
 - Pango vs Pillow/libraqm output
 - LaMa vs OpenCV mask benchmark and pixel-preservation test
-- Qwen3.6 UD-Q2_K_XL: 32K context, MTP on/off, GPU offload and batch benchmark
-- compare DeepSeek economical/strong, Claude Sonnet, GPT and Gemini on the same fixed dialogues
+- LaMa GPU run: done on the GTX 1650 — 3.65s inference on the test page against 34.68s on CPU, same output (max difference 1 level)
+- glyph-level mask (text pixels, not the full box) and limited inpaint patch — not built yet; the mask must skip bubble strokes and artwork and keep bubble gradients
 - calculate one-call vs three-call cost for 100/1000/10000 segments
 - determine latency, tokens/s, JSON validity and human correction rate
+- human rating of Persian candidates on fixed dialogues — before a production model is picked
+
+**Milestones باقی‌مانده (به ترتیب پیشنهادی؛ آزمایش‌های تصویر می‌توانند موازی پیش بروند):**
+
+- [ ] P0.1 — شناسایی نصب PolyStrata و تست Qwen در برابر llama.cpp؛ MTP، offload، batch و context طبق بخش 14.1.
+- [ ] P0.2 — اجرای Native Pango و مقایسه RAQM روی حباب واقعی، فارسی/انگلیسی/اعداد و overflow.
+- [ ] P0.3 — تحقیق مدل‌های رایگان محلی/API و تخصصی فارسی؛ shortlist براساس قابلیت اجرا و مجوز.
+- [ ] P0.4 — OpenAI smoke test با کلید محیطی، مدل‌های قابل دسترس و structured output؛ Luna، Terra و Sol.
+- [ ] P0.5 — تکمیل مجموعه ثابت 50–100 دیالوگ و rubric انسانی بخش 14.6.
+- [ ] P0.6 — مقایسه کیفیت Qwen، مدل‌های رایگان و پولی با داده و معیار یکسان.
+- [ ] P0.7 — مقایسه ترجمه مستقیم، صحنه‌ای، چندمرحله‌ای محلی و محلی/API؛ اندازه‌گیری کیفیت و هزینه.
+- [ ] P0.8 — نمونه اولیه قابل تنظیم Pipeline بخش 8.4.1، با ذخیره نسخه‌ها و تأیید انسانی.
+- [ ] P0.9 — بهینه‌سازی Context، Cache، Batch و هزینه‌ی واقعی؛ سقف بودجه چپتر و ثبت هزینه هر مرحله.
+- [ ] P0.10 — detector/SFX روی صفحه واقعی، glyph mask و patch محدود LaMa؛ حفظ نقاشی و پیکسل‌های خارج mask.
+- [ ] P0.11 — پردازش آزمایشی یک صفحه واقعی مجاز: Import → OCR → Translation → Cleaning → Typesetting → Human Review → Export.
+- [ ] P0.12 — ثبت نتایج، انتخاب مدل‌ها/موتورهای برنده و تصمیم ورود به Phase 1.
 
 **Deliverables:** benchmark report, model matrix, go/no-go recommendations
 
 **Testing:** gold human scores
 
-**Acceptance:** all recommended baseline/primary alternatives reproducible
+**Acceptance:** baseline/primary alternatives reproducible؛ مقایسه انسانی و هزینه واقعی ثبت شده؛ یک صفحه کامل با خروجی قابل قبول انسانی، بدون overflow یا تغییر پیکسل خارج mask در مرحله Cleaning، و با زمان/هزینه مشخص تولید شود. این نمونه CLI/POC است؛ نیاز به UI یا backend production ندارد.
 
 **Risks:** benchmark bias، licensing، no real manga
 
@@ -1441,6 +1489,7 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - prompt/config hash
 - attempt audit log
 - candidate storage
+- در صورت تأیید benchmark، Pipeline ترتیبی بخش 8.4.1 با مدل قابل تنظیم هر مرحله، تاریخچه، rerun و بودجه؛ بدون routing پیچیده در MVP.
 
 **Acceptance:** no candidate overwrite; valid JSON 99% or fallback to invalid status.
 
@@ -1489,8 +1538,8 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - language-scoped mask filter before inpainting (SFX و متن زبان دیگر پاک نشود) — در Phase 0 اجرا و تأیید شد
 - brush/eraser mask
 - OpenCV fallback برای mask کوچک
-- LaMa GPU adapter؛ baseline فعلی LaMa روی CPU حدود ۳۵s هر صفحه است
-- glyph-level mask و patch محدود برای حذف مرز mask و حفظ screentone
+- LaMa GPU adapter — روی GTX 1650 تست شد: حدود ۳.۶۵s استنتاج هر صفحه در برابر ۳۴.۶۸s CPU؛ adapter داخل برنامه هنوز ساخته نشده
+- glyph-level mask و patch محدود؛ باید خط‌های حباب و نقاشی را دست نزند و حروف جاافتاده را کامل پوشش دهد
 - preview and approved version
 - invariant compositing
 
@@ -1517,11 +1566,23 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 
 ## Phase 8: Visual review editor
 
-**Goal:** end-to-end human review.
+**Goal:** end-to-end human review with a good admin experience.
 
 **Tasks:** page canvas, region editing, mask editor, candidate tabs, polishing, verification, history, undo/redo.
 
-**Acceptance:** full review workflow usable for real chapter.
+**Admin UI requirements:**
+
+- Admin has a dedicated UI. Daily work must not need a command line.
+- One page, one screen: original, cleaned and final view, candidates, verification and history are visible together.
+- The UI reacts fast. A page change or preview shows quickly, and long jobs show progress and can be cancelled.
+- Repetitive work takes few clicks: keyboard shortcuts, next/previous dialogue, accept selected candidate, rerun one stage.
+- Every action that removes work is reversible or asks before it runs. Autosave shows its state.
+- Page and dialogue status is clear: done, needs review, failed, and why.
+- Loading, empty and error states are designed. An error names the failed stage and the fix.
+- UI text is Persian and reads right to left, with a readable font.
+- Usability is measured on a real chapter: review time per page and number of mistakes.
+
+**Acceptance:** a reviewer can finish a 20-page test chapter from the UI alone, and the measured review time per page and error count are recorded.
 
 ---
 
@@ -1595,7 +1656,7 @@ MVP یک end-to-end یک فصل کوچک است:
 - chapter spoiler protection
 - usable cleaning
 - Persian typesetting
-- visual review
+- visual review in an admin UI that is fast and clear to use
 - project save/restore
 - explicit chapter approval
 - optional publish API contract
@@ -1622,6 +1683,19 @@ Public website به‌عنوان پیش‌نیاز MVP الزامی نیست، �
 ---
 
 # 20. برآورد هزینه و ظرفیت
+
+## 20.0 OpenAI و هزینه Pipeline (2026-12-22)
+
+قیمت رسمی Standard short-context به دلار بر یک میلیون توکن، طبق [OpenAI pricing](https://developers.openai.com/api/docs/pricing):
+
+| model | input | output | مثال هزینه چپتر (400K input + 60K output) |
+|---|---:|---:|---:|
+| GPT-6 Luna (`gpt-6-luna`) | $0.10 | $0.50 | $0.07 |
+| GPT-6.1 Terra (`gpt-6.1-terra`) | $1.00 | $5.00 | $0.70 |
+| GPT-6.2 Sol (`gpt-6.2-sol`) | $2.00 | $10.00 | $1.40 |
+| GPT-6.3 Astra (`gpt-6.3-astra`) | $8.00 | $40.00 | $5.60 |
+
+مثال فرضی برای 200 دیالوگ است، نه مصرف اندازه‌گیری‌شده. Luna از structured outputs و reasoning قابل تنظیم پشتیبانی می‌کند؛ برای بررسی معنا `none`/`low` نیز benchmark شوند. Batch برای مدل‌های جدول 50٪ ارزان‌تر از Standard است؛ availability و شرایط حساب بررسی شوند. هزینه واقعی Pipeline برابر مجموع usage تمام مراحل پولی، reasoning و retry است؛ هزینه زمان و منابع مدل محلی نیز در مقایسه ثبت شود. سقف بودجه چپتر پیش از اجرای مراحل پولی کنترل و هزینه هر دیالوگ/صفحه/چپتر ثبت شود. قیمت‌های سایر providerها در ادامه snapshot قبلی هستند.
 
 ## 20.1 Assumptions
 
@@ -1799,7 +1873,8 @@ P0 benchmark
 
 6. **Translation benchmark**
    - 100 dialogs across ordinary, idiom, sarcasm, emotion
-   - Qwen3.6-35B-A3B, DeepSeek Flash, DeepSeek Strong, Sonnet 5.5, GPT-6.2 Sol and Gemini
+   - Qwen3.6-35B-A3B، مدل‌های رایگان و تخصصی فارسی، GPT-6 Luna، Terra و Sol؛ سایر providerها در صورت دسترسی
+   - direct vs scene vs staged pipeline (section 8.4.1), measured quality and cost
    - 2 Persian reviewers
 
 7. **Three-candidate independence**
@@ -1810,7 +1885,7 @@ P0 benchmark
    - original snapshot, proposal history, accept/edit/keep
 
 9. **Qwen/VRAM limit on GTX 1650**
-   - UD-Q2_K_XL, MTP on/off, context 8K/32K, batch 1/4
+   - PolyStrata vs llama.cpp، UD-Q2_K_XL، MTP on/off، context 4K/8K/16K/32K، batch 1/4 در صورت پشتیبانی
    - LaMa and OCR sequential unload
    - CPU fallback timing
 
@@ -1852,7 +1927,6 @@ P0 benchmark
 - Manga OCR: https://github.com/kha-white/manga-ocr
 - BallonsTranslator: https://github.com/dmMaze/BallonsTranslator
 - Manga Image Translator: https://github.com/zyddnys/manga-image-translator
-- Comic Text Detector: https://github.com/dmMaze/comic-text-detector
 - LaMa: https://github.com/advimman/lama
 
 ---
