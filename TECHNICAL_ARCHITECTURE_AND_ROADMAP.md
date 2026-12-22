@@ -645,6 +645,12 @@ Schema validation الزامی است؛ output بدون valid JSON ذخیره ن
 
 نباید candidate 2 را rewrite candidate 1 یا candidate 3 را rewrite candidate 2 خواند.
 
+### مقایسه و ترکیب دستی توسط ادمین — نیازمندی MVP
+
+در رابط Local Admin برای هر دیالوگ، متن اصلی و چند ترجمه پیشنهادی هم‌زمان یا در پنل مقایسه‌ی قابل مشاهده نمایش داده شوند؛ هر پیشنهاد برچسب مدل/موتور و مرحله‌ی تولید داشته باشد. یک کادر ویرایش فارسی مستقل برای ترجمه‌ی ادمین وجود داشته باشد تا مترجم بتواند بخش‌هایی از پیشنهادهای مختلف را کپی و دستی ترکیب یا از ابتدا متن خود را وارد کند. مثال: «تو به او قول دادی، نه به من» و «تو قولش رو دادی، نه من» ممکن است به پیش‌نویس دستی «تو به اون قول دادی، نه به من» منتهی شوند؛ انتخاب و ترکیب با انسان است.
+
+ذخیره‌ی draft یک revision جدید می‌سازد، پیشنهادها و نسخه‌های قبلی بدون تغییر می‌مانند، و خروجی فقط با تأیید صریح ادمین نهایی می‌شود. در صورت وجود، ترجمه اولیه، نسخه روان‌شده و گزارش بررسی معنا نیز کنار پیشنهادها قابل مشاهده باشند؛ نسخه روان‌شده candidate مستقل محسوب نمی‌شود. این قابلیت **برنامه‌ریزی‌شده است و هنوز پیاده‌سازی نشده**.
+
 ## 8.3 Manual polishing
 
 هر attempt یک object immutable دارد:
@@ -1066,7 +1072,16 @@ Task Service
 - MTP flags: repository instructions فعلی `--spec-type draft-mtp --spec-draft-n-max 2` و `-np 1` را پیشنهاد می‌کنند.
 - `-np > 1` و `--mmproj` در MTP mode ترکیب فعلی توسط upstream documentation تأیید نشده است؛ release/build local باید smoke-test شود.
 
-**PolyStrata:** [مخزن بالادستی](https://github.com/simplexai-labs/PolyStrata). کاربر سرعت بالاتر را گزارش کرده؛ محل نصب، نسخه و سرعت واقعی روی سیستم هنوز تأیید نشده‌اند. با llama.cpp روی GGUF/quantization، prompt و context یکسان (4K/8K/16K/32K) مقایسه شود: prefill و generation tok/s، تأخیر، peak RAM/VRAM، پایداری، JSON و کیفیت ترجمه. سازگاری endpoint محلی با adapter بررسی شود؛ موتور برنده پس از benchmark پیش‌فرض شود و fallback حفظ گردد.
+**PolyStrata:** [مخزن بالادستی](https://github.com/simplexai-labs/PolyStrata). نصب و benchmark اولیه روی سیستم تأیید شده‌اند؛ نتایج و محدودیت‌ها در P0.1 ثبت شده است. مقایسه‌ی تکمیلی روی GGUF/quantization، prompt و context یکسان (4K/8K/16K/32K) شامل prefill و generation tok/s، تأخیر، peak RAM/VRAM، پایداری، JSON و کیفیت ترجمه ادامه یابد. سازگاری endpoint با adapter محصول و fallback نیز هنگام پیاده‌سازی بررسی شود.
+
+**تصمیم ثبت‌شده پس از benchmark و تأیید کاربر (2026-12-23):**
+
+| کاربرد | موتور و تنظیمات انتخاب‌شده |
+|---|---|
+| پیش‌فرض ترجمه | PolyStrata؛ `Qwen3.6-35B-A3B-UD-Q2_K_XL`؛ context `8192`؛ `tail-skip 0`؛ MTP روشن؛ Thinking خاموش |
+| پردازش Context طولانی | llama.cpp؛ همان مدل؛ `GPU layers = 5`؛ MTP روشن |
+
+این تصمیم تنظیمات هدف برای پیاده‌سازی آینده است؛ تغییر config نصب‌شده و routing خودکار هنوز انجام نشده‌اند. مزیت Context طولانی در benchmark محدود اندازه‌گیری شده است؛ timeoutهای 16K/32K، ارزیابی انسانی و سایر تنظیمات باز هستند. اندازه Context طولانی و آستانه جابه‌جایی موتور باید پس از اندازه‌گیری و با انتخاب کاربر تعیین شوند، نه بر اساس فرض ثابت.
 
 ### Measured baseline
 
@@ -1405,9 +1420,19 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 - determine latency, tokens/s, JSON validity and human correction rate
 - human rating of Persian candidates on fixed dialogues — before a production model is picked
 
-**Milestones باقی‌مانده (به ترتیب پیشنهادی؛ آزمایش‌های تصویر می‌توانند موازی پیش بروند):**
+**Milestones (شناسه‌ها ثابت‌اند، ترتیب اجرا بر اساس وابستگی و اولویت زیر است):**
 
-- [ ] P0.1 — شناسایی نصب PolyStrata و تست Qwen در برابر llama.cpp؛ MTP، offload، batch و context طبق بخش 14.1.
+**قدم بعدی — ارزیابی کیفیت ترجمه مدل‌های پولی:** ابتدا P0.4 و سپس یک مقایسه‌ی آزمایشی محدود از P0.6 انجام شود: دسترسی مدل‌های OpenAI و سقف هزینه مورد تأیید کاربر بررسی شود؛ Luna، Terra و Sol در صورت دسترسی با همان 30 دیالوگ و همان prompt/Context و تنظیمات معادل Qwen بخش P0.1 مقایسه شوند. خروجی، JSON validity، latency و هزینه واقعی هر مدل ثبت و ترجمه‌ها بدون نام مدل برای داوری انسانی ارائه شوند؛ مرجع‌های مصنوعی فعلی قطعی نیستند. هیچ پرداخت یا درخواست API پیش از تعیین بودجه و تأیید کاربر انجام نشود و کلید در کد یا گزارش نیاید. این مقایسه صرفاً pilot است، نه انتخاب نهایی.
+
+سپس P0.5 برای 50–100 دیالوگ متنوع و مرجع انسانی، P0.3 برای تحقیق مدل‌های رایگان و فارسی و اجرای کامل P0.6 روی مجموعه‌ی ثابت مشترک انجام شوند؛ P0.7 فقط پس از baseline کیفیت و هزینه آغاز شود. P0.2 و آزمایش‌های تصویر مستقل‌اند و بعد از pilot یا به‌موازات آن قابل انجام‌اند؛ شماره milestone نشان‌دهنده ترتیب الزامی اجرا نیست.
+
+- [x] P0.1 — benchmark اولیه PolyStrata و llama.cpp و ثبت تنظیمات انتخاب‌شده برای ترجمه و Context طولانی.
+
+  **پیشرفت 2026-12-22:** نصب در `C:\AI\PolyStrata` و مدل در `F:\MyFiles\AiModels` شناسایی شد. تست اولیه 8K روی سه دیالوگ، با PolyStrata (`tail-skip 6`) و llama.cpp CPU/MTP انجام شد: نرخ decode گزارش‌شده به‌ترتیب 17.4–29.0 و 6.34–7.71 token/s؛ زمان انتهابه‌انتها میانه 5.60 و 6.34 ثانیه و JSON معتبر 3/3 برای هر دو. Template/cache متفاوت و tail-skip تقریبی هستند، پس مقایسه هم‌ارز یا انتخاب نهایی نیست؛ امتیاز انسانی و context/تنظیمات دیگر باقی‌اند. جزئیات و محدودیت‌ها: `reports/QWEN_ENGINE_COMPARISON_2026-12-22.md` و JSON همراه آن.
+
+  **به‌روزرسانی 2026-12-23:** benchmark شش تنظیم و 90 ترجمه (30 دیالوگ × سه تنظیم) در حدود 54 دقیقه اجرا شد. PolyStrata با tail-skip 6/0 و MTP میانه ترجمه 4.88/4.98s، llama.cpp با 5 لایه GPU و MTP برابر 5.36s؛ هر سه 30/30 JSON معتبر. در prompt 2352-token و خروجی 256-token، PolyStrata با tail-skip 6 حدود 107s و llama.cpp حدود 61s؛ promptهای بلندتر PolyStrata به سقف زمانی 180s رسیدند، نه OOM تأییدشده. **پیش‌فرض موقت ترجمه کوتاه: PolyStrata، 8K، tail-skip 0، MTP؛ برای Context طولانی llama.cpp پنج لایه GPU + MTP.** انتخاب قطعی نیازمند داوری انسانی و تست‌های بلند تکمیلی است؛ Thinking با سقف 384 در هر دو خروجی معتبر نداد. گزارش: `reports/qwen-full-benchmark/SUMMARY.md`، داده خام `results.json` و اسکریپت `benchmarks/qwen_engine_benchmark.py`.
+
+  **کارهای تکمیلی باز:** داوری انسانی، تست Contextهای بلند و timeoutها، batch و سایر تنظیمات؛ این موارد جزو ارزیابی‌های P0.6/P0.7 هستند و تیک بالا فقط تکمیل benchmark اولیه و ثبت تصمیم را نشان می‌دهد.
 - [ ] P0.2 — اجرای Native Pango و مقایسه RAQM روی حباب واقعی، فارسی/انگلیسی/اعداد و overflow.
 - [ ] P0.3 — تحقیق مدل‌های رایگان محلی/API و تخصصی فارسی؛ shortlist براساس قابلیت اجرا و مجوز.
 - [ ] P0.4 — OpenAI smoke test با کلید محیطی، مدل‌های قابل دسترس و structured output؛ Luna، Terra و Sol.
@@ -1568,7 +1593,7 @@ OCR packages در optional extra نصب شده‌اند: EasyOCR 1.7.2 و Manga 
 
 **Goal:** end-to-end human review with a good admin experience.
 
-**Tasks:** page canvas, region editing, mask editor, candidate tabs, polishing, verification, history, undo/redo.
+**Tasks:** page canvas, region editing, mask editor, نمایش مقایسه‌ای چند candidate با مدل/موتور، کادر ترجمه دستی ادمین و ترکیب دستی پیشنهادها مطابق بخش 8.2، polishing, verification, history, undo/redo.
 
 **Admin UI requirements:**
 

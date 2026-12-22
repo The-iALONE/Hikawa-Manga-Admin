@@ -1,0 +1,466 @@
+{
+  "started": "2026-12-22T20:36:45.192068+00:00",
+  "model": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+  "configurations": {
+    "P1": [
+      "poly",
+      6,
+      true,
+      0
+    ],
+    "P2": [
+      "poly",
+      0,
+      true,
+      0
+    ],
+    "P3": [
+      "poly",
+      0,
+      false,
+      0
+    ],
+    "L1": [
+      "llama",
+      0,
+      true,
+      0
+    ],
+    "L2": [
+      "llama",
+      0,
+      false,
+      0
+    ],
+    "L3": [
+      "llama",
+      0,
+      true,
+      5
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "syn-001",
+      "category": "ordinary",
+      "source_english": "We should leave before the rain gets worse.",
+      "reference_persian": "باید قبل از شدیدتر شدن باران برویم.",
+      "character": "ordinary speaker",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-002",
+      "category": "sarcasm",
+      "source_english": "Perfect. Your plan worked exactly as badly as I expected.",
+      "reference_persian": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "character": "sarcastic friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-003",
+      "category": "idiom",
+      "source_english": "I have no intention of letting you off the hook.",
+      "reference_persian": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "character": "stern protagonist",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-004",
+      "category": "emotion",
+      "source_english": "I was afraid you would never come back.",
+      "reference_persian": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "character": "worried friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-005",
+      "category": "character_voice",
+      "source_english": "Listen carefully. I will say this only once.",
+      "reference_persian": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "character": "formal commander",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-006",
+      "category": "cultural_reference",
+      "source_english": "It is not enough to bow and apologize.",
+      "reference_persian": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "character": "strict elder",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-007",
+      "category": "ambiguity",
+      "source_english": "That is the kind of promise that can hurt both of us.",
+      "reference_persian": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "character": "reserved mentor",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-008",
+      "category": "ordinary",
+      "source_english": "Are you sure you remembered everything?",
+      "reference_persian": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "character": "curious student",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-009",
+      "category": "emotion",
+      "source_english": "I wanted to protect you, even if you hated me for it.",
+      "reference_persian": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "character": "protective sibling",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-010",
+      "category": "sarcasm",
+      "source_english": "Thanks for explaining the obvious as if I were a child.",
+      "reference_persian": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "character": "impatient rival",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-011",
+      "category": "idiom",
+      "source_english": "We are already in deep trouble.",
+      "reference_persian": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "character": "nervous ally",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-012",
+      "category": "character_voice",
+      "source_english": "If you take another step, I will stop you.",
+      "reference_persian": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "character": "cold rival",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-013",
+      "category": "ordinary",
+      "source_english": "Meet me at the old station at 7.",
+      "reference_persian": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "character": "ordinary friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-014",
+      "category": "emotion",
+      "source_english": "Do not say that with a smile.",
+      "reference_persian": "این را با لبخند نگو.",
+      "character": "hurt protagonist",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-015",
+      "category": "ambiguity",
+      "source_english": "Maybe I came back for you, and maybe I came back for myself.",
+      "reference_persian": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "character": "ambiguous returner",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-016",
+      "category": "ordinary",
+      "source_english": "Are you coming with us tomorrow?",
+      "character": "friendly classmate",
+      "reference_persian": "فردا با ما میای؟"
+    },
+    {
+      "id": "syn-017",
+      "category": "ordinary",
+      "source_english": "Leave the key under the flowerpot.",
+      "character": "neighbor",
+      "reference_persian": "کلید رو زیر گلدون بذار."
+    },
+    {
+      "id": "syn-018",
+      "category": "sarcasm",
+      "source_english": "Oh, wonderful. Another brilliant idea.",
+      "character": "annoyed teammate",
+      "reference_persian": "اوه، چه عالی. یه فکر درخشان دیگه."
+    },
+    {
+      "id": "syn-019",
+      "category": "sarcasm",
+      "source_english": "Sure, because that worked so well last time.",
+      "character": "skeptical friend",
+      "reference_persian": "آره حتماً، چون دفعه پیش خیلی خوب جواب داد."
+    },
+    {
+      "id": "syn-020",
+      "category": "sarcasm",
+      "source_english": "You really know how to pick your moments.",
+      "character": "friend interrupted during dinner",
+      "reference_persian": "واقعاً خوب بلدی چه موقعی دست به کار بشی."
+    },
+    {
+      "id": "syn-021",
+      "category": "idiom",
+      "source_english": "Don't count your chickens before they hatch.",
+      "character": "practical mentor",
+      "reference_persian": "قبل از اینکه کاری به نتیجه برسه، روش حساب نکن."
+    },
+    {
+      "id": "syn-022",
+      "category": "idiom",
+      "source_english": "I can't keep covering for you.",
+      "character": "friend hiding another person's mistakes",
+      "reference_persian": "دیگه نمی‌تونم اشتباهاتت رو ماست‌مالی کنم."
+    },
+    {
+      "id": "syn-023",
+      "category": "idiom",
+      "source_english": "He sold us out to save his own skin.",
+      "character": "betrayed ally",
+      "reference_persian": "برای نجات خودش ما رو فروخت."
+    },
+    {
+      "id": "syn-024",
+      "category": "emotion",
+      "source_english": "I thought I had lost you for good.",
+      "character": "relieved sibling",
+      "reference_persian": "فکر کردم برای همیشه از دستت دادم."
+    },
+    {
+      "id": "syn-025",
+      "category": "emotion",
+      "source_english": "Even now, I can't bring myself to hate her.",
+      "character": " grieving friend",
+      "reference_persian": "حتی حالا هم نمی‌تونم ازش متنفر باشم."
+    },
+    {
+      "id": "syn-026",
+      "category": "context",
+      "source_english": "Don't let him see the letter.",
+      "character": "Mina speaking to her brother; the letter reveals their father's illness",
+      "reference_persian": "نذار نامه رو ببینه."
+    },
+    {
+      "id": "syn-027",
+      "category": "context",
+      "source_english": "You promised her, not me.",
+      "character": "older sister reminding her brother about his promise to their mother",
+      "reference_persian": "تو به اون قول دادی، نه به من."
+    },
+    {
+      "id": "syn-028",
+      "category": "context",
+      "source_english": "It's the same mark as before.",
+      "character": "detective comparing a symbol to a clue found yesterday",
+      "reference_persian": "همون علامت دفعه پیشه."
+    },
+    {
+      "id": "syn-029",
+      "category": "ambiguity",
+      "source_english": "I never said I was on your side.",
+      "character": "untrustworthy rival",
+      "reference_persian": "هیچ‌وقت نگفتم طرف توام."
+    },
+    {
+      "id": "syn-030",
+      "category": "ambiguity",
+      "source_english": "You know what this means, don't you?",
+      "character": "quiet mentor after discovering a broken seal",
+      "reference_persian": "می‌دونی این یعنی چی، مگه نه؟"
+    }
+  ],
+  "runs": [
+    {
+      "name": "P1",
+      "context": 8192,
+      "phase": "memory",
+      "command": [
+        "C:\\AI\\PolyStrata\\terminal\\.venv\\Scripts\\python.exe",
+        "C:\\AI\\PolyStrata\\terminal\\serve\\server.py",
+        "--engine",
+        "strata",
+        "--config",
+        "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\qwen-full-benchmark\\memory-recheck\\P1-8192-False.json",
+        "--port",
+        "18080"
+      ],
+      "results": [
+        {
+          "case": "memory-sample",
+          "kind": "performance",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 8.031,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 198,
+            "prompt_ms": 8001.4,
+            "prompt_per_token_ms": 40.411,
+            "prompt_per_second": 24.7,
+            "predicted_n": 128,
+            "predicted_ms": 4356.3,
+            "predicted_per_token_ms": 34.034,
+            "predicted_per_second": 29.4,
+            "draft_n": 73,
+            "draft_n_accepted": 59
+          },
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 128,
+            "total_tokens": 326,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "HIKAWA-731\n\n1. The traveler steps through the weathered wooden doors of the old station, the air thick with the scent of aged timber and dust.\n2. Sunlight filters through the high, grimy windows, casting long, dramatic shadows across the cracked tile floor.\n3. A distant train whistle echoes, sounding mournful and ancient, reminding the traveler of journeys past and future.\n4. The traveler’s boots click rhythmically against the stone pavement, a steady beat in the otherwise silent hall.\n5. Peeling paint on the walls reveals layers of history, each color telling a",
+          "reasoning_characters": 0,
+          "needle_found": true,
+          "elapsed_seconds": 12.375
+        }
+      ],
+      "memory_peak": {
+        "rss_bytes": 10894225408,
+        "system_used_bytes": 14590795776,
+        "gpu_mib": 3463.0,
+        "gpu_temp_c": 41.7,
+        "gpu_util_percent": 100.0
+      },
+      "ready_seconds": 8.047
+    },
+    {
+      "name": "P2",
+      "context": 8192,
+      "phase": "memory",
+      "command": [
+        "C:\\AI\\PolyStrata\\terminal\\.venv\\Scripts\\python.exe",
+        "C:\\AI\\PolyStrata\\terminal\\serve\\server.py",
+        "--engine",
+        "strata",
+        "--config",
+        "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\qwen-full-benchmark\\memory-recheck\\P2-8192-False.json",
+        "--port",
+        "18080"
+      ],
+      "results": [
+        {
+          "case": "memory-sample",
+          "kind": "performance",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.5,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 198,
+            "prompt_ms": 7483.1,
+            "prompt_per_token_ms": 37.793,
+            "prompt_per_second": 26.5,
+            "predicted_n": 128,
+            "predicted_ms": 5166.6,
+            "predicted_per_token_ms": 40.364,
+            "predicted_per_second": 24.8,
+            "draft_n": 85,
+            "draft_n_accepted": 59
+          },
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 128,
+            "total_tokens": 326,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "HIKAWA-731\n\n1. The traveler steps through the weathered wooden doors of the old station, the hinges groaning softly in protest against the passage of time.\n2. Dust motes dance in the shafts of afternoon sunlight that pierce through the grimy, high windows of the station hall.\n3. The air inside carries a distinct scent of aged paper, coal smoke, and damp stone, evoking a sense of nostalgic melancholy.\n4. A friend stands near the central information kiosk, leaning casually against the peeling paint of the counter.\n5. The friend waves a",
+          "reasoning_characters": 0,
+          "needle_found": true,
+          "elapsed_seconds": 12.656
+        }
+      ],
+      "memory_peak": {
+        "rss_bytes": 10930806784,
+        "system_used_bytes": 14649262080,
+        "gpu_mib": 3451.0,
+        "gpu_temp_c": 42.1,
+        "gpu_util_percent": 100.0
+      },
+      "ready_seconds": 8.047
+    },
+    {
+      "name": "L3",
+      "context": 8192,
+      "phase": "memory",
+      "command": [
+        "D:\\Hikawa-P0\\llama.cpp\\llama-server.exe",
+        "-m",
+        "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+        "-ngl",
+        "5",
+        "-c",
+        "8192",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "--spec-type",
+        "draft-mtp",
+        "--reasoning",
+        "off",
+        "--no-reasoning-preserve",
+        "--no-cache-prompt",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18081",
+        "--spec-draft-n-max",
+        "2"
+      ],
+      "results": [
+        {
+          "case": "memory-sample",
+          "kind": "performance",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.516,
+          "finish_reason": "length",
+          "usage": {
+            "completion_tokens": 128,
+            "prompt_tokens": 198,
+            "total_tokens": 326,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 198,
+            "prompt_ms": 7402.835,
+            "prompt_per_token_ms": 37.38805555555555,
+            "prompt_per_second": 26.746509951930577,
+            "predicted_n": 128,
+            "predicted_ms": 14418.242,
+            "predicted_per_token_ms": 113.52946456692914,
+            "predicted_per_second": 8.808286058730323,
+            "draft_n": 118,
+            "draft_n_accepted": 67
+          },
+          "response": "HIKAWA-731\n\n1. The traveler steps through the weathered wooden doors of the old station, the hinges groaning softly in protest against the passage of time.\n2. Dust motes dance in the shafts of afternoon sunlight that pierce through the grimy, high windows of the station hall.\n3. The air inside carries a distinct scent of aged timber, coal dust, and the faint, lingering aroma of old coffee from a decades-old vending machine.\n4. A friend stands near the central information kiosk, leaning casually against the peeling paint of the counter.\n5. The",
+          "reasoning_characters": 0,
+          "needle_found": true,
+          "elapsed_seconds": 21.875
+        }
+      ],
+      "memory_peak": {
+        "rss_bytes": 11208531968,
+        "system_used_bytes": 14795481088,
+        "gpu_mib": 2379.0,
+        "gpu_temp_c": 40.8,
+        "gpu_util_percent": 55.0
+      },
+      "ready_seconds": 8.078
+    }
+  ],
+  "notes": [
+    "API-level comparison: templates/token counts and caches may differ; actual token counts recorded",
+    "Synthetic translation references are provisional, not blind human scores",
+    "GPU usage includes desktop; process-tree RSS can double count shared pages",
+    "One GPU engine at a time; per-request deadlines, overall time budget"
+  ]
+}
