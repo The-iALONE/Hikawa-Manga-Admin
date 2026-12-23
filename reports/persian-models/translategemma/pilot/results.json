@@ -1,0 +1,320 @@
+{
+  "started": "2026-12-23T07:39:43.521877+00:00",
+  "model": "F:\\MyFiles\\AiModels\\TranslateGemma-4B\\translategemma-4b-it.Q4_K_M.gguf",
+  "configurations": {
+    "translategemma": {
+      "gpu_layers": 99
+    }
+  },
+  "dialogues": [
+    {
+      "id": "syn-002",
+      "category": "sarcasm",
+      "source_english": "Perfect. Your plan worked exactly as badly as I expected.",
+      "reference_persian": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "character": "sarcastic friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-005",
+      "category": "character_voice",
+      "source_english": "Listen carefully. I will say this only once.",
+      "reference_persian": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "character": "formal commander",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-006",
+      "category": "cultural_reference",
+      "source_english": "It is not enough to bow and apologize.",
+      "reference_persian": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "character": "strict elder",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-011",
+      "category": "idiom",
+      "source_english": "We are already in deep trouble.",
+      "reference_persian": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "character": "nervous ally",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-021",
+      "category": "idiom",
+      "source_english": "Don't count your chickens before they hatch.",
+      "character": "practical mentor",
+      "reference_persian": "قبل از اینکه کاری به نتیجه برسه، روش حساب نکن."
+    },
+    {
+      "id": "syn-022",
+      "category": "idiom",
+      "source_english": "I can't keep covering for you.",
+      "character": "friend hiding another person's mistakes",
+      "reference_persian": "دیگه نمی‌تونم اشتباهاتت رو ماست‌مالی کنم."
+    },
+    {
+      "id": "syn-024",
+      "category": "emotion",
+      "source_english": "I thought I had lost you for good.",
+      "character": "relieved sibling",
+      "reference_persian": "فکر کردم برای همیشه از دستت دادم."
+    },
+    {
+      "id": "syn-025",
+      "category": "emotion",
+      "source_english": "Even now, I can't bring myself to hate her.",
+      "character": " grieving friend",
+      "reference_persian": "حتی حالا هم نمی‌تونم ازش متنفر باشم."
+    },
+    {
+      "id": "syn-026",
+      "category": "context",
+      "source_english": "Don't let him see the letter.",
+      "character": "Mina speaking to her brother; the letter reveals their father's illness",
+      "reference_persian": "نذار نامه رو ببینه."
+    },
+    {
+      "id": "syn-027",
+      "category": "context",
+      "source_english": "You promised her, not me.",
+      "character": "older sister reminding her brother about his promise to their mother",
+      "reference_persian": "تو به اون قول دادی، نه به من."
+    }
+  ],
+  "runs": [
+    {
+      "name": "translategemma",
+      "context": 2048,
+      "phase": "direct",
+      "command": [
+        "D:\\Hikawa-P0\\llama.cpp\\llama-server.exe",
+        "-m",
+        "F:\\MyFiles\\AiModels\\TranslateGemma-4B\\translategemma-4b-it.Q4_K_M.gguf",
+        "-ngl",
+        "99",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "-fa",
+        "on",
+        "--no-cache-prompt",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18081"
+      ],
+      "results": [
+        {
+          "case": "syn-002",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nPerfect. Your plan worked exactly as badly as I expected.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "بسیار عالی. برنامه شما دقیقا همانطور که انتظار داشتم، به خوبی پیش رفت.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 89,
+            "prompt_ms": 801.682,
+            "prompt_per_token_ms": 9.007662921348315,
+            "prompt_per_second": 111.01658762451945,
+            "predicted_n": 22,
+            "predicted_ms": 492.423,
+            "predicted_per_token_ms": 23.448714285714285,
+            "predicted_per_second": 42.64626144595196
+          },
+          "truncated": false,
+          "elapsed_seconds": 1.313
+        },
+        {
+          "case": "syn-005",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nListen carefully. I will say this only once.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "به دقت گوش دهید. من این را فقط یک بار می‌گویم.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 87,
+            "prompt_ms": 574.697,
+            "prompt_per_token_ms": 6.605712643678161,
+            "prompt_per_second": 151.3841206757648,
+            "predicted_n": 16,
+            "predicted_ms": 348.497,
+            "predicted_per_token_ms": 23.233133333333335,
+            "predicted_per_second": 43.041977405831325
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.922
+        },
+        {
+          "case": "syn-006",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nIt is not enough to bow and apologize.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "فقط خم شدن و عذرخواهی کافی نیست.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 574.093,
+            "prompt_per_token_ms": 6.6754999999999995,
+            "prompt_per_second": 149.80151299528126,
+            "predicted_n": 13,
+            "predicted_ms": 279.994,
+            "predicted_per_token_ms": 23.332833333333337,
+            "predicted_per_second": 42.85806124416952
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.859
+        },
+        {
+          "case": "syn-011",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nWe are already in deep trouble.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "ما در موقعیت بسیار خطرناکی قرار گرفته‌ایم.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 84,
+            "prompt_ms": 848.516,
+            "prompt_per_token_ms": 10.101380952380952,
+            "prompt_per_second": 98.99636541915532,
+            "predicted_n": 14,
+            "predicted_ms": 281.387,
+            "predicted_per_token_ms": 21.645153846153846,
+            "predicted_per_second": 46.19971782633881
+          },
+          "truncated": false,
+          "elapsed_seconds": 1.141
+        },
+        {
+          "case": "syn-021",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nDon't count your chickens before they hatch.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "قبل از اینکه نتیجه را مطمئن شوید، نباید انتظار آن را داشته باشید.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 87,
+            "prompt_ms": 543.01,
+            "prompt_per_token_ms": 6.241494252873563,
+            "prompt_per_second": 160.21804386659545,
+            "predicted_n": 18,
+            "predicted_ms": 372.254,
+            "predicted_per_token_ms": 21.89729411764706,
+            "predicted_per_second": 45.667742992687785
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.937
+        },
+        {
+          "case": "syn-022",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nI can't keep covering for you.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "من دیگر نمی‌توانم جای شما را بگیرم.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 544.257,
+            "prompt_per_token_ms": 6.32856976744186,
+            "prompt_per_second": 158.0135854936179,
+            "predicted_n": 12,
+            "predicted_ms": 241.306,
+            "predicted_per_token_ms": 21.936909090909094,
+            "predicted_per_second": 45.58527347019966
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.781
+        },
+        {
+          "case": "syn-024",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nI thought I had lost you for good.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "من فکر می‌کردم که دیگر نمی‌توانم شما را دوباره ببینم.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 545.321,
+            "prompt_per_token_ms": 6.340941860465117,
+            "prompt_per_second": 157.70527817560665,
+            "predicted_n": 17,
+            "predicted_ms": 348.208,
+            "predicted_per_token_ms": 21.763,
+            "predicted_per_second": 45.94954739695814
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.922
+        },
+        {
+          "case": "syn-025",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nEven now, I can't bring myself to hate her.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "حتی الان، هنوز نمی‌توانم خودم را متقاعد کنم که او را دوست نداشته باشم.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 90,
+            "prompt_ms": 541.871,
+            "prompt_per_token_ms": 6.020788888888888,
+            "prompt_per_second": 166.09119144593456,
+            "predicted_n": 24,
+            "predicted_ms": 499.265,
+            "predicted_per_token_ms": 21.707173913043476,
+            "predicted_per_second": 46.06771954773517
+          },
+          "truncated": false,
+          "elapsed_seconds": 1.063
+        },
+        {
+          "case": "syn-026",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nDon't let him see the letter.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "از او نگذارید نامه را ببیند.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 543.414,
+            "prompt_per_token_ms": 6.318767441860465,
+            "prompt_per_second": 158.25871251016721,
+            "predicted_n": 11,
+            "predicted_ms": 218.712,
+            "predicted_per_token_ms": 21.871199999999998,
+            "predicted_per_second": 45.72222831851933
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.765
+        },
+        {
+          "case": "syn-027",
+          "kind": "specialized-translation",
+          "prompt": "<start_of_turn>user\nYou are a professional English (en) to Persian (fa-IR) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Persian grammar, vocabulary, and cultural sensitivities.\nProduce only the Persian translation, without any additional explanations or commentary. Please translate the following English text into Persian:\n\n\nYou promised her, not me.<end_of_turn>\n<start_of_turn>model\n",
+          "response": "شما به او قول داده‌اید، نه به من.",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 84,
+            "prompt_ms": 460.532,
+            "prompt_per_token_ms": 5.482523809523809,
+            "prompt_per_second": 182.39774869064476,
+            "predicted_n": 14,
+            "predicted_ms": 283.428,
+            "predicted_per_token_ms": 21.802153846153846,
+            "predicted_per_second": 45.86702795771766
+          },
+          "truncated": false,
+          "elapsed_seconds": 0.735
+        }
+      ],
+      "memory_peak": {
+        "rss_bytes": 3022696448,
+        "system_used_bytes": 8266723328,
+        "gpu_mib": 3113.0,
+        "gpu_temp_c": 39.4,
+        "gpu_util_percent": 97.0
+      },
+      "ready_seconds": 2.562
+    }
+  ],
+  "notes": [
+    "API-level comparison: templates/token counts and caches may differ; actual token counts recorded",
+    "Synthetic translation references are provisional, not blind human scores",
+    "GPU usage includes desktop; process-tree RSS can double count shared pages",
+    "One GPU engine at a time; per-request deadlines, overall time budget"
+  ],
+  "system_prompts": {
+    "direct": "Native TranslateGemma en to fa-IR template; source only, no JSON or character context"
+  },
+  "finished": "2026-12-23T07:39:55.961100+00:00"
+}

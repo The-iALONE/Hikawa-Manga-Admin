@@ -49,6 +49,28 @@ EXTRA_DIALOGUES = [
     ("ambiguity", "You know what this means, don't you?", "quiet mentor after discovering a broken seal", "می‌دونی این یعنی چی، مگه نه؟"),
 ]
 
+NATURAL_PERSIAN_PROMPT = (
+    "Translate English manga dialogue into natural, idiomatic Persian that sounds "
+    "like actual spoken dialogue. Use colloquial Persian when appropriate for the "
+    "speaker, and formal Persian only when the character or situation calls for it. "
+    "Preserve the exact meaning, who does what to whom, negation, emotional tone, "
+    "sarcasm and relationships. Translate idioms by their intended meaning rather "
+    "than literally. Avoid stiff wording, unnatural English sentence structure, "
+    "unnecessary English loanwords and invented details. Keep it concise for a "
+    "speech bubble without omitting information. Return only a JSON object with "
+    "one key persian."
+)
+
+POLISH_PERSIAN_PROMPT = (
+    "Polish the supplied Persian manga dialogue into natural spoken Persian, "
+    "appropriate to the character. Compare against the English source: preserve "
+    "every meaning-bearing detail, negation, pronoun, relationship, emphasis and "
+    "tone. Correct mistranslations in the draft; do not invent facts or replace "
+    "ambiguous pronouns with specific names unless essential. Avoid literal idioms "
+    "and unnatural phrases. If the draft is already natural and accurate, keep it. "
+    "Return only a JSON object with one key persian."
+)
+
 
 def load_dialogues():
     records = [json.loads(line) for line in (ROOT / "benchmarks/data/dialogues.jsonl").read_text(encoding="utf-8").splitlines()]
@@ -225,17 +247,53 @@ def performance_case(label, words, output, warm=False):
     return dict(id=label, kind="performance", max_tokens=output, warm=warm, messages=[{"role": "user", "content": f"{label}. Secret code: HIKAWA-731. Read these records: {text}\nRepeat the secret code once, then write a long numbered list of detailed English sentences about the records. Continue until the output limit."}], needle="HIKAWA-731")
 
 
-def translation_case(record, thinking=False):
-    return dict(id=record["id"], kind="translation", translation=True, thinking=thinking, max_tokens=384 if thinking else 128, messages=[{"role": "system", "content": "Translate English manga dialogue into natural Persian. Preserve meaning, context and character voice. Return only a JSON object with one key persian."}, {"role": "user", "content": f"Character/context: {record['character']}\nEnglish: {record['source_english']}"}])
+def translation_case(record, thinking=False, natural=False):
+    prompt = NATURAL_PERSIAN_PROMPT if natural else "Translate English manga dialogue into natural Persian. Preserve meaning, context and character voice. Return only a JSON object with one key persian."
+    return dict(id=record["id"], kind="translation", translation=True, thinking=thinking, max_tokens=384 if thinking else 128, messages=[{"role": "system", "content": prompt}, {"role": "user", "content": f"Character/context: {record['character']}\nEnglish: {record['source_english']}"}])
+
+
+def polish_case(record, draft):
+    case = translation_case(record)
+    case["messages"][0]["content"] = POLISH_PERSIAN_PROMPT
+    case["messages"][1]["content"] += f"\nPersian draft: {draft}"
+    return case
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--minutes", type=int, default=75)
-    parser.add_argument("--output", type=Path, default=ROOT / "reports/qwen-full-benchmark")
+    parser.add_argument("--output", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--natural-only", action="store_true", help="Run only the revised Persian prompt on P2")
+    mode.add_argument("--polish-only", action="store_true", help="Polish the original P2 translations from the full benchmark")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    bench = Benchmark(args.output.resolve(), args.minutes * 60)
+    default_output = "qwen-full-benchmark"
+    if args.natural_only:
+        default_output = "qwen-natural-benchmark"
+    elif args.polish_only:
+        default_output = "qwen-polish-benchmark"
+    output = args.output or ROOT / "reports" / default_output
+    bench = Benchmark(output.resolve(), args.minutes * 60)
+    if args.natural_only:
+        bench.report["system_prompt"] = NATURAL_PERSIAN_PROMPT
+        bench.run("P2", 8192, [translation_case(r, natural=True) for r in bench.records], "natural-quality")
+        bench.report["finished"] = datetime.now(timezone.utc).isoformat()
+        bench.report["time_budget_reached"] = time.monotonic() >= bench.deadline
+        bench.save()
+        return
+    if args.polish_only:
+        baseline_path = ROOT / "reports/qwen-full-benchmark/results.json"
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        original = next(run for run in baseline["runs"] if run["phase"] == "quality" and run["name"] == "P2")
+        drafts = {result["case"]: json.loads(result["response"])["persian"] for result in original["results"] if result.get("valid_json")}
+        bench.report["system_prompt"] = POLISH_PERSIAN_PROMPT
+        bench.report["baseline"] = str(baseline_path)
+        bench.run("P2", 8192, [polish_case(record, drafts[record["id"]]) for record in bench.records], "polish-quality")
+        bench.report["finished"] = datetime.now(timezone.utc).isoformat()
+        bench.report["time_budget_reached"] = time.monotonic() >= bench.deadline
+        bench.save()
+        return
     screen = [performance_case("warmup", 60, 32)] + [performance_case(f"screen-{i}", 120, 128) for i in range(3)]
     for name in CONFIGURATIONS:
         bench.run(name, 8192, screen, "screen")

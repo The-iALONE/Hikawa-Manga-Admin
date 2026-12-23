@@ -1,0 +1,242 @@
+{
+  "syn-001": {
+    "A": "Terra",
+    "B": "Qwen + Luna",
+    "C": "Sol",
+    "D": "Luna",
+    "E": "Qwen",
+    "F": "Qwen natural"
+  },
+  "syn-002": {
+    "A": "Qwen",
+    "B": "Qwen + Luna",
+    "C": "Sol",
+    "D": "Terra",
+    "E": "Qwen natural",
+    "F": "Luna"
+  },
+  "syn-003": {
+    "A": "Qwen + Luna",
+    "B": "Terra",
+    "C": "Qwen natural",
+    "D": "Sol",
+    "E": "Luna",
+    "F": "Qwen"
+  },
+  "syn-004": {
+    "A": "Sol",
+    "B": "Qwen + Luna",
+    "C": "Terra",
+    "D": "Qwen natural",
+    "E": "Luna",
+    "F": "Qwen"
+  },
+  "syn-005": {
+    "A": "Terra",
+    "B": "Qwen + Luna",
+    "C": "Luna",
+    "D": "Qwen",
+    "E": "Sol",
+    "F": "Qwen natural"
+  },
+  "syn-006": {
+    "A": "Terra",
+    "B": "Luna",
+    "C": "Qwen",
+    "D": "Qwen natural",
+    "E": "Qwen + Luna",
+    "F": "Sol"
+  },
+  "syn-007": {
+    "A": "Qwen",
+    "B": "Terra",
+    "C": "Sol",
+    "D": "Qwen natural",
+    "E": "Qwen + Luna",
+    "F": "Luna"
+  },
+  "syn-008": {
+    "A": "Sol",
+    "B": "Terra",
+    "C": "Qwen",
+    "D": "Qwen + Luna",
+    "E": "Qwen natural",
+    "F": "Luna"
+  },
+  "syn-009": {
+    "A": "Luna",
+    "B": "Terra",
+    "C": "Qwen",
+    "D": "Sol",
+    "E": "Qwen + Luna",
+    "F": "Qwen natural"
+  },
+  "syn-010": {
+    "A": "Qwen + Luna",
+    "B": "Terra",
+    "C": "Sol",
+    "D": "Qwen",
+    "E": "Qwen natural",
+    "F": "Luna"
+  },
+  "syn-011": {
+    "A": "Terra",
+    "B": "Qwen + Luna",
+    "C": "Sol",
+    "D": "Qwen natural",
+    "E": "Qwen",
+    "F": "Luna"
+  },
+  "syn-012": {
+    "A": "Sol",
+    "B": "Luna",
+    "C": "Terra",
+    "D": "Qwen",
+    "E": "Qwen + Luna",
+    "F": "Qwen natural"
+  },
+  "syn-013": {
+    "A": "Sol",
+    "B": "Terra",
+    "C": "Luna",
+    "D": "Qwen",
+    "E": "Qwen natural",
+    "F": "Qwen + Luna"
+  },
+  "syn-014": {
+    "A": "Terra",
+    "B": "Luna",
+    "C": "Qwen natural",
+    "D": "Qwen + Luna",
+    "E": "Qwen",
+    "F": "Sol"
+  },
+  "syn-015": {
+    "A": "Qwen natural",
+    "B": "Terra",
+    "C": "Qwen",
+    "D": "Luna",
+    "E": "Sol",
+    "F": "Qwen + Luna"
+  },
+  "syn-016": {
+    "A": "Sol",
+    "B": "Qwen natural",
+    "C": "Qwen",
+    "D": "Luna",
+    "E": "Terra",
+    "F": "Qwen + Luna"
+  },
+  "syn-017": {
+    "A": "Terra",
+    "B": "Qwen + Luna",
+    "C": "Sol",
+    "D": "Qwen",
+    "E": "Luna",
+    "F": "Qwen natural"
+  },
+  "syn-018": {
+    "A": "Sol",
+    "B": "Qwen natural",
+    "C": "Luna",
+    "D": "Qwen",
+    "E": "Terra",
+    "F": "Qwen + Luna"
+  },
+  "syn-019": {
+    "A": "Qwen",
+    "B": "Qwen natural",
+    "C": "Terra",
+    "D": "Luna",
+    "E": "Qwen + Luna",
+    "F": "Sol"
+  },
+  "syn-020": {
+    "A": "Sol",
+    "B": "Qwen natural",
+    "C": "Luna",
+    "D": "Terra",
+    "E": "Qwen",
+    "F": "Qwen + Luna"
+  },
+  "syn-021": {
+    "A": "Qwen",
+    "B": "Luna",
+    "C": "Sol",
+    "D": "Qwen + Luna",
+    "E": "Terra",
+    "F": "Qwen natural"
+  },
+  "syn-022": {
+    "A": "Qwen + Luna",
+    "B": "Qwen natural",
+    "C": "Sol",
+    "D": "Luna",
+    "E": "Terra",
+    "F": "Qwen"
+  },
+  "syn-023": {
+    "A": "Qwen + Luna",
+    "B": "Terra",
+    "C": "Sol",
+    "D": "Luna",
+    "E": "Qwen",
+    "F": "Qwen natural"
+  },
+  "syn-024": {
+    "A": "Qwen + Luna",
+    "B": "Luna",
+    "C": "Qwen",
+    "D": "Terra",
+    "E": "Sol",
+    "F": "Qwen natural"
+  },
+  "syn-025": {
+    "A": "Sol",
+    "B": "Terra",
+    "C": "Qwen + Luna",
+    "D": "Qwen",
+    "E": "Luna",
+    "F": "Qwen natural"
+  },
+  "syn-026": {
+    "A": "Qwen",
+    "B": "Qwen + Luna",
+    "C": "Qwen natural",
+    "D": "Terra",
+    "E": "Luna",
+    "F": "Sol"
+  },
+  "syn-027": {
+    "A": "Qwen",
+    "B": "Qwen + Luna",
+    "C": "Terra",
+    "D": "Qwen natural",
+    "E": "Sol",
+    "F": "Luna"
+  },
+  "syn-028": {
+    "A": "Qwen",
+    "B": "Qwen + Luna",
+    "C": "Luna",
+    "D": "Sol",
+    "E": "Terra",
+    "F": "Qwen natural"
+  },
+  "syn-029": {
+    "A": "Qwen",
+    "B": "Terra",
+    "C": "Luna",
+    "D": "Sol",
+    "E": "Qwen natural",
+    "F": "Qwen + Luna"
+  },
+  "syn-030": {
+    "A": "Qwen + Luna",
+    "B": "Qwen",
+    "C": "Terra",
+    "D": "Sol",
+    "E": "Luna",
+    "F": "Qwen natural"
+  }
+}

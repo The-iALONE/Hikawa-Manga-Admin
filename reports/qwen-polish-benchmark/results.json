@@ -1,0 +1,1296 @@
+{
+  "started": "2026-12-23T06:34:54.746041+00:00",
+  "model": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+  "configurations": {
+    "P1": [
+      "poly",
+      6,
+      true,
+      0
+    ],
+    "P2": [
+      "poly",
+      0,
+      true,
+      0
+    ],
+    "P3": [
+      "poly",
+      0,
+      false,
+      0
+    ],
+    "L1": [
+      "llama",
+      0,
+      true,
+      0
+    ],
+    "L2": [
+      "llama",
+      0,
+      false,
+      0
+    ],
+    "L3": [
+      "llama",
+      0,
+      true,
+      5
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "syn-001",
+      "category": "ordinary",
+      "source_english": "We should leave before the rain gets worse.",
+      "reference_persian": "باید قبل از شدیدتر شدن باران برویم.",
+      "character": "ordinary speaker",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-002",
+      "category": "sarcasm",
+      "source_english": "Perfect. Your plan worked exactly as badly as I expected.",
+      "reference_persian": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "character": "sarcastic friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-003",
+      "category": "idiom",
+      "source_english": "I have no intention of letting you off the hook.",
+      "reference_persian": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "character": "stern protagonist",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-004",
+      "category": "emotion",
+      "source_english": "I was afraid you would never come back.",
+      "reference_persian": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "character": "worried friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-005",
+      "category": "character_voice",
+      "source_english": "Listen carefully. I will say this only once.",
+      "reference_persian": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "character": "formal commander",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-006",
+      "category": "cultural_reference",
+      "source_english": "It is not enough to bow and apologize.",
+      "reference_persian": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "character": "strict elder",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-007",
+      "category": "ambiguity",
+      "source_english": "That is the kind of promise that can hurt both of us.",
+      "reference_persian": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "character": "reserved mentor",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-008",
+      "category": "ordinary",
+      "source_english": "Are you sure you remembered everything?",
+      "reference_persian": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "character": "curious student",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-009",
+      "category": "emotion",
+      "source_english": "I wanted to protect you, even if you hated me for it.",
+      "reference_persian": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "character": "protective sibling",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-010",
+      "category": "sarcasm",
+      "source_english": "Thanks for explaining the obvious as if I were a child.",
+      "reference_persian": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "character": "impatient rival",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-011",
+      "category": "idiom",
+      "source_english": "We are already in deep trouble.",
+      "reference_persian": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "character": "nervous ally",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-012",
+      "category": "character_voice",
+      "source_english": "If you take another step, I will stop you.",
+      "reference_persian": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "character": "cold rival",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-013",
+      "category": "ordinary",
+      "source_english": "Meet me at the old station at 7.",
+      "reference_persian": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "character": "ordinary friend",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-014",
+      "category": "emotion",
+      "source_english": "Do not say that with a smile.",
+      "reference_persian": "این را با لبخند نگو.",
+      "character": "hurt protagonist",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-015",
+      "category": "ambiguity",
+      "source_english": "Maybe I came back for you, and maybe I came back for myself.",
+      "reference_persian": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "character": "ambiguous returner",
+      "japanese_optional": null
+    },
+    {
+      "id": "syn-016",
+      "category": "ordinary",
+      "source_english": "Are you coming with us tomorrow?",
+      "character": "friendly classmate",
+      "reference_persian": "فردا با ما میای؟"
+    },
+    {
+      "id": "syn-017",
+      "category": "ordinary",
+      "source_english": "Leave the key under the flowerpot.",
+      "character": "neighbor",
+      "reference_persian": "کلید رو زیر گلدون بذار."
+    },
+    {
+      "id": "syn-018",
+      "category": "sarcasm",
+      "source_english": "Oh, wonderful. Another brilliant idea.",
+      "character": "annoyed teammate",
+      "reference_persian": "اوه، چه عالی. یه فکر درخشان دیگه."
+    },
+    {
+      "id": "syn-019",
+      "category": "sarcasm",
+      "source_english": "Sure, because that worked so well last time.",
+      "character": "skeptical friend",
+      "reference_persian": "آره حتماً، چون دفعه پیش خیلی خوب جواب داد."
+    },
+    {
+      "id": "syn-020",
+      "category": "sarcasm",
+      "source_english": "You really know how to pick your moments.",
+      "character": "friend interrupted during dinner",
+      "reference_persian": "واقعاً خوب بلدی چه موقعی دست به کار بشی."
+    },
+    {
+      "id": "syn-021",
+      "category": "idiom",
+      "source_english": "Don't count your chickens before they hatch.",
+      "character": "practical mentor",
+      "reference_persian": "قبل از اینکه کاری به نتیجه برسه، روش حساب نکن."
+    },
+    {
+      "id": "syn-022",
+      "category": "idiom",
+      "source_english": "I can't keep covering for you.",
+      "character": "friend hiding another person's mistakes",
+      "reference_persian": "دیگه نمی‌تونم اشتباهاتت رو ماست‌مالی کنم."
+    },
+    {
+      "id": "syn-023",
+      "category": "idiom",
+      "source_english": "He sold us out to save his own skin.",
+      "character": "betrayed ally",
+      "reference_persian": "برای نجات خودش ما رو فروخت."
+    },
+    {
+      "id": "syn-024",
+      "category": "emotion",
+      "source_english": "I thought I had lost you for good.",
+      "character": "relieved sibling",
+      "reference_persian": "فکر کردم برای همیشه از دستت دادم."
+    },
+    {
+      "id": "syn-025",
+      "category": "emotion",
+      "source_english": "Even now, I can't bring myself to hate her.",
+      "character": " grieving friend",
+      "reference_persian": "حتی حالا هم نمی‌تونم ازش متنفر باشم."
+    },
+    {
+      "id": "syn-026",
+      "category": "context",
+      "source_english": "Don't let him see the letter.",
+      "character": "Mina speaking to her brother; the letter reveals their father's illness",
+      "reference_persian": "نذار نامه رو ببینه."
+    },
+    {
+      "id": "syn-027",
+      "category": "context",
+      "source_english": "You promised her, not me.",
+      "character": "older sister reminding her brother about his promise to their mother",
+      "reference_persian": "تو به اون قول دادی، نه به من."
+    },
+    {
+      "id": "syn-028",
+      "category": "context",
+      "source_english": "It's the same mark as before.",
+      "character": "detective comparing a symbol to a clue found yesterday",
+      "reference_persian": "همون علامت دفعه پیشه."
+    },
+    {
+      "id": "syn-029",
+      "category": "ambiguity",
+      "source_english": "I never said I was on your side.",
+      "character": "untrustworthy rival",
+      "reference_persian": "هیچ‌وقت نگفتم طرف توام."
+    },
+    {
+      "id": "syn-030",
+      "category": "ambiguity",
+      "source_english": "You know what this means, don't you?",
+      "character": "quiet mentor after discovering a broken seal",
+      "reference_persian": "می‌دونی این یعنی چی، مگه نه؟"
+    }
+  ],
+  "runs": [
+    {
+      "name": "P2",
+      "context": 8192,
+      "phase": "polish-quality",
+      "command": [
+        "C:\\AI\\PolyStrata\\terminal\\.venv\\Scripts\\python.exe",
+        "C:\\AI\\PolyStrata\\terminal\\serve\\server.py",
+        "--engine",
+        "strata",
+        "--config",
+        "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\qwen-polish-benchmark\\P2-8192-False.json",
+        "--port",
+        "18080"
+      ],
+      "results": [
+        {
+          "case": "syn-001",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 9.016,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 214,
+            "prompt_ms": 7748.7,
+            "prompt_per_token_ms": 36.209,
+            "prompt_per_second": 27.6,
+            "predicted_n": 21,
+            "predicted_ms": 1262.3,
+            "predicted_per_token_ms": 60.11,
+            "predicted_per_second": 16.6,
+            "draft_n": 16,
+            "draft_n_accepted": 7
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 21,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"باید بریم قبل از اینکه بارش بدتر بشه.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 9.016
+        },
+        {
+          "case": "syn-002",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.875,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 226,
+            "prompt_ms": 6918.1,
+            "prompt_per_token_ms": 30.611,
+            "prompt_per_second": 32.7,
+            "predicted_n": 28,
+            "predicted_ms": 910.1,
+            "predicted_per_token_ms": 32.504,
+            "predicted_per_second": 30.8,
+            "draft_n": 20,
+            "draft_n_accepted": 18
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 226,
+            "completion_tokens": 28,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"عالیه. پلنت دقیقاً به اون بدی که فکر می‌کردم پیش رفت.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.875
+        },
+        {
+          "case": "syn-003",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.39,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 213,
+            "prompt_ms": 6721.9,
+            "prompt_per_token_ms": 31.558,
+            "prompt_per_second": 31.7,
+            "predicted_n": 18,
+            "predicted_ms": 646.3,
+            "predicted_per_token_ms": 35.906,
+            "predicted_per_second": 27.9,
+            "draft_n": 11,
+            "draft_n_accepted": 8
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 213,
+            "completion_tokens": 18,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"قصد ندارم تو رو راحت بذارم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.39
+        },
+        {
+          "case": "syn-004",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.719,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 216,
+            "prompt_ms": 6805.5,
+            "prompt_per_token_ms": 31.507,
+            "prompt_per_second": 31.7,
+            "predicted_n": 25,
+            "predicted_ms": 894.0,
+            "predicted_per_token_ms": 35.76,
+            "predicted_per_second": 28.0,
+            "draft_n": 12,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 216,
+            "completion_tokens": 25,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"می‌ترسیدم دیگه برنگردی.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.719
+        },
+        {
+          "case": "syn-005",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.844,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 217,
+            "prompt_ms": 6799.1,
+            "prompt_per_token_ms": 31.332,
+            "prompt_per_second": 31.9,
+            "predicted_n": 27,
+            "predicted_ms": 1033.9,
+            "predicted_per_token_ms": 38.293,
+            "predicted_per_second": 26.1,
+            "draft_n": 15,
+            "draft_n_accepted": 11
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 27,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"type\":\"object\",\"persian\":\"خوب گوش کن. من این حرف را فقط یک بار می‌زنم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.844
+        },
+        {
+          "case": "syn-006",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.781,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 214,
+            "prompt_ms": 6861.5,
+            "prompt_per_token_ms": 32.063,
+            "prompt_per_second": 31.2,
+            "predicted_n": 24,
+            "predicted_ms": 909.8,
+            "predicted_per_token_ms": 37.908,
+            "predicted_per_second": 26.4,
+            "draft_n": 14,
+            "draft_n_accepted": 9
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 24,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"فقط تعظیم کردن و عذرخواهی کافی نیست.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.781
+        },
+        {
+          "case": "syn-007",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.953,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 221,
+            "prompt_ms": 6889.7,
+            "prompt_per_token_ms": 31.175,
+            "prompt_per_second": 32.1,
+            "predicted_n": 26,
+            "predicted_ms": 1035.3,
+            "predicted_per_token_ms": 39.819,
+            "predicted_per_second": 25.1,
+            "draft_n": 19,
+            "draft_n_accepted": 12
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 26,
+            "total_tokens": 247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"type\":\"object\",\"persian\":\"این نوع قول می‌تونه به هر دو ما آسیب بزنه.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.953
+        },
+        {
+          "case": "syn-008",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.469,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 212,
+            "prompt_ms": 6665.4,
+            "prompt_per_token_ms": 31.441,
+            "prompt_per_second": 31.8,
+            "predicted_n": 21,
+            "predicted_ms": 784.7,
+            "predicted_per_token_ms": 37.367,
+            "predicted_per_second": 26.8,
+            "draft_n": 14,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 212,
+            "completion_tokens": 21,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"مطمئنی همه‌چیز رو به یاد آوردی؟\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.469
+        },
+        {
+          "case": "syn-009",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 8.047,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 230,
+            "prompt_ms": 6725.9,
+            "prompt_per_token_ms": 29.243,
+            "prompt_per_second": 34.2,
+            "predicted_n": 31,
+            "predicted_ms": 1292.7,
+            "predicted_per_token_ms": 41.7,
+            "predicted_per_second": 24.0,
+            "draft_n": 31,
+            "draft_n_accepted": 16
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 230,
+            "completion_tokens": 31,
+            "total_tokens": 261,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"می‌خواستم ازت محافظت کنم، حتی اگه بابت این از من متنفر بشی.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 8.047
+        },
+        {
+          "case": "syn-010",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 8.016,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 232,
+            "prompt_ms": 6804.1,
+            "prompt_per_token_ms": 29.328,
+            "prompt_per_second": 34.1,
+            "predicted_n": 35,
+            "predicted_ms": 1194.3,
+            "predicted_per_token_ms": 34.123,
+            "predicted_per_second": 29.3,
+            "draft_n": 30,
+            "draft_n_accepted": 21
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 232,
+            "completion_tokens": 35,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"مرسی که چیزهای بدیهی رو این‌جوری توضیح دادی، انگار من یه بچه‌ام.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 8.016
+        },
+        {
+          "case": "syn-011",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.64,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 213,
+            "prompt_ms": 6650.0,
+            "prompt_per_token_ms": 31.221,
+            "prompt_per_second": 32.0,
+            "predicted_n": 21,
+            "predicted_ms": 978.7,
+            "predicted_per_token_ms": 46.605,
+            "predicted_per_second": 21.5,
+            "draft_n": 20,
+            "draft_n_accepted": 8
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 213,
+            "completion_tokens": 21,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"ما همین الان هم تو دردسر عمیقی گیر افتادیم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.64
+        },
+        {
+          "case": "syn-012",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.563,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 218,
+            "prompt_ms": 6708.2,
+            "prompt_per_token_ms": 30.772,
+            "prompt_per_second": 32.5,
+            "predicted_n": 23,
+            "predicted_ms": 839.2,
+            "predicted_per_token_ms": 36.487,
+            "predicted_per_second": 27.4,
+            "draft_n": 19,
+            "draft_n_accepted": 12
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 218,
+            "completion_tokens": 23,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"اگر یک قدم دیگر برداری، جلوت رو می‌گیرم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.563
+        },
+        {
+          "case": "syn-013",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.531,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 215,
+            "prompt_ms": 6744.5,
+            "prompt_per_token_ms": 31.37,
+            "prompt_per_second": 31.9,
+            "predicted_n": 22,
+            "predicted_ms": 754.6,
+            "predicted_per_token_ms": 34.3,
+            "predicted_per_second": 29.2,
+            "draft_n": 16,
+            "draft_n_accepted": 12
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 22,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"ساعت هفت در ایستگاه قدیمی می‌بینمت.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.531
+        },
+        {
+          "case": "syn-014",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.375,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 210,
+            "prompt_ms": 6679.6,
+            "prompt_per_token_ms": 31.808,
+            "prompt_per_second": 31.4,
+            "predicted_n": 17,
+            "predicted_ms": 686.0,
+            "predicted_per_token_ms": 40.353,
+            "predicted_per_second": 24.8,
+            "draft_n": 16,
+            "draft_n_accepted": 9
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 210,
+            "completion_tokens": 17,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"این حرف رو با لبخند نزن.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.375
+        },
+        {
+          "case": "syn-015",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.547,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 221,
+            "prompt_ms": 6717.6,
+            "prompt_per_token_ms": 30.396,
+            "prompt_per_second": 32.9,
+            "predicted_n": 21,
+            "predicted_ms": 801.0,
+            "predicted_per_token_ms": 38.143,
+            "predicted_per_second": 26.2,
+            "draft_n": 16,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 21,
+            "total_tokens": 242,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"شاید برگشتم برای تو، و شاید برای خودم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.547
+        },
+        {
+          "case": "syn-016",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.312,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 208,
+            "prompt_ms": 6694.5,
+            "prompt_per_token_ms": 32.185,
+            "prompt_per_second": 31.1,
+            "predicted_n": 16,
+            "predicted_ms": 590.7,
+            "predicted_per_token_ms": 36.919,
+            "predicted_per_second": 27.1,
+            "draft_n": 13,
+            "draft_n_accepted": 9
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 208,
+            "completion_tokens": 16,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"فردا با ما می‌ای؟\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.312
+        },
+        {
+          "case": "syn-017",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.344,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 209,
+            "prompt_ms": 6768.1,
+            "prompt_per_token_ms": 32.383,
+            "prompt_per_second": 30.9,
+            "predicted_n": 17,
+            "predicted_ms": 556.7,
+            "predicted_per_token_ms": 32.747,
+            "predicted_per_second": 30.5,
+            "draft_n": 13,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 209,
+            "completion_tokens": 17,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"کلید رو زیر گلدون بذار.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.344
+        },
+        {
+          "case": "syn-018",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.625,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 215,
+            "prompt_ms": 6767.5,
+            "prompt_per_token_ms": 31.477,
+            "prompt_per_second": 31.8,
+            "predicted_n": 22,
+            "predicted_ms": 837.2,
+            "predicted_per_token_ms": 38.055,
+            "predicted_per_second": 26.3,
+            "draft_n": 23,
+            "draft_n_accepted": 14
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 22,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"وای، عالی. یه ایده درخشان دیگه.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.625
+        },
+        {
+          "case": "syn-019",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.469,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 216,
+            "prompt_ms": 6745.2,
+            "prompt_per_token_ms": 31.228,
+            "prompt_per_second": 32.0,
+            "predicted_n": 23,
+            "predicted_ms": 699.1,
+            "predicted_per_token_ms": 30.396,
+            "predicted_per_second": 32.9,
+            "draft_n": 17,
+            "draft_n_accepted": 14
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 216,
+            "completion_tokens": 23,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"type\":\"object\",\"persian\":\"حتماً، چون دفعه قبل خیلی خوب جواب داده بود.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.469
+        },
+        {
+          "case": "syn-020",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.375,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 214,
+            "prompt_ms": 6779.5,
+            "prompt_per_token_ms": 31.68,
+            "prompt_per_second": 31.6,
+            "predicted_n": 18,
+            "predicted_ms": 575.4,
+            "predicted_per_token_ms": 31.967,
+            "predicted_per_second": 31.3,
+            "draft_n": 12,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 18,
+            "total_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"واقعاً می‌دونی کی باید بیای.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.375
+        },
+        {
+          "case": "syn-021",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 8.187,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 221,
+            "prompt_ms": 6929.9,
+            "prompt_per_token_ms": 31.357,
+            "prompt_per_second": 31.9,
+            "predicted_n": 29,
+            "predicted_ms": 1242.7,
+            "predicted_per_token_ms": 42.852,
+            "predicted_per_second": 23.3,
+            "draft_n": 20,
+            "draft_n_accepted": 9
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 221,
+            "completion_tokens": 29,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"هنوز جوجه‌ها که از تخم نیومدن، حساب جوجه‌ها رو نکن.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 8.187
+        },
+        {
+          "case": "syn-022",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.532,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 216,
+            "prompt_ms": 6770.6,
+            "prompt_per_token_ms": 31.345,
+            "prompt_per_second": 31.9,
+            "predicted_n": 20,
+            "predicted_ms": 744.9,
+            "predicted_per_token_ms": 37.245,
+            "predicted_per_second": 26.8,
+            "draft_n": 14,
+            "draft_n_accepted": 9
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 216,
+            "completion_tokens": 20,
+            "total_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"نمیتونم بیشتر از این ازت حمایت کنم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.532
+        },
+        {
+          "case": "syn-023",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.5,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 216,
+            "prompt_ms": 6753.0,
+            "prompt_per_token_ms": 31.264,
+            "prompt_per_second": 32.0,
+            "predicted_n": 21,
+            "predicted_ms": 724.7,
+            "predicted_per_token_ms": 34.51,
+            "predicted_per_second": 29.0,
+            "draft_n": 18,
+            "draft_n_accepted": 12
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 216,
+            "completion_tokens": 21,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"اون برای نجات خودش ما رو به دست دشمن انداخت.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.5
+        },
+        {
+          "case": "syn-024",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.593,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 217,
+            "prompt_ms": 6779.5,
+            "prompt_per_token_ms": 31.242,
+            "prompt_per_second": 32.0,
+            "predicted_n": 24,
+            "predicted_ms": 798.7,
+            "predicted_per_token_ms": 33.279,
+            "predicted_per_second": 30.0,
+            "draft_n": 19,
+            "draft_n_accepted": 14
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 24,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"فکر می‌کردم دیگه برای همیشه از دستت دادم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.593
+        },
+        {
+          "case": "syn-025",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.766,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 225,
+            "prompt_ms": 6786.8,
+            "prompt_per_token_ms": 30.164,
+            "prompt_per_second": 33.2,
+            "predicted_n": 28,
+            "predicted_ms": 955.1,
+            "predicted_per_token_ms": 34.111,
+            "predicted_per_second": 29.3,
+            "draft_n": 25,
+            "draft_n_accepted": 17
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 28,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"حتی الان هم نمی‌تونم خودمو مجبور کنم که ازش متنفر بشم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.766
+        },
+        {
+          "case": "syn-026",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.39,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 219,
+            "prompt_ms": 6832.2,
+            "prompt_per_token_ms": 31.197,
+            "prompt_per_second": 32.1,
+            "predicted_n": 15,
+            "predicted_ms": 537.7,
+            "predicted_per_token_ms": 35.847,
+            "predicted_per_second": 27.9,
+            "draft_n": 12,
+            "draft_n_accepted": 8
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 15,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"نذاره نامه رو ببینه.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.39
+        },
+        {
+          "case": "syn-027",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.391,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 219,
+            "prompt_ms": 6789.3,
+            "prompt_per_token_ms": 31.001,
+            "prompt_per_second": 32.3,
+            "predicted_n": 19,
+            "predicted_ms": 588.4,
+            "predicted_per_token_ms": 30.968,
+            "predicted_per_second": 32.3,
+            "draft_n": 15,
+            "draft_n_accepted": 12
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 19,
+            "total_tokens": 238,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"تو به او قول دادی، نه به من.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.391
+        },
+        {
+          "case": "syn-028",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.484,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 215,
+            "prompt_ms": 6799.4,
+            "prompt_per_token_ms": 31.625,
+            "prompt_per_second": 31.6,
+            "predicted_n": 15,
+            "predicted_ms": 663.0,
+            "predicted_per_token_ms": 44.2,
+            "predicted_per_second": 22.6,
+            "draft_n": 16,
+            "draft_n_accepted": 7
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 15,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"همون علامت قبلیه.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.484
+        },
+        {
+          "case": "syn-029",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.453,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 212,
+            "prompt_ms": 6757.7,
+            "prompt_per_token_ms": 31.876,
+            "prompt_per_second": 31.4,
+            "predicted_n": 21,
+            "predicted_ms": 686.1,
+            "predicted_per_token_ms": 32.671,
+            "predicted_per_second": 30.6,
+            "draft_n": 14,
+            "draft_n_accepted": 11
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 212,
+            "completion_tokens": 21,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"من نگفتم که تو رو دارم.\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.453
+        },
+        {
+          "case": "syn-030",
+          "kind": "translation",
+          "max_tokens": 128,
+          "warm": false,
+          "ttft_seconds": 7.407,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 217,
+            "prompt_ms": 6781.0,
+            "prompt_per_token_ms": 31.249,
+            "prompt_per_second": 32.0,
+            "predicted_n": 17,
+            "predicted_ms": 611.4,
+            "predicted_per_token_ms": 35.965,
+            "predicted_per_second": 27.8,
+            "draft_n": 16,
+            "draft_n_accepted": 10
+          },
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 17,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "response": "{\"persian\":\"می‌دونی این یعنی چی، نه؟\"}",
+          "reasoning_characters": 0,
+          "valid_json": true,
+          "elapsed_seconds": 7.422
+        }
+      ],
+      "memory_peak": {
+        "rss_bytes": 9448181760,
+        "system_used_bytes": 13933207552,
+        "gpu_mib": 3491.0,
+        "gpu_temp_c": 38.7,
+        "gpu_util_percent": 100.0
+      },
+      "ready_seconds": 5.64
+    }
+  ],
+  "notes": [
+    "API-level comparison: templates/token counts and caches may differ; actual token counts recorded",
+    "Synthetic translation references are provisional, not blind human scores",
+    "GPU usage includes desktop; process-tree RSS can double count shared pages",
+    "One GPU engine at a time; per-request deadlines, overall time budget"
+  ],
+  "system_prompt": "Polish the supplied Persian manga dialogue into natural spoken Persian, appropriate to the character. Compare against the English source: preserve every meaning-bearing detail, negation, pronoun, relationship, emphasis and tone. Correct mistranslations in the draft; do not invent facts or replace ambiguous pronouns with specific names unless essential. Avoid literal idioms and unnatural phrases. If the draft is already natural and accurate, keep it. Return only a JSON object with one key persian.",
+  "baseline": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\qwen-full-benchmark\\results.json",
+  "finished": "2026-12-23T06:38:51.204591+00:00",
+  "time_budget_reached": false
+}
