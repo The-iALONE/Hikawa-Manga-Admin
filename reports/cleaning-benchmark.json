@@ -1,0 +1,138 @@
+{
+  "margin_px": 3,
+  "radius": 3,
+  "dark_pixel_threshold": 128,
+  "light_pixel_threshold": 200,
+  "methods": {
+    "opencv-telea": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.7349,
+        "mean_seconds_per_page": 0.275
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 11,
+          "masked_pixels": 346827,
+          "seconds": 0.318,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\opencv-telea-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2395,
+          "dark_fraction_after": 0.0021,
+          "light_fraction_before": 0.7327,
+          "light_fraction_after": 0.9929,
+          "removed_ink_ratio": 0.9912,
+          "removed_light_ratio": -0.3552,
+          "text_removal_ratio": 0.9912
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 3,
+          "masked_pixels": 256219,
+          "seconds": 0.232,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\opencv-telea-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6135,
+          "dark_fraction_after": 0.698,
+          "light_fraction_before": 0.2898,
+          "light_fraction_after": 0.1511,
+          "removed_ink_ratio": -0.1379,
+          "removed_light_ratio": 0.4787,
+          "text_removal_ratio": 0.4787
+        }
+      ]
+    },
+    "opencv-ns": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.7979,
+        "mean_seconds_per_page": 0.259
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 11,
+          "masked_pixels": 346827,
+          "seconds": 0.284,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\opencv-ns-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2395,
+          "dark_fraction_after": 0.0026,
+          "light_fraction_before": 0.7327,
+          "light_fraction_after": 0.9892,
+          "removed_ink_ratio": 0.9893,
+          "removed_light_ratio": -0.3501,
+          "text_removal_ratio": 0.9893
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 3,
+          "masked_pixels": 256219,
+          "seconds": 0.233,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\opencv-ns-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6135,
+          "dark_fraction_after": 0.7105,
+          "light_fraction_before": 0.2898,
+          "light_fraction_after": 0.1141,
+          "removed_ink_ratio": -0.1582,
+          "removed_light_ratio": 0.6065,
+          "text_removal_ratio": 0.6065
+        }
+      ]
+    },
+    "lama": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.8668,
+        "mean_seconds_per_page": 32.375
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 11,
+          "masked_pixels": 346827,
+          "seconds": 30.489,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\lama-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2395,
+          "dark_fraction_after": 0.0015,
+          "light_fraction_before": 0.7327,
+          "light_fraction_after": 0.9973,
+          "removed_ink_ratio": 0.9937,
+          "removed_light_ratio": -0.3611,
+          "text_removal_ratio": 0.9937
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 3,
+          "masked_pixels": 256219,
+          "seconds": 34.261,
+          "preview": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\cleaning-benchmark\\lama-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6135,
+          "dark_fraction_after": 0.7496,
+          "light_fraction_before": 0.2898,
+          "light_fraction_after": 0.0754,
+          "removed_ink_ratio": -0.2219,
+          "removed_light_ratio": 0.7398,
+          "text_removal_ratio": 0.7398
+        }
+      ]
+    }
+  },
+  "unavailable": {}
+}

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from qwen_engine_benchmark import (
-    Benchmark, LLAMA, ROOT, MODEL, CONFIGURATIONS, NATURAL_PERSIAN_PROMPT, POLISH_PERSIAN_PROMPT,
+    Benchmark, LLAMA, TRANSLATION_REPORTS, MODEL, CONFIGURATIONS, NATURAL_PERSIAN_PROMPT, POLISH_PERSIAN_PROMPT,
     polish_case, translation_case,
 )
 
@@ -70,7 +70,7 @@ def pipeline():
     for path in [MODEL, *MODELS.values()]:
         if not path.is_file():
             raise FileNotFoundError(path)
-    directory = ROOT / "reports/persian-models" / ("sequential-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"))
+    directory = TRANSLATION_REPORTS / "persian-models" / ("sequential-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"))
     bench = PersianBenchmark(directory, 2400)
     direct = [translation_case(r) for r in bench.records]
     bench.report.update(
@@ -105,10 +105,10 @@ def main():
         return
     if not MODELS[args.model].is_file():
         parser.error(f"Model not downloaded: {MODELS[args.model]}")
-    directory = ROOT / "reports/persian-models" / args.model / ("full" if args.full else "pilot")
+    directory = TRANSLATION_REPORTS / "persian-models" / args.model / ("full" if args.full else "pilot")
     bench = PersianBenchmark(directory, 1200)
     records = [r for r in bench.records if args.full or r["id"] in PILOT_IDS]
-    baseline = json.loads((ROOT / "reports/qwen-full-benchmark/results.json").read_text(encoding="utf-8"))
+    baseline = json.loads((TRANSLATION_REPORTS / "qwen-full-benchmark/results.json").read_text(encoding="utf-8"))
     original = next(r for r in baseline["runs"] if r["phase"] == "quality" and r["name"] == "P2")
     drafts = {r["case"]: json.loads(r["response"])["persian"] for r in original["results"]}
     bench.report.update(model=str(MODELS[args.model]), configurations={args.model: {"gpu_layers": GPU_LAYERS[args.model]}}, dialogues=records, system_prompts={"direct": NATURAL_PERSIAN_PROMPT, "polish": POLISH_PERSIAN_PROMPT})

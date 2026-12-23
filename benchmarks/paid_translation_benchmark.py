@@ -8,7 +8,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from qwen_engine_benchmark import ROOT, NATURAL_PERSIAN_PROMPT, load_dialogues, translation_case
+from qwen_engine_benchmark import TRANSLATION_REPORTS, NATURAL_PERSIAN_PROMPT, load_dialogues, translation_case
 
 
 BASE = "https://api.winkapi.net/v1"
@@ -39,9 +39,9 @@ def main():
     args = parser.parse_args()
     key = os.environ["OPENAI_API_KEY"]
     records = load_dialogues()
-    baseline_path = ROOT / "reports/persian-models/sequential-20261223-084808/results.json"
+    baseline_path = TRANSLATION_REPORTS / "persian-models/sequential-20261223-084808/results.json"
     drafts = json.loads(baseline_path.read_text(encoding="utf-8"))["drafts"]
-    directory = ROOT / "reports" / ("paid-winkapi-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"))
+    directory = TRANSLATION_REPORTS / ("paid-winkapi-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"))
     if args.resume:
         directory = args.resume.resolve()
     else:
@@ -55,7 +55,7 @@ def main():
         report = json.loads((directory / "results.json").read_text(encoding="utf-8"))
         report.pop("finished", None)
     elif args.direct_polished:
-        prior = json.loads((ROOT / "reports/paid-winkapi-20261223-105214/results.json").read_text(encoding="utf-8"))
+        prior = json.loads((TRANSLATION_REPORTS / "paid-winkapi-20261223-105214/results.json").read_text(encoding="utf-8"))
         report.update(mode="direct-polished", cost_usd=0, prior_cost_usd=prior["cost_usd"], direct_prompt=DIRECT_POLISHED_PROMPT)
         report.pop("prior_smoke", None)
         report.pop("drafts", None)

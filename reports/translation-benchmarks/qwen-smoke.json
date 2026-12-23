@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-08T16:09:16.646721+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "gpu": {
+    "available": "true",
+    "summary": "NVIDIA GeForce GTX 1650, 4096 MiB, 621.47"
+  },
+  "provider": {
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "Qwen3.6-35B-A3B-UD-Q2_K_XL"
+  },
+  "dataset_record": "syn-001",
+  "elapsed_seconds": 46.339,
+  "usage": {
+    "completion_tokens": 316,
+    "prompt_tokens": 159,
+    "total_tokens": 475,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "schema_valid": true,
+  "schema_errors": [],
+  "payload": {
+    "candidate_type": "faithful",
+    "source_english": "We should leave before the rain gets worse.",
+    "persian": "باید قبل از اینکه باران بدتر بشه بریم.",
+    "semantic_notes": [
+      "The phrase 'gets worse' in the context of rain typically implies intensity increasing (heavier rain, more severe weather).",
+      "The modal 'should' conveys a recommendation or strong suggestion rather than a strict obligation.",
+      "The translation uses the informal verb form 'بشه' (besho) for 'becomes' to match the casual tone of 'ordinary speaker'."
+    ],
+    "cultural_notes": [
+      "In Persian, weather-related advice is often expressed using the verb 'رفتن' (raftan - to go/leave) combined with a time clause.",
+      "The structure 'قبل از اینکه' (before that) is standard for temporal clauses in Persian."
+    ],
+    "character_voice_notes": [
+      "The tone is casual and conversational, suitable for an ordinary speaker in a manga context.",
+      "The use of colloquial contractions (like 'بشه' instead of 'بشود') reflects natural speech patterns."
+    ],
+    "uncertainties": [
+      "Without visual context, it is unclear if the speaker is suggesting leaving immediately or just advising caution, but 'should' implies a clear recommendation."
+    ]
+  }
+}

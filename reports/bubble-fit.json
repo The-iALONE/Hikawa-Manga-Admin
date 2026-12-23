@@ -1,0 +1,4360 @@
+{
+  "raqm_available": true,
+  "font": "C:\\Windows\\Fonts\\tahoma.ttf",
+  "max_font_size": 64,
+  "min_font_size": 8,
+  "padding_px": 6,
+  "readable_font_size": 18,
+  "case_count": 150,
+  "summary": {
+    "fitted_count": 150,
+    "overflow_count": 0,
+    "fitted_ratio": 1.0,
+    "fitted_font_size_min": 21,
+    "fitted_font_size_median": 45.5,
+    "fitted_font_size_max": 64,
+    "worst_overflow_ratio": null,
+    "capped_at_max_count": 46,
+    "below_readable_count": 0,
+    "below_readable_cases": [],
+    "overflowing_cases": []
+  },
+  "cases": [
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        263,
+        195,
+        278,
+        153
+      ],
+      "text_width": 278,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 30,
+      "line_count": 5,
+      "lines": [
+        "باید قبل",
+        "از شدیدتر",
+        "شدن",
+        "باران",
+        "برویم."
+      ],
+      "line_widths": [
+        96,
+        119,
+        66,
+        55,
+        72
+      ],
+      "text_width": 119,
+      "text_height": 230,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 45,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        185,
+        137,
+        195,
+        107
+      ],
+      "text_width": 195,
+      "text_height": 268,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 50,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        206,
+        152,
+        217,
+        119
+      ],
+      "text_width": 217,
+      "text_height": 296,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 35,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        144,
+        107,
+        152,
+        83
+      ],
+      "text_width": 152,
+      "text_height": 212,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        263,
+        195,
+        278,
+        153
+      ],
+      "text_width": 278,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "باید قبل از شدیدتر",
+        "شدن باران برویم."
+      ],
+      "line_widths": [
+        247,
+        232
+      ],
+      "text_width": 247,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر",
+        "شدن باران",
+        "برویم."
+      ],
+      "line_widths": [
+        263,
+        195,
+        278,
+        153
+      ],
+      "text_width": 278,
+      "text_height": 380,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "باید قبل از",
+        "شدیدتر شدن",
+        "باران برویم."
+      ],
+      "line_widths": [
+        263,
+        355,
+        290
+      ],
+      "text_width": 355,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-001",
+      "text": "باید قبل از شدیدتر شدن باران برویم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "باید قبل",
+        "از شدیدتر",
+        "شدن",
+        "باران",
+        "برویم."
+      ],
+      "line_widths": [
+        170,
+        210,
+        116,
+        98,
+        126
+      ],
+      "text_width": 210,
+      "text_height": 390,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 57,
+      "line_count": 5,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات دقیقاً",
+        "به بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        141,
+        332,
+        305,
+        301,
+        222
+      ],
+      "text_width": 332,
+      "text_height": 420,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 24,
+      "line_count": 7,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات",
+        "دقیقاً به",
+        "بدی‌ای که",
+        "انتظار",
+        "داشتم عمل",
+        "کرد."
+      ],
+      "line_widths": [
+        59,
+        83,
+        77,
+        100,
+        54,
+        119,
+        40
+      ],
+      "text_width": 119,
+      "text_height": 252,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 33,
+      "line_count": 5,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات دقیقاً",
+        "به بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        81,
+        193,
+        176,
+        174,
+        129
+      ],
+      "text_width": 193,
+      "text_height": 245,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 37,
+      "line_count": 5,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات دقیقاً",
+        "به بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        91,
+        216,
+        198,
+        195,
+        144
+      ],
+      "text_width": 216,
+      "text_height": 275,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 26,
+      "line_count": 5,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات دقیقاً",
+        "به بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        64,
+        151,
+        139,
+        137,
+        101
+      ],
+      "text_width": 151,
+      "text_height": 200,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات دقیقاً",
+        "به بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        131,
+        309,
+        283,
+        279,
+        207
+      ],
+      "text_width": 309,
+      "text_height": 390,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 25,
+      "line_count": 2,
+      "lines": [
+        "عالی. نقشه‌ات دقیقاً به بدی‌ای",
+        "که انتظار داشتم عمل کرد."
+      ],
+      "line_widths": [
+        322,
+        271
+      ],
+      "text_width": 322,
+      "text_height": 76,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 57,
+      "line_count": 6,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات",
+        "دقیقاً به",
+        "بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        141,
+        198,
+        182,
+        238,
+        301,
+        222
+      ],
+      "text_width": 301,
+      "text_height": 504,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "عالی. نقشه‌ات",
+        "دقیقاً به بدی‌ای",
+        "که انتظار",
+        "داشتم عمل",
+        "کرد."
+      ],
+      "line_widths": [
+        400,
+        404,
+        230,
+        318,
+        107
+      ],
+      "text_width": 404,
+      "text_height": 475,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-002",
+      "text": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 39,
+      "line_count": 6,
+      "lines": [
+        "عالی.",
+        "نقشه‌ات",
+        "دقیقاً به",
+        "بدی‌ای که",
+        "انتظار داشتم",
+        "عمل کرد."
+      ],
+      "line_widths": [
+        96,
+        135,
+        125,
+        163,
+        206,
+        152
+      ],
+      "text_width": 206,
+      "text_height": 354,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        296,
+        134,
+        243,
+        171
+      ],
+      "text_width": 296,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 32,
+      "line_count": 5,
+      "lines": [
+        "هیچ",
+        "قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        55,
+        83,
+        68,
+        122,
+        86
+      ],
+      "text_width": 122,
+      "text_height": 240,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 42,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        195,
+        89,
+        160,
+        112
+      ],
+      "text_width": 195,
+      "text_height": 248,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 46,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        213,
+        97,
+        175,
+        123
+      ],
+      "text_width": 213,
+      "text_height": 272,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 33,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        153,
+        70,
+        125,
+        88
+      ],
+      "text_width": 153,
+      "text_height": 196,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        296,
+        134,
+        243,
+        171
+      ],
+      "text_width": 296,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "هیچ قصدی ندارم",
+        "بی‌خیالت بشوم."
+      ],
+      "line_widths": [
+        233,
+        224
+      ],
+      "text_width": 233,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        296,
+        134,
+        243,
+        171
+      ],
+      "text_width": 296,
+      "text_height": 380,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "هیچ قصدی",
+        "ندارم بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        296,
+        393,
+        171
+      ],
+      "text_width": 393,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-003",
+      "text": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "هیچ",
+        "قصدی",
+        "ندارم",
+        "بی‌خیالت",
+        "بشوم."
+      ],
+      "line_widths": [
+        91,
+        138,
+        112,
+        201,
+        142
+      ],
+      "text_width": 201,
+      "text_height": 390,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "ترسیده بودم",
+        "که دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        334,
+        196,
+        223,
+        228
+      ],
+      "text_width": 334,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 33,
+      "line_count": 5,
+      "lines": [
+        "ترسیده",
+        "بودم که",
+        "دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        100,
+        104,
+        56,
+        115,
+        118
+      ],
+      "text_width": 118,
+      "text_height": 245,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "ترسیده",
+        "بودم که",
+        "دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        125,
+        129,
+        70,
+        143,
+        146
+      ],
+      "text_width": 146,
+      "text_height": 305,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 43,
+      "line_count": 5,
+      "lines": [
+        "ترسیده",
+        "بودم که",
+        "دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        131,
+        135,
+        73,
+        150,
+        153
+      ],
+      "text_width": 153,
+      "text_height": 320,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 30,
+      "line_count": 4,
+      "lines": [
+        "ترسیده",
+        "بودم که دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        91,
+        155,
+        105,
+        107
+      ],
+      "text_width": 155,
+      "text_height": 184,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "ترسیده",
+        "بودم که دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        195,
+        330,
+        223,
+        228
+      ],
+      "text_width": 330,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "ترسیده بودم که دیگر",
+        "هیچ‌وقت برنگردی."
+      ],
+      "line_widths": [
+        281,
+        243
+      ],
+      "text_width": 281,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "ترسیده",
+        "بودم که",
+        "دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        195,
+        202,
+        109,
+        223,
+        228
+      ],
+      "text_width": 228,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "ترسیده بودم",
+        "که دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        334,
+        196,
+        223,
+        228
+      ],
+      "text_width": 334,
+      "text_height": 380,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-004",
+      "text": "ترسیده بودم که دیگر هیچ‌وقت برنگردی.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "ترسیده",
+        "بودم که",
+        "دیگر",
+        "هیچ‌وقت",
+        "برنگردی."
+      ],
+      "line_widths": [
+        161,
+        167,
+        90,
+        185,
+        189
+      ],
+      "text_width": 189,
+      "text_height": 390,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "با دقت گوش",
+        "کن. فقط",
+        "یک‌بار این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        330,
+        225,
+        300,
+        237
+      ],
+      "text_width": 330,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 29,
+      "line_count": 5,
+      "lines": [
+        "با دقت",
+        "گوش کن.",
+        "فقط یک‌بار",
+        "این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        78,
+        115,
+        119,
+        64,
+        107
+      ],
+      "text_width": 119,
+      "text_height": 215,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "با دقت",
+        "گوش کن.",
+        "فقط یک‌بار",
+        "این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        111,
+        163,
+        169,
+        90,
+        152
+      ],
+      "text_width": 169,
+      "text_height": 305,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 43,
+      "line_count": 5,
+      "lines": [
+        "با دقت",
+        "گوش کن.",
+        "فقط یک‌بار",
+        "این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        116,
+        171,
+        177,
+        94,
+        159
+      ],
+      "text_width": 177,
+      "text_height": 320,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 30,
+      "line_count": 4,
+      "lines": [
+        "با دقت گوش",
+        "کن. فقط",
+        "یک‌بار این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        154,
+        106,
+        141,
+        111
+      ],
+      "text_width": 154,
+      "text_height": 184,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "با دقت گوش",
+        "کن. فقط",
+        "یک‌بار این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        330,
+        225,
+        300,
+        237
+      ],
+      "text_width": 330,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "با دقت گوش کن. فقط",
+        "یک‌بار این را می‌گویم."
+      ],
+      "line_widths": [
+        297,
+        287
+      ],
+      "text_width": 297,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "با دقت",
+        "گوش کن.",
+        "فقط یک‌بار",
+        "این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        173,
+        255,
+        263,
+        140,
+        237
+      ],
+      "text_width": 263,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "با دقت گوش",
+        "کن. فقط یک‌بار",
+        "این را می‌گویم."
+      ],
+      "line_widths": [
+        330,
+        382,
+        397
+      ],
+      "text_width": 397,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-005",
+      "text": "با دقت گوش کن. فقط یک‌بار این را می‌گویم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 51,
+      "line_count": 5,
+      "lines": [
+        "با دقت",
+        "گوش کن.",
+        "فقط یک‌بار",
+        "این را",
+        "می‌گویم."
+      ],
+      "line_widths": [
+        138,
+        203,
+        210,
+        112,
+        189
+      ],
+      "text_width": 210,
+      "text_height": 380,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم کنی",
+        "و عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        263,
+        194,
+        319,
+        336,
+        136
+      ],
+      "text_width": 336,
+      "text_height": 475,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 27,
+      "line_count": 6,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم",
+        "کنی و",
+        "عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        111,
+        82,
+        77,
+        69,
+        122,
+        58
+      ],
+      "text_width": 122,
+      "text_height": 246,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 37,
+      "line_count": 5,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم کنی",
+        "و عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        152,
+        112,
+        185,
+        194,
+        79
+      ],
+      "text_width": 194,
+      "text_height": 275,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم کنی",
+        "و عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        168,
+        124,
+        205,
+        215,
+        87
+      ],
+      "text_width": 215,
+      "text_height": 305,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 29,
+      "line_count": 5,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم کنی",
+        "و عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        119,
+        88,
+        145,
+        152,
+        62
+      ],
+      "text_width": 152,
+      "text_height": 215,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "کم نیست که",
+        "فقط کمرخم",
+        "کنی و",
+        "عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        290,
+        253,
+        136,
+        239,
+        113
+      ],
+      "text_width": 290,
+      "text_height": 390,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 31,
+      "line_count": 2,
+      "lines": [
+        "کم نیست که فقط کمرخم",
+        "کنی و عذرخواهی کنی."
+      ],
+      "line_widths": [
+        328,
+        305
+      ],
+      "text_width": 328,
+      "text_height": 94,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 61,
+      "line_count": 5,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم کنی",
+        "و عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        251,
+        185,
+        304,
+        320,
+        130
+      ],
+      "text_width": 320,
+      "text_height": 450,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "کم نیست که",
+        "فقط کمرخم",
+        "کنی و",
+        "عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        350,
+        306,
+        164,
+        289,
+        136
+      ],
+      "text_width": 350,
+      "text_height": 475,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-006",
+      "text": "کم نیست که فقط کمرخم کنی و عذرخواهی کنی.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 44,
+      "line_count": 6,
+      "lines": [
+        "کم نیست",
+        "که فقط",
+        "کمرخم",
+        "کنی و",
+        "عذرخواهی",
+        "کنی."
+      ],
+      "line_widths": [
+        181,
+        133,
+        125,
+        113,
+        199,
+        94
+      ],
+      "text_width": 199,
+      "text_height": 396,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 62,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به",
+        "هر دوی ما",
+        "آسیب بزند."
+      ],
+      "line_widths": [
+        332,
+        219,
+        277,
+        265,
+        289
+      ],
+      "text_width": 332,
+      "text_height": 455,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 26,
+      "line_count": 6,
+      "lines": [
+        "این نوع",
+        "قولی است",
+        "که می‌تواند",
+        "به هر دوی",
+        "ما آسیب",
+        "بزند."
+      ],
+      "line_widths": [
+        76,
+        120,
+        121,
+        112,
+        94,
+        47
+      ],
+      "text_width": 121,
+      "text_height": 240,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 36,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به",
+        "هر دوی ما",
+        "آسیب بزند."
+      ],
+      "line_widths": [
+        193,
+        127,
+        161,
+        154,
+        168
+      ],
+      "text_width": 193,
+      "text_height": 270,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 40,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به",
+        "هر دوی ما",
+        "آسیب بزند."
+      ],
+      "line_widths": [
+        214,
+        141,
+        179,
+        171,
+        186
+      ],
+      "text_width": 214,
+      "text_height": 300,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 29,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به",
+        "هر دوی ما",
+        "آسیب بزند."
+      ],
+      "line_widths": [
+        155,
+        102,
+        129,
+        124,
+        136
+      ],
+      "text_width": 155,
+      "text_height": 215,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به هر",
+        "دوی ما آسیب",
+        "بزند."
+      ],
+      "line_widths": [
+        284,
+        187,
+        311,
+        302,
+        97
+      ],
+      "text_width": 311,
+      "text_height": 390,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 25,
+      "line_count": 2,
+      "lines": [
+        "این نوع قولی است که می‌تواند",
+        "به هر دوی ما آسیب بزند."
+      ],
+      "line_widths": [
+        320,
+        260
+      ],
+      "text_width": 320,
+      "text_height": 76,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 60,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به",
+        "هر دوی ما",
+        "آسیب بزند."
+      ],
+      "line_widths": [
+        322,
+        211,
+        268,
+        257,
+        279
+      ],
+      "text_width": 322,
+      "text_height": 445,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "این نوع قولی",
+        "است که",
+        "می‌تواند به هر",
+        "دوی ما آسیب",
+        "بزند."
+      ],
+      "line_widths": [
+        343,
+        226,
+        375,
+        365,
+        117
+      ],
+      "text_width": 375,
+      "text_height": 475,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-007",
+      "text": "این نوع قولی است که می‌تواند به هر دوی ما آسیب بزند.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 44,
+      "line_count": 6,
+      "lines": [
+        "این نوع",
+        "قولی است",
+        "که می‌تواند",
+        "به هر دوی",
+        "ما آسیب",
+        "بزند."
+      ],
+      "line_widths": [
+        128,
+        203,
+        205,
+        190,
+        160,
+        80
+      ],
+      "text_width": 205,
+      "text_height": 396,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز را",
+        "به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        225,
+        289,
+        206,
+        228
+      ],
+      "text_width": 289,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 33,
+      "line_count": 5,
+      "lines": [
+        "مطمئنی",
+        "همه چیز",
+        "را به",
+        "خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        116,
+        119,
+        58,
+        68,
+        118
+      ],
+      "text_width": 119,
+      "text_height": 245,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 47,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز",
+        "را به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        165,
+        169,
+        194,
+        167
+      ],
+      "text_width": 194,
+      "text_height": 280,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 52,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز",
+        "را به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        183,
+        187,
+        215,
+        185
+      ],
+      "text_width": 215,
+      "text_height": 308,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 37,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز",
+        "را به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        130,
+        133,
+        153,
+        132
+      ],
+      "text_width": 153,
+      "text_height": 220,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز را",
+        "به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        225,
+        289,
+        206,
+        228
+      ],
+      "text_width": 289,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "مطمئنی همه چیز را به",
+        "خاطر سپردی؟"
+      ],
+      "line_widths": [
+        314,
+        195
+      ],
+      "text_width": 314,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "مطمئنی",
+        "همه چیز را",
+        "به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        225,
+        289,
+        206,
+        228
+      ],
+      "text_width": 289,
+      "text_height": 380,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "مطمئنی همه",
+        "چیز را به خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        364,
+        376,
+        228
+      ],
+      "text_width": 376,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-008",
+      "text": "مطمئنی همه چیز را به خاطر سپردی؟",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "مطمئنی",
+        "همه چیز",
+        "را به",
+        "خاطر",
+        "سپردی؟"
+      ],
+      "line_widths": [
+        187,
+        190,
+        94,
+        108,
+        189
+      ],
+      "text_width": 190,
+      "text_height": 390,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 54,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        312,
+        247,
+        305,
+        288,
+        200,
+        140
+      ],
+      "text_width": 312,
+      "text_height": 480,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 22,
+      "line_count": 7,
+      "lines": [
+        "می‌خواستم",
+        "از تو محافظت",
+        "کنم، حتی",
+        "اگر به",
+        "خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        107,
+        121,
+        92,
+        51,
+        92,
+        82,
+        57
+      ],
+      "text_width": 121,
+      "text_height": 238,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 33,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        191,
+        151,
+        186,
+        176,
+        122,
+        86
+      ],
+      "text_width": 191,
+      "text_height": 294,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 36,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        208,
+        165,
+        203,
+        192,
+        134,
+        94
+      ],
+      "text_width": 208,
+      "text_height": 324,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 24,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        139,
+        110,
+        135,
+        128,
+        89,
+        62
+      ],
+      "text_width": 139,
+      "text_height": 216,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 49,
+      "line_count": 5,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر شوی."
+      ],
+      "line_widths": [
+        283,
+        224,
+        276,
+        262,
+        324
+      ],
+      "text_width": 324,
+      "text_height": 365,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 21,
+      "line_count": 2,
+      "lines": [
+        "می‌خواستم از تو محافظت کنم، حتی",
+        "اگر به خاطرش از من متنفر شوی."
+      ],
+      "line_widths": [
+        319,
+        288
+      ],
+      "text_width": 319,
+      "text_height": 64,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 57,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم",
+        "از تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        278,
+        313,
+        322,
+        304,
+        211,
+        148
+      ],
+      "text_width": 322,
+      "text_height": 504,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 6,
+      "lines": [
+        "می‌خواستم از",
+        "تو محافظت",
+        "کنم، حتی اگر",
+        "به خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        370,
+        293,
+        361,
+        342,
+        237,
+        166
+      ],
+      "text_width": 370,
+      "text_height": 570,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-009",
+      "text": "می‌خواستم از تو محافظت کنم، حتی اگر به خاطرش از من متنفر شوی.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 38,
+      "line_count": 7,
+      "lines": [
+        "می‌خواستم",
+        "از تو محافظت",
+        "کنم، حتی",
+        "اگر به",
+        "خاطرش از",
+        "من متنفر",
+        "شوی."
+      ],
+      "line_widths": [
+        185,
+        209,
+        159,
+        88,
+        159,
+        141,
+        99
+      ],
+      "text_width": 209,
+      "text_height": 392,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 54,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        213,
+        217,
+        281,
+        271,
+        234,
+        166
+      ],
+      "text_width": 281,
+      "text_height": 480,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 24,
+      "line_count": 7,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری",
+        "توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        95,
+        97,
+        56,
+        61,
+        120,
+        104,
+        74
+      ],
+      "text_width": 120,
+      "text_height": 252,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 33,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        130,
+        133,
+        171,
+        165,
+        143,
+        101
+      ],
+      "text_width": 171,
+      "text_height": 294,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 36,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        142,
+        145,
+        187,
+        180,
+        156,
+        111
+      ],
+      "text_width": 187,
+      "text_height": 324,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 24,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        95,
+        97,
+        125,
+        120,
+        104,
+        74
+      ],
+      "text_width": 125,
+      "text_height": 216,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 49,
+      "line_count": 5,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را طوری",
+        "توضیح می‌دهی",
+        "که انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        193,
+        328,
+        318,
+        280,
+        151
+      ],
+      "text_width": 328,
+      "text_height": 365,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 23,
+      "line_count": 2,
+      "lines": [
+        "ممنون که بدیهیات را طوری توضیح",
+        "می‌دهی که انگار کودک هستم."
+      ],
+      "line_widths": [
+        317,
+        300
+      ],
+      "text_width": 317,
+      "text_height": 70,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 57,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        225,
+        229,
+        296,
+        286,
+        247,
+        175
+      ],
+      "text_width": 296,
+      "text_height": 504,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        252,
+        258,
+        333,
+        321,
+        278,
+        197
+      ],
+      "text_width": 333,
+      "text_height": 570,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-010",
+      "text": "ممنون که بدیهیات را طوری توضیح می‌دهی که انگار کودک هستم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 40,
+      "line_count": 6,
+      "lines": [
+        "ممنون که",
+        "بدیهیات را",
+        "طوری توضیح",
+        "می‌دهی که",
+        "انگار کودک",
+        "هستم."
+      ],
+      "line_widths": [
+        158,
+        161,
+        208,
+        200,
+        174,
+        123
+      ],
+      "text_width": 208,
+      "text_height": 360,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        324,
+        255,
+        290,
+        133,
+        219
+      ],
+      "text_width": 324,
+      "text_height": 475,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 27,
+      "line_count": 6,
+      "lines": [
+        "ما",
+        "همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        22,
+        107,
+        108,
+        122,
+        56,
+        92
+      ],
+      "text_width": 122,
+      "text_height": 246,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 38,
+      "line_count": 5,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        192,
+        152,
+        172,
+        79,
+        130
+      ],
+      "text_width": 192,
+      "text_height": 280,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 42,
+      "line_count": 5,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        213,
+        167,
+        190,
+        87,
+        144
+      ],
+      "text_width": 213,
+      "text_height": 310,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 29,
+      "line_count": 5,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        147,
+        116,
+        132,
+        60,
+        99
+      ],
+      "text_width": 147,
+      "text_height": 215,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 56,
+      "line_count": 4,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی هستیم."
+      ],
+      "line_widths": [
+        284,
+        223,
+        254,
+        326
+      ],
+      "text_width": 326,
+      "text_height": 332,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 30,
+      "line_count": 2,
+      "lines": [
+        "ما همین‌حالا هم گرفتار",
+        "دردسرهای جدی هستیم."
+      ],
+      "line_widths": [
+        281,
+        320
+      ],
+      "text_width": 320,
+      "text_height": 92,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        324,
+        255,
+        290,
+        133,
+        219
+      ],
+      "text_width": 324,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "ما همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی هستیم."
+      ],
+      "line_widths": [
+        324,
+        255,
+        290,
+        372
+      ],
+      "text_width": 372,
+      "text_height": 380,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-011",
+      "text": "ما همین‌حالا هم گرفتار دردسرهای جدی هستیم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 44,
+      "line_count": 6,
+      "lines": [
+        "ما",
+        "همین‌حالا",
+        "هم گرفتار",
+        "دردسرهای",
+        "جدی",
+        "هستیم."
+      ],
+      "line_widths": [
+        35,
+        174,
+        175,
+        200,
+        91,
+        151
+      ],
+      "text_width": 200,
+      "text_height": 396,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        197,
+        164,
+        192,
+        203,
+        234
+      ],
+      "text_width": 234,
+      "text_height": 475,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 33,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        102,
+        85,
+        99,
+        105,
+        120
+      ],
+      "text_width": 120,
+      "text_height": 245,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        127,
+        105,
+        123,
+        130,
+        150
+      ],
+      "text_width": 150,
+      "text_height": 305,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 43,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        133,
+        110,
+        129,
+        137,
+        157
+      ],
+      "text_width": 157,
+      "text_height": 320,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 29,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        90,
+        75,
+        87,
+        92,
+        106
+      ],
+      "text_width": 106,
+      "text_height": 215,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 59,
+      "line_count": 4,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری، جلوت",
+        "را می‌گیرم."
+      ],
+      "line_widths": [
+        182,
+        152,
+        328,
+        269
+      ],
+      "text_width": 328,
+      "text_height": 352,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "اگر قدم دیگری برداری،",
+        "جلوت را می‌گیرم."
+      ],
+      "line_widths": [
+        303,
+        236
+      ],
+      "text_width": 303,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        197,
+        164,
+        192,
+        203,
+        234
+      ],
+      "text_width": 234,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "اگر قدم دیگری",
+        "برداری، جلوت",
+        "را می‌گیرم."
+      ],
+      "line_widths": [
+        376,
+        356,
+        292
+      ],
+      "text_width": 376,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-012",
+      "text": "اگر قدم دیگری برداری، جلوت را می‌گیرم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 53,
+      "line_count": 5,
+      "lines": [
+        "اگر قدم",
+        "دیگری",
+        "برداری،",
+        "جلوت را",
+        "می‌گیرم."
+      ],
+      "line_widths": [
+        164,
+        136,
+        159,
+        168,
+        193
+      ],
+      "text_width": 193,
+      "text_height": 390,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        309,
+        207,
+        182,
+        192,
+        134
+      ],
+      "text_width": 309,
+      "text_height": 475,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 29,
+      "line_count": 6,
+      "lines": [
+        "ساعت ۷",
+        "در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        107,
+        24,
+        94,
+        82,
+        88,
+        61
+      ],
+      "text_width": 107,
+      "text_height": 258,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "ساعت ۷",
+        "در ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        151,
+        179,
+        116,
+        124,
+        86
+      ],
+      "text_width": 179,
+      "text_height": 305,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 43,
+      "line_count": 5,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        208,
+        139,
+        122,
+        130,
+        90
+      ],
+      "text_width": 208,
+      "text_height": 320,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 29,
+      "line_count": 4,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم باش."
+      ],
+      "line_widths": [
+        140,
+        94,
+        82,
+        154
+      ],
+      "text_width": 154,
+      "text_height": 172,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 62,
+      "line_count": 4,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم باش."
+      ],
+      "line_widths": [
+        300,
+        200,
+        176,
+        330
+      ],
+      "text_width": 330,
+      "text_height": 364,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "ساعت ۷ در ایستگاه",
+        "قدیمی منتظرم باش."
+      ],
+      "line_widths": [
+        276,
+        280
+      ],
+      "text_width": 280,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        309,
+        207,
+        182,
+        192,
+        134
+      ],
+      "text_width": 309,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "ساعت ۷ در",
+        "ایستگاه قدیمی",
+        "منتظرم باش."
+      ],
+      "line_widths": [
+        309,
+        409,
+        341
+      ],
+      "text_width": 409,
+      "text_height": 285,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-013",
+      "text": "ساعت ۷ در ایستگاه قدیمی منتظرم باش.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 48,
+      "line_count": 5,
+      "lines": [
+        "ساعت ۷",
+        "در ایستگاه",
+        "قدیمی",
+        "منتظرم",
+        "باش."
+      ],
+      "line_widths": [
+        177,
+        210,
+        136,
+        144,
+        100
+      ],
+      "text_width": 210,
+      "text_height": 355,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 2,
+      "lines": [
+        "این را با",
+        "لبخند نگو."
+      ],
+      "line_widths": [
+        197,
+        261
+      ],
+      "text_width": 261,
+      "text_height": 190,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 43,
+      "line_count": 4,
+      "lines": [
+        "این را",
+        "با",
+        "لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        94,
+        25,
+        95,
+        67
+      ],
+      "text_width": 95,
+      "text_height": 256,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "این را با",
+        "لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        197,
+        141,
+        100
+      ],
+      "text_width": 197,
+      "text_height": 285,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "این را با",
+        "لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        197,
+        141,
+        100
+      ],
+      "text_width": 197,
+      "text_height": 285,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 50,
+      "line_count": 3,
+      "lines": [
+        "این را با",
+        "لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        154,
+        110,
+        78
+      ],
+      "text_width": 154,
+      "text_height": 222,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 2,
+      "lines": [
+        "این را با",
+        "لبخند نگو."
+      ],
+      "line_widths": [
+        197,
+        261
+      ],
+      "text_width": 261,
+      "text_height": 190,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 43,
+      "line_count": 1,
+      "lines": [
+        "این را با لبخند نگو."
+      ],
+      "line_widths": [
+        321
+      ],
+      "text_width": 321,
+      "text_height": 64,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 2,
+      "lines": [
+        "این را با",
+        "لبخند نگو."
+      ],
+      "line_widths": [
+        197,
+        261
+      ],
+      "text_width": 261,
+      "text_height": 190,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 2,
+      "lines": [
+        "این را با لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        358,
+        100
+      ],
+      "text_width": 358,
+      "text_height": 190,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-014",
+      "text": "این را با لبخند نگو.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 64,
+      "line_count": 3,
+      "lines": [
+        "این را با",
+        "لبخند",
+        "نگو."
+      ],
+      "line_widths": [
+        197,
+        141,
+        100
+      ],
+      "text_width": 197,
+      "text_height": 285,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b01",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 349,
+      "box_height": 498,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "شاید برای تو",
+        "برگشته‌ام و",
+        "شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        337,
+        302,
+        270,
+        158
+      ],
+      "text_width": 337,
+      "text_height": 380,
+      "inner_width": 337,
+      "inner_height": 486,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b02",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 134,
+      "box_height": 271,
+      "font_size": 29,
+      "line_count": 6,
+      "lines": [
+        "شاید",
+        "برای تو",
+        "برگشته‌ام",
+        "و شاید",
+        "برای",
+        "خودم."
+      ],
+      "line_widths": [
+        61,
+        83,
+        119,
+        82,
+        53,
+        71
+      ],
+      "text_width": 119,
+      "text_height": 258,
+      "inner_width": 122,
+      "inner_height": 259,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b03",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 209,
+      "box_height": 320,
+      "font_size": 41,
+      "line_count": 5,
+      "lines": [
+        "شاید برای",
+        "تو",
+        "برگشته‌ام و",
+        "شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        173,
+        30,
+        194,
+        173,
+        101
+      ],
+      "text_width": 194,
+      "text_height": 305,
+      "inner_width": 197,
+      "inner_height": 308,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b04",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 229,
+      "box_height": 339,
+      "font_size": 43,
+      "line_count": 5,
+      "lines": [
+        "شاید برای",
+        "تو",
+        "برگشته‌ام و",
+        "شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        182,
+        31,
+        203,
+        182,
+        106
+      ],
+      "text_width": 203,
+      "text_height": 320,
+      "inner_width": 217,
+      "inner_height": 327,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b05",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 167,
+      "box_height": 239,
+      "font_size": 30,
+      "line_count": 4,
+      "lines": [
+        "شاید برای",
+        "تو برگشته‌ام",
+        "و شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        127,
+        154,
+        149,
+        74
+      ],
+      "text_width": 154,
+      "text_height": 184,
+      "inner_width": 155,
+      "inner_height": 227,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b06",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 342,
+      "box_height": 410,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "شاید برای",
+        "تو برگشته‌ام",
+        "و شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        270,
+        327,
+        317,
+        158
+      ],
+      "text_width": 327,
+      "text_height": 380,
+      "inner_width": 330,
+      "inner_height": 398,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p1-b07",
+      "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+      "box_width": 340,
+      "box_height": 110,
+      "font_size": 33,
+      "line_count": 2,
+      "lines": [
+        "شاید برای تو برگشته‌ام",
+        "و شاید برای خودم."
+      ],
+      "line_widths": [
+        319,
+        255
+      ],
+      "text_width": 319,
+      "text_height": 98,
+      "inner_width": 328,
+      "inner_height": 98,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p2-b01",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 336,
+      "box_height": 518,
+      "font_size": 64,
+      "line_count": 5,
+      "lines": [
+        "شاید برای",
+        "تو",
+        "برگشته‌ام و",
+        "شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        270,
+        46,
+        302,
+        270,
+        158
+      ],
+      "text_width": 302,
+      "text_height": 475,
+      "inner_width": 324,
+      "inner_height": 506,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p2-b02",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 422,
+      "box_height": 583,
+      "font_size": 64,
+      "line_count": 4,
+      "lines": [
+        "شاید برای تو",
+        "برگشته‌ام و",
+        "شاید برای",
+        "خودم."
+      ],
+      "line_widths": [
+        337,
+        302,
+        270,
+        158
+      ],
+      "text_width": 337,
+      "text_height": 380,
+      "inner_width": 410,
+      "inner_height": 571,
+      "fits": true,
+      "overflow_ratio": null
+    },
+    {
+      "text_id": "syn-015",
+      "text": "شاید برای تو برگشته‌ام و شاید برای خودم.",
+      "bubble_id": "p2-b03",
+      "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+      "box_width": 222,
+      "box_height": 409,
+      "font_size": 45,
+      "line_count": 5,
+      "lines": [
+        "شاید برای",
+        "تو",
+        "برگشته‌ام",
+        "و شاید",
+        "برای خودم."
+      ],
+      "line_widths": [
+        190,
+        33,
+        184,
+        127,
+        206
+      ],
+      "text_width": 206,
+      "text_height": 335,
+      "inner_width": 210,
+      "inner_height": 397,
+      "fits": true,
+      "overflow_ratio": null
+    }
+  ]
+}

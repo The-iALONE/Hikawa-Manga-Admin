@@ -1,0 +1,63 @@
+Temporary EasyOCR test output
+Source images are used only for this test; this file is not part of the OCR benchmark dataset.
+Engine: EasyOCR English, CPU, paragraph=False
+
+this-is-just-for-test1.jpg: 46 line detections
+  y= 146 x= 969 box= 223x 49 conf=0.66 THERE'S A
+  y= 185 x= 973 box= 220x 42 conf=0.89 SENIOR AT
+  y= 217 x= 979 box= 208x 44 conf=0.63 OUR HIGH
+  y= 253 x= 993 box= 180x 44 conf=0.72 SCHOOL
+  y= 264 x= 126 box= 212x 48 conf=0.39 HEY Kurose,
+  y= 289 x= 983 box= 200x 40 conf=0.66 WHO EVE-
+  y= 303 x= 133 box= 200x 40 conf=0.59 Im LEAvinG
+  y= 322 x=1001 box= 166x 42 conf=1.00 RYBODY
+  y= 339 x= 109 box= 247x 40 conf=0.31 THE INFiRMArY
+  y= 355 x=1005 box= 150x 44 conf=0.79 FEARS:
+  y= 371 x= 106 box= 249x 45 conf=0.95 CLEANING Duty
+  y= 409 x= 107 box= 252x 42 conf=0.62 To You TODAY
+  y= 447 x= 167 box= 130x 38 conf=0.32 ToO~~
+  y= 566 x= 897 box= 326x 64 conf=0.78 CHAPTER 1
+  y= 707 x= 746 box=  57x 32 conf=0.80 chl '
+  y= 819 x= 155 box=  70x 66 conf=0.84 A
+  y= 834 x=1110 box=  92x 32 conf=0.83 Youre
+  y= 862 x=1102 box= 106x 30 conf=0.61 SO RELI-
+  y= 878 x= 140 box=  98x132 conf=0.97 ha
+  y= 886 x=1115 box=  81x 33 conf=0.28 AblE~
+  y= 898 x= 978 box=  38x 28 conf=0.63 AS
+  y= 919 x= 931 box= 130x 62 conf=0.31 EROECTER
+  y= 921 x=1123 box=  62x 36 conf=0.44 LOl
+  y= 974 x= 932 box= 130x 30 conf=0.40 HONORARY
+  y= 999 x= 945 box=  99x 31 conf=0.99 HEALTH-
+  y=1026 x= 926 box= 140x 30 conf=0.76 committee
+  y=1052 x= 940 box= 114x 30 conf=0.96 MEMBER?
+  y=1084 x= 966 box=  58x 30 conf=0.33 LOl
+  y=1243 x=1083 box= 118x 36 conf=0.99 I HAVE
+  y=1267 x= 229 box= 110x 88 conf=0.61 Hey
+  y=1271 x=1079 box= 126x 36 conf=0.65 A TIMID
+  y=1299 x=1075 box= 134x 36 conf=1.00 PERSO-
+  y=1330 x=1086 box= 108x 32 conf=1.00 NALITY
+  y=1347 x=1073 box= 140x 44 conf=0.42 AND IM
+  y=1386 x=1094 box= 100x 32 conf=1.00 USED
+  y=1414 x=1076 box= 134x 32 conf=0.54 TO ThIS
+  y=1439 x=1073 box= 140x 36 conf=0.73 KIND OF
+  y=1469 x=1085 box= 114x 36 conf=0.55 THING,
+  y=1498 x=1108 box=  70x 32 conf=1.00 BUT
+  y=1584 x= 452 box= 182x 56 conf=0.68 SOMEDAY;
+  y=1634 x= 500 box= 114x 56 conf=0.79 WANT
+  y=1682 x= 444 box= 198x 54 conf=0.34 TO FIrMly
+  y=1707 x= 927 box= 211x 33 conf=0.83 Kurose, Ist Year
+  y=1730 x= 440 box= 206x 56 conf=0.47 Tell Them
+  y=1741 x= 895 box= 277x 40 conf=0.96 High School Student
+  y=1780 x= 476 box= 136x 54 conf=0.04 OFf.__!!
+
+this-is-just-for-test2.jpg: 10 line detections
+  y= 186 x=1022 box= 226x 72 conf=0.27 YouguYS
+  y= 253 x=1013 box= 240x 68 conf=0.15 HAve Been
+  y= 314 x=1002 box= 262x 74 conf=0.33 noiy since
+  y= 380 x=1048 box= 172x 72 conf=0.49 tarliep
+  y=1388 x= 186 box= 186x 76 conf=0.40 IF YoU
+  y=1462 x= 188 box= 188x 76 conf=0.36 DonT
+  y=1538 x= 148 box= 266x 78 conf=0.46 GeT OUT
+  y=1614 x= 190 box= 184x 78 conf=0.33 Quick,
+  y=1690 x= 178 box= 206x 76 conf=0.22 ILL KILL
+  y=1764 x= 210 box= 144x 78 conf=0.41 YA"L

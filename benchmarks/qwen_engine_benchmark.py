@@ -19,6 +19,7 @@ import psutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
+TRANSLATION_REPORTS = ROOT / "reports/translation-benchmarks"
 POLY = Path(r"C:\AI\PolyStrata\terminal")
 LLAMA = Path(r"D:\Hikawa-P0\llama.cpp")
 MODEL = Path(r"F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf")
@@ -273,7 +274,7 @@ def main():
         default_output = "qwen-natural-benchmark"
     elif args.polish_only:
         default_output = "qwen-polish-benchmark"
-    output = args.output or ROOT / "reports" / default_output
+    output = args.output or TRANSLATION_REPORTS / default_output
     bench = Benchmark(output.resolve(), args.minutes * 60)
     if args.natural_only:
         bench.report["system_prompt"] = NATURAL_PERSIAN_PROMPT
@@ -283,7 +284,7 @@ def main():
         bench.save()
         return
     if args.polish_only:
-        baseline_path = ROOT / "reports/qwen-full-benchmark/results.json"
+        baseline_path = TRANSLATION_REPORTS / "qwen-full-benchmark/results.json"
         baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
         original = next(run for run in baseline["runs"] if run["phase"] == "quality" and run["name"] == "P2")
         drafts = {result["case"]: json.loads(result["response"])["persian"] for result in original["results"] if result.get("valid_json")}

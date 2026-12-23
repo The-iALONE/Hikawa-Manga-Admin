@@ -1,0 +1,4917 @@
+{
+  "timestamp": "2026-12-10T14:41:32.979822+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "pillow": "13.0.0",
+    "easyocr": "1.7.2",
+    "device": "cpu"
+  },
+  "dataset": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\benchmarks\\data\\ocr_regions.jsonl",
+  "image_directory": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\reports\\region-benchmark\\images",
+  "record_count": 55,
+  "page_count": 10,
+  "baseline": {
+    "name": "synthetic-contrast-connected-components",
+    "description": "Connected components on high-contrast synthetic bubble fills; text boxes are dark-pixel bounds inside detected bubbles."
+  },
+  "text_detector": "easyocr",
+  "region_grouping_methods": {
+    "proximity": "spatial grouping of EasyOCR line boxes",
+    "bubble_anchored": "union of EasyOCR line boxes assigned to high-contrast connected-component bubble boxes"
+  },
+  "initialization_seconds": {
+    "en": 2.028,
+    "ja": 2.043
+  },
+  "iou_threshold": 0.5,
+  "scope": "Synthetic pages rendered from the existing English/Japanese text set; includes left-to-right horizontal, right-to-left horizontal, and right-to-left vertical reading modes. Reading mode is supplied by the annotation, not inferred. It does not evaluate real manga, SFX, or panel-level reading order.",
+  "summary": {
+    "bubble_detection": {
+      "true_positives": 55,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_merge_count": 0,
+      "false_merge_rate": 0.0
+    },
+    "text_detection": {
+      "true_positives": 55,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_merge_count": 0,
+      "false_merge_rate": 0.0
+    },
+    "easyocr_text_line_detection": {
+      "true_positives": 89,
+      "false_positives": 38,
+      "false_negatives": 22,
+      "precision": 0.7008,
+      "recall": 0.8018,
+      "f1": 0.7479,
+      "false_merge_count": 4,
+      "false_merge_rate": 0.036
+    },
+    "easyocr_text_line_detection_by_language": {
+      "en": {
+        "true_positives": 79,
+        "false_positives": 16,
+        "false_negatives": 5,
+        "precision": 0.8316,
+        "recall": 0.9405,
+        "f1": 0.8827,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "ja": {
+        "true_positives": 10,
+        "false_positives": 22,
+        "false_negatives": 17,
+        "precision": 0.3125,
+        "recall": 0.3704,
+        "f1": 0.339,
+        "false_merge_count": 4,
+        "false_merge_rate": 0.1481
+      }
+    },
+    "easyocr_text_region_detection": {
+      "true_positives": 54,
+      "false_positives": 1,
+      "false_negatives": 1,
+      "precision": 0.9818,
+      "recall": 0.9818,
+      "f1": 0.9818,
+      "false_merge_count": 0,
+      "false_merge_rate": 0.0
+    },
+    "easyocr_text_region_detection_by_language": {
+      "en": {
+        "true_positives": 40,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "ja": {
+        "true_positives": 14,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "precision": 0.9333,
+        "recall": 0.9333,
+        "f1": 0.9333,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      }
+    },
+    "easyocr_proximity_region_detection": {
+      "true_positives": 54,
+      "false_positives": 2,
+      "false_negatives": 1,
+      "precision": 0.9643,
+      "recall": 0.9818,
+      "f1": 0.973,
+      "false_merge_count": 0,
+      "false_merge_rate": 0.0
+    },
+    "easyocr_proximity_region_detection_by_language": {
+      "en": {
+        "true_positives": 40,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "ja": {
+        "true_positives": 14,
+        "false_positives": 2,
+        "false_negatives": 1,
+        "precision": 0.875,
+        "recall": 0.9333,
+        "f1": 0.9032,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      }
+    },
+    "easyocr_mean_inference_seconds": 2.611,
+    "reading_order": {
+      "page_exact_count": 10,
+      "page_count": 10,
+      "page_exact_accuracy": 1.0,
+      "mean_pairwise_accuracy": 1.0
+    },
+    "easyocr_grouped_reading_order": {
+      "page_exact_count": 9,
+      "page_count": 10,
+      "page_exact_accuracy": 0.9,
+      "mean_pairwise_accuracy": 1.0
+    },
+    "easyocr_proximity_reading_order": {
+      "page_exact_count": 2,
+      "page_count": 10,
+      "page_exact_accuracy": 0.2,
+      "mean_pairwise_accuracy": 0.78
+    }
+  },
+  "pages": [
+    {
+      "id": "synthetic-page-001",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 15,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.656,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.8
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-001",
+          "text": "We should leave before the rain gets worse.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            72,
+            132,
+            317,
+            207
+          ],
+          "text_line_boxes": [
+            [
+              93,
+              132,
+              297,
+              153
+            ],
+            [
+              72,
+              159,
+              317,
+              186
+            ],
+            [
+              154,
+              192,
+              236,
+              207
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-002",
+          "text": "Listen carefully. I will say this only once.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            458,
+            129,
+            671,
+            210
+          ],
+          "text_line_boxes": [
+            [
+              458,
+              129,
+              671,
+              156
+            ],
+            [
+              463,
+              162,
+              666,
+              189
+            ],
+            [
+              531,
+              195,
+              598,
+              210
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-003",
+          "text": "I was afraid you would never come back.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            81,
+            439,
+            309,
+            520
+          ],
+          "text_line_boxes": [
+            [
+              94,
+              439,
+              295,
+              466
+            ],
+            [
+              81,
+              472,
+              309,
+              493
+            ],
+            [
+              162,
+              499,
+              227,
+              520
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-004",
+          "text": "No one gets a second chance.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            469,
+            453,
+            661,
+            506
+          ],
+          "text_line_boxes": [
+            [
+              478,
+              453,
+              652,
+              479
+            ],
+            [
+              469,
+              485,
+              661,
+              506
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-005",
+          "text": "Don't touch that button.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            94,
+            766,
+            296,
+            814
+          ],
+          "text_line_boxes": [
+            [
+              94,
+              766,
+              296,
+              787
+            ],
+            [
+              151,
+              793,
+              239,
+              814
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-006",
+          "text": "You said you had a plan.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            445,
+            760,
+            684,
+            820
+          ],
+          "text_line_boxes": [
+            [
+              445,
+              760,
+              684,
+              787
+            ],
+            [
+              535,
+              793,
+              595,
+              820
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          74,
+          132,
+          316,
+          207
+        ],
+        [
+          460,
+          129,
+          670,
+          210
+        ],
+        [
+          82,
+          439,
+          308,
+          520
+        ],
+        [
+          470,
+          453,
+          658,
+          506
+        ],
+        [
+          96,
+          766,
+          295,
+          814
+        ],
+        [
+          447,
+          760,
+          682,
+          820
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          92,
+          128,
+          302,
+          160
+        ],
+        [
+          455,
+          120,
+          675,
+          162
+        ],
+        [
+          69,
+          155,
+          323,
+          193
+        ],
+        [
+          459,
+          159,
+          671,
+          195
+        ],
+        [
+          152,
+          186,
+          232,
+          212
+        ],
+        [
+          528,
+          190,
+          600,
+          214
+        ],
+        [
+          91,
+          435,
+          301,
+          471
+        ],
+        [
+          477,
+          447,
+          653,
+          486
+        ],
+        [
+          80,
+          468,
+          312,
+          500
+        ],
+        [
+          466,
+          482,
+          660,
+          512
+        ],
+        [
+          160,
+          496,
+          230,
+          526
+        ],
+        [
+          92,
+          762,
+          302,
+          794
+        ],
+        [
+          443,
+          755,
+          687,
+          793
+        ],
+        [
+          148,
+          790,
+          244,
+          820
+        ],
+        [
+          532,
+          792,
+          594,
+          824
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          69,
+          128,
+          323,
+          212
+        ],
+        [
+          455,
+          120,
+          675,
+          214
+        ],
+        [
+          80,
+          435,
+          312,
+          526
+        ],
+        [
+          466,
+          447,
+          660,
+          512
+        ],
+        [
+          92,
+          762,
+          302,
+          820
+        ],
+        [
+          443,
+          755,
+          687,
+          824
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          69,
+          128,
+          323,
+          212
+        ],
+        [
+          455,
+          120,
+          675,
+          214
+        ],
+        [
+          80,
+          435,
+          312,
+          526
+        ],
+        [
+          466,
+          447,
+          660,
+          512
+        ],
+        [
+          92,
+          762,
+          302,
+          820
+        ],
+        [
+          443,
+          755,
+          687,
+          824
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-002",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 11,
+        "false_positives": 3,
+        "false_negatives": 1,
+        "precision": 0.7857,
+        "recall": 0.9167,
+        "f1": 0.8462,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.632,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.8667
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-007",
+          "text": "Maybe we can talk about this later.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            78,
+            143,
+            311,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              78,
+              143,
+              311,
+              170
+            ],
+            [
+              97,
+              176,
+              292,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-008",
+          "text": "I don't believe you.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            446,
+            156,
+            683,
+            183
+          ],
+          "text_line_boxes": [
+            [
+              446,
+              156,
+              683,
+              183
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-009",
+          "text": "That was not part of the deal.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            83,
+            453,
+            306,
+            507
+          ],
+          "text_line_boxes": [
+            [
+              83,
+              453,
+              306,
+              480
+            ],
+            [
+              124,
+              486,
+              265,
+              507
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-010",
+          "text": "How long have you been standing there?",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            445,
+            436,
+            684,
+            523
+          ],
+          "text_line_boxes": [
+            [
+              445,
+              436,
+              684,
+              463
+            ],
+            [
+              477,
+              469,
+              652,
+              496
+            ],
+            [
+              526,
+              502,
+              604,
+              523
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-011",
+          "text": "Keep your voice down.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            96,
+            763,
+            293,
+            816
+          ],
+          "text_line_boxes": [
+            [
+              96,
+              763,
+              293,
+              789
+            ],
+            [
+              157,
+              795,
+              232,
+              816
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-012",
+          "text": "I knew you would come back.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            454,
+            763,
+            675,
+            817
+          ],
+          "text_line_boxes": [
+            [
+              454,
+              763,
+              675,
+              790
+            ],
+            [
+              494,
+              796,
+              635,
+              817
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          80,
+          143,
+          310,
+          197
+        ],
+        [
+          448,
+          156,
+          680,
+          183
+        ],
+        [
+          84,
+          453,
+          305,
+          507
+        ],
+        [
+          447,
+          436,
+          681,
+          523
+        ],
+        [
+          98,
+          763,
+          292,
+          816
+        ],
+        [
+          456,
+          763,
+          673,
+          817
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          77,
+          139,
+          317,
+          175
+        ],
+        [
+          443,
+          150,
+          681,
+          187
+        ],
+        [
+          94,
+          172,
+          296,
+          204
+        ],
+        [
+          443,
+          431,
+          689,
+          469
+        ],
+        [
+          81,
+          447,
+          314,
+          486
+        ],
+        [
+          119,
+          480,
+          272,
+          516
+        ],
+        [
+          475,
+          465,
+          657,
+          503
+        ],
+        [
+          522,
+          498,
+          608,
+          528
+        ],
+        [
+          90,
+          755,
+          165,
+          796
+        ],
+        [
+          228,
+          760,
+          298,
+          790
+        ],
+        [
+          451,
+          757,
+          681,
+          797
+        ],
+        [
+          154,
+          792,
+          232,
+          822
+        ],
+        [
+          490,
+          792,
+          638,
+          824
+        ],
+        [
+          159,
+          757,
+          225,
+          792
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          77,
+          139,
+          317,
+          204
+        ],
+        [
+          443,
+          150,
+          681,
+          187
+        ],
+        [
+          81,
+          447,
+          314,
+          516
+        ],
+        [
+          443,
+          431,
+          689,
+          528
+        ],
+        [
+          90,
+          755,
+          298,
+          822
+        ],
+        [
+          451,
+          757,
+          681,
+          824
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          77,
+          139,
+          317,
+          204
+        ],
+        [
+          443,
+          150,
+          681,
+          187
+        ],
+        [
+          443,
+          431,
+          689,
+          528
+        ],
+        [
+          81,
+          447,
+          314,
+          516
+        ],
+        [
+          90,
+          755,
+          298,
+          822
+        ],
+        [
+          451,
+          757,
+          681,
+          824
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-003",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 13,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.511,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.9333
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-013",
+          "text": "The lights went out again.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            74,
+            140,
+            316,
+            199
+          ],
+          "text_line_boxes": [
+            [
+              74,
+              140,
+              316,
+              167
+            ],
+            [
+              157,
+              173,
+              232,
+              199
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-014",
+          "text": "We have exactly three minutes.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            463,
+            143,
+            667,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              463,
+              143,
+              667,
+              170
+            ],
+            [
+              474,
+              176,
+              655,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-015",
+          "text": "This is harder than it looks.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            77,
+            456,
+            312,
+            504
+          ],
+          "text_line_boxes": [
+            [
+              77,
+              456,
+              312,
+              477
+            ],
+            [
+              147,
+              483,
+              242,
+              504
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-016",
+          "text": "You can help me or get out of the way.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            443,
+            450,
+            687,
+            510
+          ],
+          "text_line_boxes": [
+            [
+              443,
+              450,
+              687,
+              477
+            ],
+            [
+              446,
+              483,
+              683,
+              510
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-017",
+          "text": "Why are you smiling right now?",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            82,
+            760,
+            307,
+            820
+          ],
+          "text_line_boxes": [
+            [
+              116,
+              760,
+              274,
+              787
+            ],
+            [
+              82,
+              793,
+              307,
+              820
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-018",
+          "text": "I thought you said this place was empty.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            451,
+            744,
+            678,
+            835
+          ],
+          "text_line_boxes": [
+            [
+              451,
+              744,
+              678,
+              771
+            ],
+            [
+              477,
+              777,
+              652,
+              804
+            ],
+            [
+              522,
+              810,
+              607,
+              835
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          75,
+          140,
+          315,
+          199
+        ],
+        [
+          464,
+          143,
+          666,
+          197
+        ],
+        [
+          78,
+          456,
+          309,
+          504
+        ],
+        [
+          445,
+          450,
+          687,
+          510
+        ],
+        [
+          83,
+          760,
+          306,
+          820
+        ],
+        [
+          453,
+          744,
+          676,
+          835
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          73,
+          135,
+          323,
+          173
+        ],
+        [
+          461,
+          137,
+          673,
+          175
+        ],
+        [
+          153,
+          169,
+          233,
+          205
+        ],
+        [
+          467,
+          169,
+          660,
+          206
+        ],
+        [
+          76,
+          452,
+          316,
+          484
+        ],
+        [
+          439,
+          444,
+          691,
+          481
+        ],
+        [
+          142,
+          480,
+          246,
+          510
+        ],
+        [
+          491,
+          479,
+          683,
+          515
+        ],
+        [
+          447,
+          739,
+          683,
+          777
+        ],
+        [
+          111,
+          753,
+          279,
+          794
+        ],
+        [
+          471,
+          773,
+          655,
+          809
+        ],
+        [
+          77,
+          787,
+          313,
+          827
+        ],
+        [
+          520,
+          808,
+          612,
+          840
+        ],
+        [
+          439,
+          477,
+          494,
+          518
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          73,
+          135,
+          323,
+          205
+        ],
+        [
+          461,
+          137,
+          673,
+          206
+        ],
+        [
+          76,
+          452,
+          316,
+          510
+        ],
+        [
+          439,
+          444,
+          691,
+          518
+        ],
+        [
+          77,
+          753,
+          313,
+          827
+        ],
+        [
+          447,
+          739,
+          683,
+          840
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          73,
+          135,
+          323,
+          205
+        ],
+        [
+          461,
+          137,
+          673,
+          206
+        ],
+        [
+          76,
+          452,
+          316,
+          510
+        ],
+        [
+          439,
+          444,
+          691,
+          518
+        ],
+        [
+          447,
+          739,
+          683,
+          840
+        ],
+        [
+          77,
+          753,
+          313,
+          827
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-004",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 12,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.737,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.8667
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-019",
+          "text": "If we hurry, we can still make it.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            72,
+            143,
+            317,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              72,
+              143,
+              317,
+              170
+            ],
+            [
+              120,
+              176,
+              269,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-020",
+          "text": "Nobody told me the door was locked.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            443,
+            143,
+            687,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              443,
+              143,
+              687,
+              170
+            ],
+            [
+              461,
+              176,
+              669,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-021",
+          "text": "Wait! Did you hear that?",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            79,
+            453,
+            311,
+            507
+          ],
+          "text_line_boxes": [
+            [
+              79,
+              453,
+              311,
+              480
+            ],
+            [
+              164,
+              486,
+              226,
+              507
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-022",
+          "text": "I'm not going anywhere.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            482,
+            450,
+            647,
+            510
+          ],
+          "text_line_boxes": [
+            [
+              482,
+              450,
+              647,
+              477
+            ],
+            [
+              500,
+              483,
+              630,
+              510
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-023",
+          "text": "The train leaves at 8:45.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            78,
+            766,
+            312,
+            813
+          ],
+          "text_line_boxes": [
+            [
+              78,
+              766,
+              312,
+              787
+            ],
+            [
+              163,
+              793,
+              226,
+              813
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-024",
+          "text": "...You knew about this?",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            452,
+            766,
+            678,
+            814
+          ],
+          "text_line_boxes": [
+            [
+              452,
+              766,
+              678,
+              787
+            ],
+            [
+              536,
+              793,
+              593,
+              814
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          74,
+          143,
+          314,
+          197
+        ],
+        [
+          445,
+          143,
+          686,
+          197
+        ],
+        [
+          80,
+          453,
+          311,
+          507
+        ],
+        [
+          484,
+          450,
+          645,
+          510
+        ],
+        [
+          79,
+          766,
+          311,
+          813
+        ],
+        [
+          455,
+          766,
+          677,
+          814
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          67,
+          137,
+          319,
+          178
+        ],
+        [
+          439,
+          134,
+          693,
+          175
+        ],
+        [
+          116,
+          174,
+          270,
+          204
+        ],
+        [
+          458,
+          172,
+          670,
+          204
+        ],
+        [
+          77,
+          449,
+          317,
+          485
+        ],
+        [
+          479,
+          445,
+          653,
+          483
+        ],
+        [
+          160,
+          482,
+          232,
+          514
+        ],
+        [
+          495,
+          476,
+          630,
+          517
+        ],
+        [
+          77,
+          760,
+          317,
+          798
+        ],
+        [
+          472,
+          761,
+          684,
+          794
+        ],
+        [
+          160,
+          790,
+          228,
+          820
+        ],
+        [
+          532,
+          790,
+          598,
+          820
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          67,
+          137,
+          319,
+          204
+        ],
+        [
+          439,
+          134,
+          693,
+          204
+        ],
+        [
+          77,
+          449,
+          317,
+          514
+        ],
+        [
+          479,
+          445,
+          653,
+          517
+        ],
+        [
+          77,
+          760,
+          317,
+          820
+        ],
+        [
+          472,
+          761,
+          684,
+          820
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          67,
+          137,
+          319,
+          204
+        ],
+        [
+          439,
+          134,
+          693,
+          204
+        ],
+        [
+          77,
+          449,
+          317,
+          514
+        ],
+        [
+          479,
+          445,
+          653,
+          517
+        ],
+        [
+          77,
+          760,
+          317,
+          820
+        ],
+        [
+          472,
+          761,
+          684,
+          820
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-005",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 9,
+        "false_positives": 5,
+        "false_negatives": 2,
+        "precision": 0.6429,
+        "recall": 0.8182,
+        "f1": 0.72,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.756,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-025",
+          "text": "Don't move—not even an inch.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            91,
+            146,
+            299,
+            194
+          ],
+          "text_line_boxes": [
+            [
+              91,
+              146,
+              299,
+              167
+            ],
+            [
+              111,
+              173,
+              279,
+              194
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-026",
+          "text": "We made it!",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            489,
+            159,
+            640,
+            180
+          ],
+          "text_line_boxes": [
+            [
+              489,
+              159,
+              640,
+              180
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-027",
+          "text": "I said, \"stay behind me.\"",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            75,
+            453,
+            314,
+            507
+          ],
+          "text_line_boxes": [
+            [
+              75,
+              453,
+              314,
+              480
+            ],
+            [
+              166,
+              486,
+              224,
+              507
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-028",
+          "text": "There's no way that's true.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            469,
+            453,
+            660,
+            507
+          ],
+          "text_line_boxes": [
+            [
+              469,
+              453,
+              660,
+              480
+            ],
+            [
+              497,
+              486,
+              632,
+              507
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-029",
+          "text": "Room 204 is on the second floor.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            74,
+            766,
+            316,
+            814
+          ],
+          "text_line_boxes": [
+            [
+              74,
+              766,
+              316,
+              787
+            ],
+            [
+              115,
+              793,
+              274,
+              814
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-030",
+          "text": "Shh... someone's coming.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            458,
+            763,
+            671,
+            816
+          ],
+          "text_line_boxes": [
+            [
+              458,
+              763,
+              671,
+              784
+            ],
+            [
+              516,
+              790,
+              613,
+              816
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          93,
+          146,
+          298,
+          194
+        ],
+        [
+          490,
+          159,
+          637,
+          180
+        ],
+        [
+          77,
+          453,
+          312,
+          507
+        ],
+        [
+          470,
+          453,
+          659,
+          507
+        ],
+        [
+          76,
+          766,
+          315,
+          814
+        ],
+        [
+          459,
+          763,
+          670,
+          816
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          90,
+          142,
+          302,
+          174
+        ],
+        [
+          488,
+          156,
+          644,
+          186
+        ],
+        [
+          108,
+          174,
+          172,
+          198
+        ],
+        [
+          178,
+          170,
+          282,
+          200
+        ],
+        [
+          71,
+          449,
+          157,
+          485
+        ],
+        [
+          228,
+          448,
+          318,
+          480
+        ],
+        [
+          467,
+          447,
+          665,
+          485
+        ],
+        [
+          164,
+          486,
+          210,
+          512
+        ],
+        [
+          492,
+          482,
+          635,
+          514
+        ],
+        [
+          72,
+          762,
+          320,
+          794
+        ],
+        [
+          456,
+          760,
+          676,
+          790
+        ],
+        [
+          112,
+          790,
+          276,
+          820
+        ],
+        [
+          509,
+          779,
+          620,
+          824
+        ],
+        [
+          151,
+          444,
+          229,
+          486
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          90,
+          142,
+          302,
+          200
+        ],
+        [
+          488,
+          156,
+          644,
+          186
+        ],
+        [
+          71,
+          444,
+          318,
+          512
+        ],
+        [
+          467,
+          447,
+          665,
+          514
+        ],
+        [
+          72,
+          762,
+          320,
+          820
+        ],
+        [
+          456,
+          760,
+          676,
+          824
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          90,
+          142,
+          302,
+          200
+        ],
+        [
+          488,
+          156,
+          644,
+          186
+        ],
+        [
+          71,
+          444,
+          318,
+          512
+        ],
+        [
+          467,
+          447,
+          665,
+          514
+        ],
+        [
+          72,
+          762,
+          320,
+          820
+        ],
+        [
+          456,
+          760,
+          676,
+          824
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-006",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 10,
+        "false_positives": 7,
+        "false_negatives": 2,
+        "precision": 0.5882,
+        "recall": 0.8333,
+        "f1": 0.6897,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.659,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.8667
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-031",
+          "text": "You really think this will work?",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            72,
+            143,
+            318,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              72,
+              143,
+              318,
+              170
+            ],
+            [
+              134,
+              176,
+              255,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-032",
+          "text": "I'm sorry. I should've told you.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            449,
+            140,
+            681,
+            200
+          ],
+          "text_line_boxes": [
+            [
+              496,
+              140,
+              634,
+              167
+            ],
+            [
+              449,
+              173,
+              681,
+              200
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-033",
+          "text": "Take the left path after the bridge.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            84,
+            450,
+            306,
+            510
+          ],
+          "text_line_boxes": [
+            [
+              84,
+              450,
+              306,
+              477
+            ],
+            [
+              95,
+              483,
+              295,
+              510
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-034",
+          "text": "What? No, that's not what I meant!",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            452,
+            453,
+            678,
+            506
+          ],
+          "text_line_boxes": [
+            [
+              462,
+              453,
+              668,
+              479
+            ],
+            [
+              452,
+              485,
+              678,
+              506
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-035",
+          "text": "Keep this between us, okay?",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            80,
+            760,
+            309,
+            820
+          ],
+          "text_line_boxes": [
+            [
+              80,
+              760,
+              309,
+              787
+            ],
+            [
+              136,
+              793,
+              253,
+              820
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-036",
+          "text": "Three... two... one... go!",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            477,
+            763,
+            652,
+            816
+          ],
+          "text_line_boxes": [
+            [
+              477,
+              763,
+              652,
+              784
+            ],
+            [
+              506,
+              790,
+              624,
+              816
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          74,
+          143,
+          317,
+          197
+        ],
+        [
+          450,
+          140,
+          678,
+          200
+        ],
+        [
+          85,
+          450,
+          303,
+          510
+        ],
+        [
+          454,
+          453,
+          675,
+          506
+        ],
+        [
+          82,
+          760,
+          306,
+          820
+        ],
+        [
+          478,
+          763,
+          649,
+          816
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          69,
+          139,
+          325,
+          175
+        ],
+        [
+          491,
+          135,
+          639,
+          171
+        ],
+        [
+          132,
+          172,
+          260,
+          204
+        ],
+        [
+          445,
+          167,
+          681,
+          207
+        ],
+        [
+          81,
+          443,
+          312,
+          482
+        ],
+        [
+          460,
+          450,
+          544,
+          480
+        ],
+        [
+          596,
+          450,
+          672,
+          480
+        ],
+        [
+          92,
+          480,
+          206,
+          510
+        ],
+        [
+          450,
+          482,
+          682,
+          512
+        ],
+        [
+          75,
+          753,
+          313,
+          793
+        ],
+        [
+          476,
+          760,
+          564,
+          790
+        ],
+        [
+          578,
+          762,
+          640,
+          788
+        ],
+        [
+          133,
+          789,
+          259,
+          825
+        ],
+        [
+          504,
+          790,
+          578,
+          814
+        ],
+        [
+          579,
+          786,
+          631,
+          824
+        ],
+        [
+          544,
+          447,
+          599,
+          485
+        ],
+        [
+          203,
+          470,
+          297,
+          520
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          69,
+          139,
+          325,
+          204
+        ],
+        [
+          445,
+          135,
+          681,
+          207
+        ],
+        [
+          81,
+          443,
+          312,
+          520
+        ],
+        [
+          450,
+          447,
+          682,
+          512
+        ],
+        [
+          75,
+          753,
+          313,
+          825
+        ],
+        [
+          476,
+          760,
+          640,
+          824
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          69,
+          139,
+          325,
+          204
+        ],
+        [
+          445,
+          135,
+          681,
+          207
+        ],
+        [
+          81,
+          443,
+          312,
+          520
+        ],
+        [
+          450,
+          447,
+          682,
+          512
+        ],
+        [
+          75,
+          753,
+          313,
+          825
+        ],
+        [
+          476,
+          760,
+          640,
+          824
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-007",
+      "language": "en",
+      "reading_mode": "horizontal_ltr",
+      "region_count": 4,
+      "bubble_detection": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.641,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 4,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 4,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 4,
+        "pairwise_accuracy": 0.6667
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-en-037",
+          "text": "I can't believe it's already midnight.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            87,
+            143,
+            303,
+            197
+          ],
+          "text_line_boxes": [
+            [
+              87,
+              143,
+              303,
+              164
+            ],
+            [
+              88,
+              170,
+              302,
+              197
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-038",
+          "text": "Fine. But you owe me one.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            452,
+            146,
+            677,
+            193
+          ],
+          "text_line_boxes": [
+            [
+              452,
+              146,
+              677,
+              172
+            ],
+            [
+              514,
+              178,
+              616,
+              193
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-039",
+          "text": "The answer is simple: we leave now.",
+          "language": "en",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            91,
+            442,
+            299,
+            517
+          ],
+          "text_line_boxes": [
+            [
+              107,
+              442,
+              282,
+              463
+            ],
+            [
+              91,
+              469,
+              299,
+              496
+            ],
+            [
+              165,
+              502,
+              225,
+              517
+            ]
+          ]
+        },
+        {
+          "id": "ocr-en-040",
+          "text": "Never, ever open that box.",
+          "language": "en",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            458,
+            453,
+            672,
+            506
+          ],
+          "text_line_boxes": [
+            [
+              458,
+              453,
+              672,
+              479
+            ],
+            [
+              510,
+              485,
+              620,
+              506
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          89,
+          143,
+          302,
+          197
+        ],
+        [
+          454,
+          146,
+          676,
+          193
+        ],
+        [
+          92,
+          442,
+          298,
+          517
+        ],
+        [
+          460,
+          453,
+          669,
+          506
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          86,
+          138,
+          308,
+          170
+        ],
+        [
+          449,
+          141,
+          681,
+          177
+        ],
+        [
+          85,
+          165,
+          305,
+          203
+        ],
+        [
+          512,
+          172,
+          618,
+          198
+        ],
+        [
+          106,
+          440,
+          286,
+          468
+        ],
+        [
+          456,
+          446,
+          677,
+          485
+        ],
+        [
+          87,
+          465,
+          305,
+          501
+        ],
+        [
+          164,
+          496,
+          228,
+          522
+        ],
+        [
+          506,
+          482,
+          620,
+          512
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          85,
+          138,
+          308,
+          203
+        ],
+        [
+          449,
+          141,
+          681,
+          198
+        ],
+        [
+          87,
+          440,
+          305,
+          522
+        ],
+        [
+          456,
+          446,
+          677,
+          512
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          85,
+          138,
+          308,
+          203
+        ],
+        [
+          449,
+          141,
+          681,
+          198
+        ],
+        [
+          87,
+          440,
+          305,
+          522
+        ],
+        [
+          456,
+          446,
+          677,
+          512
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-008",
+      "language": "ja",
+      "reading_mode": "vertical_rtl",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 5,
+        "false_positives": 8,
+        "false_negatives": 10,
+        "precision": 0.3846,
+        "recall": 0.3333,
+        "f1": 0.3571,
+        "false_merge_count": 4,
+        "false_merge_rate": 0.2667
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.601,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 0.8
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-ja-001",
+          "text": "雨が強くなる前に、ここを離れよう。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            512,
+            49,
+            609,
+            288
+          ],
+          "text_line_boxes": [
+            [
+              582,
+              49,
+              609,
+              287
+            ],
+            [
+              547,
+              66,
+              574,
+              288
+            ],
+            [
+              512,
+              64,
+              539,
+              72
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-002",
+          "text": "よく聞いて。これは一度しか言わない。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            512,
+            359,
+            609,
+            598
+          ],
+          "text_line_boxes": [
+            [
+              582,
+              359,
+              609,
+              598
+            ],
+            [
+              547,
+              360,
+              574,
+              598
+            ],
+            [
+              512,
+              362,
+              539,
+              413
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-003",
+          "text": "戻ってこないんじゃないかと心配していた。",
+          "language": "ja",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            512,
+            668,
+            609,
+            908
+          ],
+          "text_line_boxes": [
+            [
+              582,
+              668,
+              609,
+              908
+            ],
+            [
+              547,
+              674,
+              574,
+              908
+            ],
+            [
+              512,
+              671,
+              539,
+              785
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-004",
+          "text": "待って！今、何か聞こえた？",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            160,
+            47,
+            222,
+            287
+          ],
+          "text_line_boxes": [
+            [
+              195,
+              47,
+              222,
+              287
+            ],
+            [
+              160,
+              48,
+              187,
+              194
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-005",
+          "text": "もうどこにも行かないよ。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            160,
+            359,
+            222,
+            597
+          ],
+          "text_line_boxes": [
+            [
+              195,
+              359,
+              222,
+              597
+            ],
+            [
+              160,
+              359,
+              187,
+              475
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-006",
+          "text": "電車は八時四十五分に出る。",
+          "language": "ja",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            160,
+            668,
+            222,
+            908
+          ],
+          "text_line_boxes": [
+            [
+              195,
+              668,
+              222,
+              908
+            ],
+            [
+              160,
+              668,
+              187,
+              816
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          163,
+          49,
+          220,
+          287
+        ],
+        [
+          516,
+          50,
+          607,
+          287
+        ],
+        [
+          164,
+          360,
+          220,
+          597
+        ],
+        [
+          516,
+          361,
+          607,
+          598
+        ],
+        [
+          164,
+          669,
+          220,
+          907
+        ],
+        [
+          515,
+          669,
+          607,
+          908
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          192,
+          44,
+          224,
+          80
+        ],
+        [
+          154,
+          40,
+          228,
+          204
+        ],
+        [
+          540,
+          42,
+          618,
+          296
+        ],
+        [
+          191,
+          215,
+          227,
+          293
+        ],
+        [
+          548,
+          356,
+          578,
+          386
+        ],
+        [
+          158,
+          356,
+          190,
+          452
+        ],
+        [
+          191,
+          355,
+          227,
+          603
+        ],
+        [
+          542,
+          351,
+          618,
+          608
+        ],
+        [
+          580,
+          522,
+          612,
+          602
+        ],
+        [
+          156,
+          662,
+          194,
+          791
+        ],
+        [
+          509,
+          665,
+          545,
+          761
+        ],
+        [
+          191,
+          663,
+          229,
+          913
+        ],
+        [
+          540,
+          662,
+          618,
+          916
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          154,
+          40,
+          228,
+          293
+        ],
+        [
+          540,
+          42,
+          618,
+          296
+        ],
+        [
+          158,
+          355,
+          227,
+          603
+        ],
+        [
+          542,
+          351,
+          618,
+          608
+        ],
+        [
+          156,
+          662,
+          229,
+          913
+        ],
+        [
+          509,
+          662,
+          618,
+          916
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          154,
+          40,
+          228,
+          293
+        ],
+        [
+          540,
+          42,
+          618,
+          296
+        ],
+        [
+          542,
+          351,
+          618,
+          608
+        ],
+        [
+          158,
+          355,
+          227,
+          603
+        ],
+        [
+          156,
+          662,
+          229,
+          913
+        ],
+        [
+          509,
+          662,
+          618,
+          916
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-009",
+      "language": "ja",
+      "reading_mode": "horizontal_rtl",
+      "region_count": 6,
+      "bubble_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 3,
+        "false_positives": 6,
+        "false_negatives": 3,
+        "precision": 0.3333,
+        "recall": 0.5,
+        "f1": 0.4,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.438,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": true,
+        "matched_region_count": 6,
+        "pairwise_accuracy": 1.0
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-ja-007",
+          "text": "……これを知っていたの？",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            397,
+            158,
+            733,
+            182
+          ],
+          "text_line_boxes": [
+            [
+              397,
+              158,
+              733,
+              182
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-008",
+          "text": "動かないで。一歩もだ。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            35,
+            35,
+            355,
+            305
+          ],
+          "text_bbox": [
+            41,
+            157,
+            349,
+            182
+          ],
+          "text_line_boxes": [
+            [
+              41,
+              157,
+              349,
+              182
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-009",
+          "text": "やった！間に合ったね。",
+          "language": "ja",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            411,
+            467,
+            719,
+            492
+          ],
+          "text_line_boxes": [
+            [
+              411,
+              467,
+              719,
+              492
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-010",
+          "text": "「後ろにいて」と言ったはずだ。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 3,
+          "bbox": [
+            35,
+            345,
+            355,
+            615
+          ],
+          "text_bbox": [
+            -15,
+            466,
+            405,
+            494
+          ],
+          "text_line_boxes": [
+            [
+              -15,
+              466,
+              405,
+              494
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-011",
+          "text": "そんなの、ありえないよ。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 4,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            397,
+            778,
+            733,
+            802
+          ],
+          "text_line_boxes": [
+            [
+              397,
+              778,
+              733,
+              802
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-012",
+          "text": "二階の二〇四号室だよ。",
+          "language": "ja",
+          "kind": "caption_box",
+          "reading_order": 5,
+          "bbox": [
+            35,
+            655,
+            355,
+            925
+          ],
+          "text_bbox": [
+            41,
+            777,
+            349,
+            802
+          ],
+          "text_line_boxes": [
+            [
+              41,
+              777,
+              349,
+              802
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          35,
+          35,
+          356,
+          306
+        ],
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          35,
+          345,
+          356,
+          616
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          35,
+          655,
+          356,
+          926
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          49,
+          157,
+          330,
+          182
+        ],
+        [
+          419,
+          160,
+          701,
+          182
+        ],
+        [
+          49,
+          469,
+          342,
+          494
+        ],
+        [
+          419,
+          468,
+          700,
+          492
+        ],
+        [
+          49,
+          777,
+          330,
+          802
+        ],
+        [
+          419,
+          779,
+          712,
+          802
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          39,
+          153,
+          197,
+          189
+        ],
+        [
+          208,
+          154,
+          334,
+          186
+        ],
+        [
+          455,
+          153,
+          709,
+          189
+        ],
+        [
+          -3,
+          463,
+          171,
+          499
+        ],
+        [
+          181,
+          463,
+          351,
+          501
+        ],
+        [
+          411,
+          463,
+          707,
+          499
+        ],
+        [
+          66,
+          773,
+          328,
+          809
+        ],
+        [
+          425,
+          773,
+          517,
+          809
+        ],
+        [
+          535,
+          773,
+          709,
+          809
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          39,
+          153,
+          334,
+          189
+        ],
+        [
+          455,
+          153,
+          709,
+          189
+        ],
+        [
+          -3,
+          463,
+          351,
+          501
+        ],
+        [
+          411,
+          463,
+          707,
+          499
+        ],
+        [
+          66,
+          773,
+          328,
+          809
+        ],
+        [
+          425,
+          773,
+          709,
+          809
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          39,
+          153,
+          334,
+          189
+        ],
+        [
+          455,
+          153,
+          709,
+          189
+        ],
+        [
+          -3,
+          463,
+          351,
+          501
+        ],
+        [
+          411,
+          463,
+          707,
+          499
+        ],
+        [
+          66,
+          773,
+          328,
+          809
+        ],
+        [
+          425,
+          773,
+          709,
+          809
+        ]
+      ]
+    },
+    {
+      "id": "synthetic-page-010",
+      "language": "ja",
+      "reading_mode": "vertical_rtl",
+      "region_count": 3,
+      "bubble_detection": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "text_detection": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_line_detection": {
+        "true_positives": 2,
+        "false_positives": 8,
+        "false_negatives": 4,
+        "precision": 0.2,
+        "recall": 0.3333,
+        "f1": 0.25,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_text_region_detection": {
+        "true_positives": 2,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_proximity_region_detection": {
+        "true_positives": 2,
+        "false_positives": 2,
+        "false_negatives": 1,
+        "precision": 0.5,
+        "recall": 0.6667,
+        "f1": 0.5714,
+        "false_merge_count": 0,
+        "false_merge_rate": 0.0
+      },
+      "easyocr_inference_seconds": 2.475,
+      "reading_order": {
+        "exact": true,
+        "matched_region_count": 3,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_reading_order": {
+        "exact": false,
+        "matched_region_count": 2,
+        "pairwise_accuracy": 1.0
+      },
+      "easyocr_proximity_reading_order": {
+        "exact": false,
+        "matched_region_count": 2,
+        "pairwise_accuracy": 0.0
+      },
+      "ground_truth": [
+        {
+          "id": "ocr-ja-013",
+          "text": "しっ……誰か来る。",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 0,
+          "bbox": [
+            405,
+            35,
+            725,
+            305
+          ],
+          "text_bbox": [
+            530,
+            49,
+            592,
+            288
+          ],
+          "text_line_boxes": [
+            [
+              565,
+              49,
+              592,
+              288
+            ],
+            [
+              530,
+              64,
+              557,
+              72
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-014",
+          "text": "本当にうまくいくと思う？",
+          "language": "ja",
+          "kind": "speech_bubble",
+          "reading_order": 1,
+          "bbox": [
+            405,
+            345,
+            725,
+            615
+          ],
+          "text_bbox": [
+            530,
+            358,
+            592,
+            598
+          ],
+          "text_line_boxes": [
+            [
+              565,
+              358,
+              592,
+              598
+            ],
+            [
+              530,
+              359,
+              557,
+              473
+            ]
+          ]
+        },
+        {
+          "id": "ocr-ja-015",
+          "text": "ごめん。先に話すべきだった。",
+          "language": "ja",
+          "kind": "caption_box",
+          "reading_order": 2,
+          "bbox": [
+            405,
+            655,
+            725,
+            925
+          ],
+          "text_bbox": [
+            530,
+            668,
+            592,
+            908
+          ],
+          "text_line_boxes": [
+            [
+              565,
+              668,
+              592,
+              908
+            ],
+            [
+              530,
+              670,
+              557,
+              847
+            ]
+          ]
+        }
+      ],
+      "predicted_bubble_boxes": [
+        [
+          405,
+          35,
+          726,
+          306
+        ],
+        [
+          405,
+          345,
+          726,
+          616
+        ],
+        [
+          405,
+          655,
+          726,
+          926
+        ]
+      ],
+      "predicted_text_boxes": [
+        [
+          534,
+          50,
+          590,
+          288
+        ],
+        [
+          532,
+          359,
+          590,
+          597
+        ],
+        [
+          533,
+          670,
+          590,
+          907
+        ]
+      ],
+      "predicted_easyocr_line_boxes": [
+        [
+          566,
+          46,
+          592,
+          76
+        ],
+        [
+          566,
+          80,
+          590,
+          106
+        ],
+        [
+          561,
+          165,
+          599,
+          295
+        ],
+        [
+          528,
+          356,
+          556,
+          474
+        ],
+        [
+          561,
+          353,
+          593,
+          599
+        ],
+        [
+          530,
+          666,
+          560,
+          692
+        ],
+        [
+          527,
+          693,
+          563,
+          759
+        ],
+        [
+          563,
+          663,
+          595,
+          757
+        ],
+        [
+          528,
+          766,
+          560,
+          822
+        ],
+        [
+          561,
+          785,
+          597,
+          913
+        ]
+      ],
+      "predicted_easyocr_region_boxes": [
+        [
+          561,
+          46,
+          599,
+          295
+        ],
+        [
+          528,
+          353,
+          593,
+          599
+        ],
+        [
+          527,
+          663,
+          597,
+          913
+        ]
+      ],
+      "predicted_easyocr_proximity_region_boxes": [
+        [
+          566,
+          46,
+          592,
+          106
+        ],
+        [
+          561,
+          165,
+          599,
+          295
+        ],
+        [
+          528,
+          353,
+          593,
+          599
+        ],
+        [
+          527,
+          663,
+          597,
+          913
+        ]
+      ]
+    }
+  ]
+}

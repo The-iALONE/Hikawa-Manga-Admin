@@ -96,7 +96,7 @@ $env:HF_HUB_DISABLE_XET='1'
 .venv-ocr-compare\Scripts\hikawa-p0.exe ocr-compare --limit-per-language 40
 .\.venv\Scripts\hikawa-p0.exe region-benchmark --limit-per-language 40 --easyocr
 .\.venv\Scripts\hikawa-p0.exe review-region-annotations --annotations path\to\annotations.json --image-root path\to\image-root
-.venv\Scripts\hikawa-p0 smoke --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --output reports/qwen-smoke.json
+.venv\Scripts\hikawa-p0 smoke --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --output reports/translation-benchmarks/qwen-smoke.json
 .venv\Scripts\hikawa-p0 benchmark --base-url http://127.0.0.1:8080/v1 --model qwen3.6 --limit 5 --strategy both
 ```
 
@@ -131,7 +131,7 @@ After the server reports ready, open another PowerShell and run:
   --max-tokens 1024 `
   --limit 5 `
   --strategy both `
-  --output reports/qwen-local-benchmark.json
+  --output reports/translation-benchmarks/qwen-local-benchmark.json
 ```
 
 The benchmark runs the same dialogue set using one structured call and three individual calls, validates the outputs, records latency/provider token usage and writes per-example responses. Human quality scoring remains a separate step; the reference translations are not sent to the model.

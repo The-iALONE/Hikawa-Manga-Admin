@@ -1,0 +1,64 @@
+{
+  "margin_px": 3,
+  "radius": 3,
+  "input_languages": [
+    "en"
+  ],
+  "pages_without_selected_regions": [],
+  "skipped_regions": [
+    {
+      "id": "p3-r07",
+      "kind": "sound_effect",
+      "language": "ja",
+      "reason": "language_not_selected"
+    }
+  ],
+  "dark_pixel_threshold": 128,
+  "light_pixel_threshold": 200,
+  "methods": {
+    "lama": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.8823,
+        "mean_seconds_per_page": 7.808
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/3.jpg",
+          "region_count": 6,
+          "masked_pixels": 238582,
+          "seconds": 7.939,
+          "preview": "reports\\cleaning-real-pages\\lama-3.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.1845,
+          "dark_fraction_after": 0.0284,
+          "light_fraction_before": 0.7895,
+          "light_fraction_after": 0.9624,
+          "removed_ink_ratio": 0.846,
+          "removed_light_ratio": -0.219,
+          "text_removal_ratio": 0.846
+        },
+        {
+          "image": "Manga-test-dep/7.jpg",
+          "region_count": 7,
+          "masked_pixels": 244716,
+          "seconds": 7.677,
+          "preview": "reports\\cleaning-real-pages\\lama-7.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.1919,
+          "dark_fraction_after": 0.0156,
+          "light_fraction_before": 0.7762,
+          "light_fraction_after": 0.9786,
+          "removed_ink_ratio": 0.9187,
+          "removed_light_ratio": -0.2609,
+          "text_removal_ratio": 0.9187
+        }
+      ]
+    }
+  },
+  "unavailable": {}
+}

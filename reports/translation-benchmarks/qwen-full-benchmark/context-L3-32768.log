@@ -1,0 +1,17 @@
+0.00.166.860 I srv  llama_server: initializing ...
+0.00.166.872 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.167.669 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.180.697 I srv    load_model: loading model 'F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.03.529.317 I cmn          init: llama threadpool init, n_threads = 6
+0.04.395.886 I common_speculative_init_result: creating MTP draft context against the target model 'F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf'
+0.04.412.400 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.04.450.451 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.04.450.484 I srv  server_run_i: model loaded
+0.04.450.578 I srv  server_on_li: listening on http://127.0.0.1:18081
+0.04.548.401 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.548.488 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.32.544.003 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.10, t =  27.14 s / 75.45 tokens per second
+1.00.716.462 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.20, t =  55.20 s / 74.21 tokens per second
+1.31.042.434 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.30, t =  85.33 s / 72.00 tokens per second
+2.03.603.866 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.41, t = 117.70 s / 69.60 tokens per second
+2.38.166.283 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.51, t = 152.07 s / 67.34 tokens per second

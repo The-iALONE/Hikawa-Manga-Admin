@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "purpose": "Cleaning test on two real Manga-test-dep pages: English dialogue regions to clean and Japanese sound effects to keep",
+  "annotation_status": "provisional_single_annotator",
+  "review": {
+    "reviewed_at": "2026-12-22",
+    "method": "Viewed the source pages with a coordinate grid and used Comic Text Detector boxes as a first pass; corrected the boxes the detector missed or clipped.",
+    "reviewer_count": 1,
+    "blind_to_detector_output": false,
+    "note": "Not a ground-truth benchmark. English text boxes are the cleaning mask input; Japanese sound effects are listed so the language filter can keep them."
+  },
+  "images": [
+    {
+      "image": "Manga-test-dep/3.jpg",
+      "width": 1350,
+      "height": 1920,
+      "bubbles": [],
+      "text_regions": [
+        {"id": "p3-r01", "bbox": [45, 140, 250, 445], "kind": "dialogue", "language": "en", "reading_order_index": 1},
+        {"id": "p3-r02", "bbox": [1050, 743, 1229, 918], "kind": "dialogue", "language": "en", "reading_order_index": 2},
+        {"id": "p3-r03", "bbox": [99, 973, 270, 1164], "kind": "dialogue", "language": "en", "reading_order_index": 3},
+        {"id": "p3-r04", "bbox": [1048, 1493, 1231, 1760], "kind": "dialogue", "language": "en", "reading_order_index": 4},
+        {"id": "p3-r05", "bbox": [455, 1525, 620, 1755], "kind": "dialogue", "language": "en", "reading_order_index": 5},
+        {"id": "p3-r06", "bbox": [330, 1697, 435, 1805], "kind": "dialogue", "language": "en", "reading_order_index": 6},
+        {"id": "p3-r07", "bbox": [686, 344, 774, 437], "kind": "sound_effect", "language": "ja", "script": "Japanese", "reading_order_index": null}
+      ],
+      "special_marks": []
+    },
+    {
+      "image": "Manga-test-dep/7.jpg",
+      "width": 1350,
+      "height": 1920,
+      "bubbles": [],
+      "text_regions": [
+        {"id": "p7-r01", "bbox": [991, 186, 1194, 462], "kind": "dialogue", "language": "en", "reading_order_index": 1},
+        {"id": "p7-r02", "bbox": [100, 580, 220, 630], "kind": "dialogue", "language": "en", "reading_order_index": 2},
+        {"id": "p7-r03", "bbox": [1114, 804, 1228, 971], "kind": "dialogue", "language": "en", "reading_order_index": 3},
+        {"id": "p7-r04", "bbox": [774, 818, 937, 1072], "kind": "dialogue", "language": "en", "reading_order_index": 4},
+        {"id": "p7-r05", "bbox": [397, 832, 519, 1010], "kind": "dialogue", "language": "en", "reading_order_index": 5},
+        {"id": "p7-r06", "bbox": [326, 1036, 482, 1340], "kind": "dialogue", "language": "en", "reading_order_index": 6},
+        {"id": "p7-r07", "bbox": [813, 1489, 982, 1713], "kind": "dialogue", "language": "en", "reading_order_index": 7}
+      ],
+      "special_marks": []
+    }
+  ]
+}

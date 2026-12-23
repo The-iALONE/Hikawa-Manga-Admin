@@ -1,0 +1,224 @@
+{
+  "timestamp": "2026-12-08T16:12:10.072993+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "gpu": {
+      "available": "true",
+      "summary": "NVIDIA GeForce GTX 1650, 4096 MiB, 621.47"
+    }
+  },
+  "provider": {
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "Qwen3.6-35B-A3B-UD-Q2_K_XL"
+  },
+  "dataset": "F:\\i ALONE\\Projects\\Hikawa-Manga-Admin\\benchmarks\\data\\dialogues.jsonl",
+  "record_count": 1,
+  "strategies": {
+    "one_call": {
+      "request_count": 1,
+      "valid_response_count": 1,
+      "failed_record_count": 0,
+      "total_elapsed_seconds": 111.414,
+      "mean_request_seconds": 111.414,
+      "completion_tokens": 742,
+      "prompt_tokens": 216,
+      "aggregate_completion_tokens_per_second": 6.66,
+      "entries": [
+        {
+          "record_id": "syn-001",
+          "calls": [
+            {
+              "payload": {
+                "candidates": [
+                  {
+                    "candidate_type": "faithful",
+                    "source_english": "We should leave before the rain gets worse.",
+                    "persian": "باید قبل از اینکه باران بدتر شود، برویم.",
+                    "semantic_notes": [
+                      "Direct translation of 'should leave' as 'باید برویم' (must go/leave).",
+                      "Literal rendering of 'before the rain gets worse' as 'قبل از اینکه باران بدتر شود'.",
+                      "Maintains the exact syntactic structure of the English sentence."
+                    ],
+                    "cultural_notes": [
+                      "No specific cultural references; standard weather description."
+                    ],
+                    "character_voice_notes": [
+                      "Neutral tone suitable for an ordinary speaker.",
+                      "Slightly stiff phrasing due to literal translation."
+                    ],
+                    "uncertainties": [
+                      "The word 'leave' can imply departing a place or abandoning something; context suggests departing a location."
+                    ]
+                  },
+                  {
+                    "candidate_type": "natural",
+                    "source_english": "We should leave before the rain gets worse.",
+                    "persian": "باید بریم قبل از اینکه بارون بیشتر بشه.",
+                    "semantic_notes": [
+                      "Uses 'بریم' (berim) which is the common colloquial form of 'برویم' (beravim) for 'let's go/leave'.",
+                      "Uses 'بارون' (bâroon) instead of 'باران' (bârân) for a more natural spoken flow.",
+                      "Uses 'بیشتر بشه' (bishtar beshe) which is the standard idiomatic expression for weather getting 'worse' or 'heavier'."
+                    ],
+                    "cultural_notes": [
+                      "Reflects standard everyday Persian speech patterns."
+                    ],
+                    "character_voice_notes": [
+                      "Conversational and fluid.",
+                      "Appropriate for an ordinary speaker in a casual context."
+                    ],
+                    "uncertainties": [
+                      "None significant; this is a very standard phrasing."
+                    ]
+                  },
+                  {
+                    "candidate_type": "localized",
+                    "source_english": "We should leave before the rain gets worse.",
+                    "persian": "باید بریم قبل از اینکه بارون بند نیاد.",
+                    "semantic_notes": [
+                      "Uses the idiom 'بارون بند نیاد' (bâroon band nâyad) which literally means 'the rain doesn't stop', but is commonly used to mean 'before the rain gets heavy/worse'.",
+                      "Captures the urgency and intent of the original sentence through a culturally resonant expression."
+                    ],
+                    "cultural_notes": [
+                      "The phrase 'بارون بند نیاد' is a very common Persian idiom used when rushing to avoid rain."
+                    ],
+                    "character_voice_notes": [
+                      "Natural and idiomatic.",
+                      "Sounds like a native speaker suggesting a course of action."
+                    ],
+                    "uncertainties": [
+                      "Slight nuance shift: 'band nâyad' focuses on the rain not stopping, whereas 'worse' implies intensity increasing, but in practice, they are often used interchangeably in this context."
+                    ]
+                  }
+                ]
+              },
+              "elapsed_seconds": 111.41380459999982,
+              "usage": {
+                "completion_tokens": 742,
+                "prompt_tokens": 216,
+                "total_tokens": 958,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "valid": true,
+              "validation_errors": []
+            }
+          ]
+        }
+      ]
+    },
+    "three_calls": {
+      "request_count": 3,
+      "valid_response_count": 3,
+      "failed_record_count": 0,
+      "total_elapsed_seconds": 78.189,
+      "mean_request_seconds": 26.063,
+      "completion_tokens": 576,
+      "prompt_tokens": 598,
+      "aggregate_completion_tokens_per_second": 7.367,
+      "entries": [
+        {
+          "record_id": "syn-001",
+          "calls": [
+            {
+              "candidate_type": "faithful",
+              "payload": {
+                "candidate_type": "faithful",
+                "source_english": "We should leave before the rain gets worse.",
+                "persian": "باید قبل از اینکه باران بدتر بشه بریم.",
+                "semantic_notes": [
+                  "The phrase 'gets worse' in the context of rain implies intensity increasing (heavier rain).",
+                  "The translation uses 'بدتر بشه' (get worse) which is a direct and accurate semantic equivalent for weather conditions deteriorating."
+                ],
+                "cultural_notes": [
+                  "No specific cultural references; the statement is a general observation about weather."
+                ],
+                "character_voice_notes": [
+                  "The tone is casual and practical, suitable for an ordinary speaker suggesting a course of action."
+                ],
+                "uncertainties": [
+                  "None"
+                ]
+              },
+              "elapsed_seconds": 25.902209500000026,
+              "usage": {
+                "completion_tokens": 191,
+                "prompt_tokens": 200,
+                "total_tokens": 391,
+                "prompt_tokens_details": {
+                  "cached_tokens": 83
+                }
+              },
+              "valid": true,
+              "validation_errors": []
+            },
+            {
+              "candidate_type": "natural",
+              "payload": {
+                "candidate_type": "natural",
+                "source_english": "We should leave before the rain gets worse.",
+                "persian": "باید بریم قبل اینکه باران بدتر بشه.",
+                "semantic_notes": [
+                  "The phrase 'gets worse' in the context of rain implies increasing intensity or severity, translated as 'بدتر بشه' (gets worse/bad)."
+                ],
+                "cultural_notes": [
+                  "No specific cultural references; standard conversational Persian used for weather-related advice."
+                ],
+                "character_voice_notes": [
+                  "The tone is casual and direct, suitable for an ordinary speaker in a manga context."
+                ],
+                "uncertainties": [
+                  "None"
+                ]
+              },
+              "elapsed_seconds": 23.398540299999695,
+              "usage": {
+                "completion_tokens": 170,
+                "prompt_tokens": 199,
+                "total_tokens": 369,
+                "prompt_tokens_details": {
+                  "cached_tokens": 83
+                }
+              },
+              "valid": true,
+              "validation_errors": []
+            },
+            {
+              "candidate_type": "localized",
+              "payload": {
+                "candidate_type": "localized",
+                "source_english": "We should leave before the rain gets worse.",
+                "persian": "باید بریم قبل از اینکه باران بدتر بشه.",
+                "semantic_notes": [
+                  "The phrase 'We should leave' is translated as 'باید بریم' (we must/go) which captures the urgency and suggestion inherent in 'should' in this context.",
+                  "'Before the rain gets worse' is rendered as 'قبل از اینکه باران بدتر بشه' (before the rain gets worse), maintaining the temporal and conditional relationship."
+                ],
+                "cultural_notes": [
+                  "The translation uses standard conversational Persian suitable for general manga dialogue without specific regional dialects."
+                ],
+                "character_voice_notes": [
+                  "The tone is casual and direct, fitting an ordinary speaker in a manga context."
+                ],
+                "uncertainties": [
+                  "None"
+                ]
+              },
+              "elapsed_seconds": 28.888048200000412,
+              "usage": {
+                "completion_tokens": 215,
+                "prompt_tokens": 199,
+                "total_tokens": 414,
+                "prompt_tokens_details": {
+                  "cached_tokens": 83
+                }
+              },
+              "valid": true,
+              "validation_errors": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "margin_px": 3,
+  "radius": 3,
+  "input_languages": [
+    "en"
+  ],
+  "pages_without_selected_regions": [],
+  "skipped_regions": [
+    {
+      "id": "p1-r04",
+      "kind": "sound_effect",
+      "language": "ja",
+      "reason": "language_not_selected"
+    },
+    {
+      "id": "p2-r03",
+      "kind": "sound_effect",
+      "language": "ja",
+      "reason": "language_not_selected"
+    }
+  ],
+  "dark_pixel_threshold": 128,
+  "light_pixel_threshold": 200,
+  "methods": {
+    "opencv-telea": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.8012,
+        "mean_seconds_per_page": 0.26
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 10,
+          "masked_pixels": 344433,
+          "seconds": 0.329,
+          "preview": "reports\\test-cleaning-en\\opencv-telea-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2405,
+          "dark_fraction_after": 0.0021,
+          "light_fraction_before": 0.7318,
+          "light_fraction_after": 0.9929,
+          "removed_ink_ratio": 0.9912,
+          "removed_light_ratio": -0.3568,
+          "text_removal_ratio": 0.9912
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 2,
+          "masked_pixels": 198016,
+          "seconds": 0.191,
+          "preview": "reports\\test-cleaning-en\\opencv-telea-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6233,
+          "dark_fraction_after": 0.727,
+          "light_fraction_before": 0.2858,
+          "light_fraction_after": 0.1111,
+          "removed_ink_ratio": -0.1665,
+          "removed_light_ratio": 0.6112,
+          "text_removal_ratio": 0.6112
+        }
+      ]
+    },
+    "opencv-ns": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.8227,
+        "mean_seconds_per_page": 0.241
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 10,
+          "masked_pixels": 344433,
+          "seconds": 0.305,
+          "preview": "reports\\test-cleaning-en\\opencv-ns-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2405,
+          "dark_fraction_after": 0.0026,
+          "light_fraction_before": 0.7318,
+          "light_fraction_after": 0.9891,
+          "removed_ink_ratio": 0.9893,
+          "removed_light_ratio": -0.3516,
+          "text_removal_ratio": 0.9893
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 2,
+          "masked_pixels": 198016,
+          "seconds": 0.177,
+          "preview": "reports\\test-cleaning-en\\opencv-ns-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6233,
+          "dark_fraction_after": 0.7385,
+          "light_fraction_before": 0.2858,
+          "light_fraction_after": 0.0983,
+          "removed_ink_ratio": -0.1849,
+          "removed_light_ratio": 0.6561,
+          "text_removal_ratio": 0.6561
+        }
+      ]
+    },
+    "lama": {
+      "page_count": 2,
+      "summary": {
+        "raw_changed_outside_mask_pixels": 0,
+        "composited_changed_outside_mask_pixels": 0,
+        "mean_text_removal_ratio": 0.857,
+        "mean_seconds_per_page": 36.296
+      },
+      "pages": [
+        {
+          "image": "Manga-test-dep/this-is-just-for-test1.jpg",
+          "region_count": 10,
+          "masked_pixels": 344433,
+          "seconds": 31.783,
+          "preview": "reports\\test-cleaning-en\\lama-this-is-just-for-test1.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.2405,
+          "dark_fraction_after": 0.0015,
+          "light_fraction_before": 0.7318,
+          "light_fraction_after": 0.9973,
+          "removed_ink_ratio": 0.9937,
+          "removed_light_ratio": -0.3628,
+          "text_removal_ratio": 0.9937
+        },
+        {
+          "image": "Manga-test-dep/this-is-just-for-test2.jpg",
+          "region_count": 2,
+          "masked_pixels": 198016,
+          "seconds": 40.809,
+          "preview": "reports\\test-cleaning-en\\lama-this-is-just-for-test2.png",
+          "raw_changed_outside_mask_pixels": 0,
+          "composited_changed_outside_mask_pixels": 0,
+          "dark_fraction_before": 0.6233,
+          "dark_fraction_after": 0.7011,
+          "light_fraction_before": 0.2858,
+          "light_fraction_after": 0.0799,
+          "removed_ink_ratio": -0.1249,
+          "removed_light_ratio": 0.7203,
+          "text_removal_ratio": 0.7203
+        }
+      ]
+    }
+  },
+  "unavailable": {}
+}

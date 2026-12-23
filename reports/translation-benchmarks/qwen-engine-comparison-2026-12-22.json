@@ -1,0 +1,348 @@
+{
+  "timestamp": "2026-12-22T19:28:57.433493+00:00",
+  "model": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+  "context": 8192,
+  "cases": [
+    "syn-001",
+    "syn-002",
+    "syn-003"
+  ],
+  "engines": {
+    "polystrata": {
+      "command": [
+        "C:\\AI\\PolyStrata\\terminal\\.venv\\Scripts\\python.exe",
+        "C:\\AI\\PolyStrata\\terminal\\serve\\server.py",
+        "--engine",
+        "strata",
+        "--config",
+        "C:\\Users\\i ALONE\\AppData\\Local\\Temp\\opencode\\hikawa-poly-benchmark-config.json",
+        "--port",
+        "18080"
+      ],
+      "log": "C:\\Users\\i ALONE\\AppData\\Local\\Temp\\opencode\\hikawa-polystrata-server.log",
+      "results": [
+        {
+          "id": "syn-001",
+          "source_english": "We should leave before the rain gets worse.",
+          "reference_persian": "باید قبل از شدیدتر شدن باران برویم.",
+          "elapsed_seconds": 5.87,
+          "usage": {
+            "prompt_tokens": 125,
+            "completion_tokens": 21,
+            "total_tokens": 146,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 3.58,
+          "finish_reason": "stop",
+          "response": "{\"persian\":\"باید قبل از اینکه باران بدتر بشه بریم.\"}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 125,
+            "prompt_ms": 4652.2,
+            "prompt_per_token_ms": 37.218,
+            "prompt_per_second": 26.9,
+            "predicted_n": 21,
+            "predicted_ms": 1204.9,
+            "predicted_per_token_ms": 57.376,
+            "predicted_per_second": 17.4,
+            "draft_n": 19,
+            "draft_n_accepted": 7
+          }
+        },
+        {
+          "id": "syn-002",
+          "source_english": "Perfect. Your plan worked exactly as badly as I expected.",
+          "reference_persian": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+          "elapsed_seconds": 5.6,
+          "usage": {
+            "prompt_tokens": 129,
+            "completion_tokens": 31,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 5.54,
+          "finish_reason": "stop",
+          "response": "{\"persian\":\"عالیه. پلنت دقیقاً به اون شکلی که من حدس می‌زدم خراب شد.\"}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 129,
+            "prompt_ms": 4313.1,
+            "prompt_per_token_ms": 33.435,
+            "prompt_per_second": 29.9,
+            "predicted_n": 31,
+            "predicted_ms": 1242.3,
+            "predicted_per_token_ms": 40.074,
+            "predicted_per_second": 25.0,
+            "draft_n": 12,
+            "draft_n_accepted": 7
+          }
+        },
+        {
+          "id": "syn-003",
+          "source_english": "I have no intention of letting you off the hook.",
+          "reference_persian": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+          "elapsed_seconds": 5.14,
+          "usage": {
+            "prompt_tokens": 127,
+            "completion_tokens": 18,
+            "total_tokens": 145,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 3.5,
+          "finish_reason": "stop",
+          "response": "{\"persian\":\"قصد ندارم تو رو راحت بذارم.\"}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 127,
+            "prompt_ms": 4467.8,
+            "prompt_per_token_ms": 35.18,
+            "prompt_per_second": 28.4,
+            "predicted_n": 18,
+            "predicted_ms": 621.6,
+            "predicted_per_token_ms": 34.533,
+            "predicted_per_second": 29.0,
+            "draft_n": 7,
+            "draft_n_accepted": 5
+          }
+        }
+      ],
+      "memory_peak": {
+        "process_tree_rss_bytes": 9241423872,
+        "system_memory_used_bytes": 13939810304,
+        "gpu_device_used_mib": 3603
+      },
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "qwen3.6-35b-a3b-ud-q2_k_xl",
+            "object": "model",
+            "status": {
+              "value": "loaded"
+            },
+            "max_model_len": 8192,
+            "context_length": 8192,
+            "max_context_length": 8192,
+            "meta": {
+              "n_ctx": 8192
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            }
+          }
+        ]
+      },
+      "ready_seconds": 4.15
+    },
+    "llama-cpu-mtp": {
+      "command": [
+        "D:\\Hikawa-P0\\llama.cpp\\llama-server.exe",
+        "-m",
+        "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+        "-ngl",
+        "0",
+        "-c",
+        "8192",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-n-max",
+        "2",
+        "--reasoning",
+        "off",
+        "--no-reasoning-preserve",
+        "-n",
+        "128",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18081"
+      ],
+      "log": "C:\\Users\\i ALONE\\AppData\\Local\\Temp\\opencode\\hikawa-llama-cpu-mtp-server.log",
+      "results": [
+        {
+          "id": "syn-001",
+          "source_english": "We should leave before the rain gets worse.",
+          "reference_persian": "باید قبل از شدیدتر شدن باران برویم.",
+          "elapsed_seconds": 6.34,
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 58,
+            "total_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 3.94,
+          "finish_reason": "stop",
+          "response": "{\n  \"persian\": \"باید قبل از اینکه بارش شدیدتر بشه بریم.\"\n}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 58,
+            "prompt_ms": 3084.818,
+            "prompt_per_token_ms": 53.18651724137931,
+            "prompt_per_second": 18.801757510491704,
+            "predicted_n": 25,
+            "predicted_ms": 3218.248,
+            "predicted_per_token_ms": 134.09366666666668,
+            "predicted_per_second": 7.45747375590694,
+            "draft_n": 20,
+            "draft_n_accepted": 14
+          }
+        },
+        {
+          "id": "syn-002",
+          "source_english": "Perfect. Your plan worked exactly as badly as I expected.",
+          "reference_persian": "عالی. نقشه‌ات دقیقاً به بدی‌ای که انتظار داشتم عمل کرد.",
+          "elapsed_seconds": 6.59,
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 62,
+            "total_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 30
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 5.16,
+          "finish_reason": "stop",
+          "response": "{\n  \"persian\": \"عالیه. پلنت دقیقاً به اون بدی که من حدس می‌زدم پیش رفت.\"\n}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 30,
+            "prompt_n": 32,
+            "prompt_ms": 1362.236,
+            "prompt_per_token_ms": 42.569875,
+            "prompt_per_second": 23.490790142089914,
+            "predicted_n": 34,
+            "predicted_ms": 5204.198,
+            "predicted_per_token_ms": 157.70296969696972,
+            "predicted_per_second": 6.341034680079427,
+            "draft_n": 34,
+            "draft_n_accepted": 16
+          }
+        },
+        {
+          "id": "syn-003",
+          "source_english": "I have no intention of letting you off the hook.",
+          "reference_persian": "هیچ قصدی ندارم بی‌خیالت بشوم.",
+          "elapsed_seconds": 4.06,
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 60,
+            "total_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 30
+            }
+          },
+          "completion_tokens_per_second_end_to_end": 5.42,
+          "finish_reason": "stop",
+          "response": "{\n  \"persian\": \"قصد ندارم تو را راحت بگذارم.\"\n}",
+          "valid_json": true,
+          "timings": {
+            "cache_n": 30,
+            "prompt_n": 30,
+            "prompt_ms": 1310.425,
+            "prompt_per_token_ms": 43.68083333333333,
+            "prompt_per_second": 22.89333613140775,
+            "predicted_n": 22,
+            "predicted_ms": 2724.73,
+            "predicted_per_token_ms": 129.74904761904762,
+            "predicted_per_second": 7.7071856661026965,
+            "draft_n": 18,
+            "draft_n_accepted": 12
+          }
+        }
+      ],
+      "memory_peak": {
+        "process_tree_rss_bytes": 9637986304,
+        "system_memory_used_bytes": 14170877952,
+        "gpu_device_used_mib": 937
+      },
+      "models": {
+        "models": [
+          {
+            "name": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+            "model": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+              ""
+            ],
+            "capabilities": [
+              "completion"
+            ],
+            "parameters": "",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "",
+              "families": [
+                ""
+              ],
+              "parameter_size": "",
+              "quantization_level": ""
+            }
+          }
+        ],
+        "object": "list",
+        "data": [
+          {
+            "id": "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
+            "aliases": [
+              "F:\\MyFiles\\AiModels\\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf"
+            ],
+            "tags": [],
+            "object": "model",
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "created": 1797967767,
+            "owned_by": "llamacpp",
+            "meta": {
+              "vocab_type": 2,
+              "n_vocab": 248320,
+              "n_ctx": 8192,
+              "n_ctx_train": 262144,
+              "n_embd": 2048,
+              "n_params": 35505251456,
+              "size": 12563137024,
+              "ftype": "Q2_K - Medium"
+            }
+          }
+        ]
+      },
+      "ready_seconds": 8.05
+    }
+  },
+  "limitations": [
+    "Single run per prompt; synthetic dialogues; no blind human rating",
+    "PolyStrata tail-skip 6 approximates inference; llama.cpp CPU MTP, not identical algorithms",
+    "GPU memory is device-wide WDDM usage, including desktop; process memory is sampled RSS sum, not total system commitment"
+  ]
+}

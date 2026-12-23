@@ -576,7 +576,7 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "reports" / "qwen-local-benchmark.json",
+        default=ROOT / "reports" / "translation-benchmarks" / "qwen-local-benchmark.json",
     )
     benchmark.add_argument(
         "--webhook-app",

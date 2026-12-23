@@ -1,0 +1,48 @@
+{
+  "font": "/usr/share/fonts/truetype/vazirmatn/Vazirmatn-Regular.ttf",
+  "font_family": "Vazirmatn",
+  "size_px": 34,
+  "text": "باید قبل از شدیدتر شدن باران برویم — Chapter 3",
+  "raqm_available": true,
+  "pango_output": "reports/pango-persian.png",
+  "raqm_output": "reports/raqm-persian.png",
+  "comparison_output": "reports/pango-vs-raqm.png",
+  "pango_ink_bbox": [
+    21,
+    30,
+    680,
+    66
+  ],
+  "raqm_ink_bbox": [
+    724,
+    41,
+    1379,
+    77
+  ],
+  "pango_ink_size": [
+    659,
+    36
+  ],
+  "raqm_ink_size": [
+    655,
+    36
+  ],
+  "aligned_diff_ratio": 0.19849904397705545,
+  "pango_command": [
+    "pango-view",
+    "--no-display",
+    "--output",
+    "reports/pango-persian.png",
+    "--text",
+    "باید قبل از شدیدتر شدن باران برویم — Chapter 3",
+    "--font",
+    "Vazirmatn 25.5",
+    "--foreground",
+    "black",
+    "--background",
+    "white",
+    "--margin",
+    "20",
+    "--rtl"
+  ]
+}

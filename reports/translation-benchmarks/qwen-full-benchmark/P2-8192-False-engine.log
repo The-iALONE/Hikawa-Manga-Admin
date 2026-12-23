@@ -1,0 +1,114 @@
+[strata] 2026-12-22 23:12:26 engine started: C:\AI\PolyStrata\terminal\engine-poly\strata-poly.exe --serve --model F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf --max-context 8192 --expert-profile C:\AI\PolyStrata-data\packs\qwen36-qwen3.6-35b-a3b-ud-q2_k_xl\expert-profile.txt --tail-skip 0
+strata-poly: STRATA_POLY_TRIM_STACK: cuobjdump absent at build time; keeping GPU stack limit 1024 B/thread
+strata-poly: STRATA_POLY_WIDE_MMA=1: unsupported GPU (< SM80); falling back to stock native_mmvq
+strata-poly: STRATA_GDN_MMA: unchanged (unsupported shape, architecture or shared memory)
+strata-poly: post-cache VRAM audit: +80 MiB (graphs=48 MiB, draft=32 MiB) -> effective reserve 464 MiB
+strata-poly: 11.0 GiB of RAM free for 9.2 GiB of experts outside VRAM: they do not fit, so the ones used most stay in RAM (--ram-experts-mib -1 maps them all)
+strata-poly: 8277 MiB of RAM for the experts that take 99% of the use outside VRAM, or three quarters of the budget
+strata-poly: STRATA_POLY_TRIM_STACK: PCIe H2D probe 12.5 GB/s -> expert swaps 16 (base 64)
+strata-poly: mapped cold experts, 8277 MiB hot budget (STRATA_COLD_POOL=1 for read pool)
+strata-poly: loaded in 2.5 s; 898 of 10496 routed experts in VRAM (0.9 GiB), 8 CPU threads
+strata-poly: 8277 MiB of RAM for the 9.2 GiB of experts outside VRAM; the others come from the file cache when a token needs them (--ram-experts-mib, -1 for all)
+strata-poly: ready for requests (context 8192); an engine that waits for one uses no CPU
+strata-poly: host RAM recovered after engine trim: 2967 -> 3106 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2973 -> 3074 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2956 -> 3156 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2988 -> 3111 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2968 -> 3076 MiB (floor 3072 MiB)
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4884 ms (26.2 tok/s), 32 generated in 1657 ms (19.3 tok/s), drafts accepted 19 of 26
+strata-poly: host RAM recovered after engine trim: 2932 -> 3228 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2993 -> 3115 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3016 -> 3089 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2985 -> 3170 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3045 -> 3114 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3013 -> 3072 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2977 -> 3135 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3019 -> 3102 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2976 -> 3108 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3003 -> 3086 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2964 -> 3118 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2964 -> 3092 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2991 -> 3091 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2970 -> 3099 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3005 -> 3091 MiB (floor 3072 MiB)
+strata serve: prompt 199 tokens = 0 reused + 199 read in 7675 ms (25.9 tok/s), 128 generated in 5251 ms (24.4 tok/s), drafts accepted 69 of 88
+strata-poly: host RAM recovered after engine trim: 2994 -> 3075 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2996 -> 3247 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3062 -> 3157 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3021 -> 3096 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3000 -> 3200 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3048 -> 3126 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3032 -> 3086 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3008 -> 3144 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3065 -> 3072 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3005 -> 3096 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3012 -> 3157 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3022 -> 3104 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2990 -> 3155 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3071 -> 3072 MiB (floor 3072 MiB)
+strata serve: prompt 199 tokens = 0 reused + 199 read in 7181 ms (27.7 tok/s), 128 generated in 4958 ms (25.8 tok/s), drafts accepted 63 of 78
+strata-poly: host RAM recovered after engine trim: 3017 -> 3237 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3015 -> 3100 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3032 -> 3081 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3005 -> 3177 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3018 -> 3096 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3030 -> 3075 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3009 -> 3166 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3017 -> 3091 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3022 -> 3162 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3014 -> 3095 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3013 -> 3152 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 3064 -> 3072 MiB (floor 3072 MiB)
+strata-poly: host RAM recovered after engine trim: 2990 -> 3089 MiB (floor 3072 MiB)
+strata serve: prompt 199 tokens = 0 reused + 199 read in 6768 ms (29.4 tok/s), 128 generated in 4743 ms (27.0 tok/s), drafts accepted 65 of 76
+[strata] 2026-12-22 23:23:39 engine started: C:\AI\PolyStrata\terminal\engine-poly\strata-poly.exe --serve --model F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf --max-context 8192 --expert-profile C:\AI\PolyStrata-data\packs\qwen36-qwen3.6-35b-a3b-ud-q2_k_xl\expert-profile.txt --tail-skip 0
+strata-poly: STRATA_POLY_TRIM_STACK: cuobjdump absent at build time; keeping GPU stack limit 1024 B/thread
+strata-poly: STRATA_POLY_WIDE_MMA=1: unsupported GPU (< SM80); falling back to stock native_mmvq
+strata-poly: STRATA_GDN_MMA: unchanged (unsupported shape, architecture or shared memory)
+strata-poly: post-cache VRAM audit: +80 MiB (graphs=48 MiB, draft=32 MiB) -> effective reserve 464 MiB
+strata-poly: STRATA_POLY_TRIM_STACK: PCIe H2D probe 9.2 GB/s -> expert swaps 12 (base 64)
+strata-poly: no pinned copy of the experts outside VRAM: no memory for it
+strata-poly: loaded in 4.7 s; 898 of 10496 routed experts in VRAM (0.9 GiB), 8 CPU threads
+strata-poly: ready for requests (context 8192); an engine that waits for one uses no CPU
+strata-poly: host RAM pressure (avail=2818 MiB < soft_floor=3072 MiB): released 510 MiB of engine host buffers
+strata serve: prompt 128 tokens = 0 reused + 128 read in 5712 ms (22.4 tok/s), 21 generated in 1299 ms (16.2 tok/s), drafts accepted 6 of 23
+strata-poly: host RAM pressure (avail=3087 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata serve: prompt 132 tokens = 0 reused + 132 read in 4068 ms (32.4 tok/s), 28 generated in 1121 ms (25.0 tok/s), drafts accepted 8 of 15
+strata-poly: host RAM pressure (avail=3161 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata serve: prompt 130 tokens = 0 reused + 130 read in 4148 ms (31.3 tok/s), 18 generated in 693 ms (26.0 tok/s), drafts accepted 6 of 10
+strata-poly: host RAM pressure (avail=3254 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4101 ms (31.2 tok/s), 22 generated in 875 ms (25.1 tok/s), drafts accepted 10 of 16
+strata serve: prompt 129 tokens = 0 reused + 129 read in 4067 ms (31.7 tok/s), 27 generated in 1099 ms (24.6 tok/s), drafts accepted 9 of 18
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4101 ms (31.2 tok/s), 21 generated in 835 ms (25.1 tok/s), drafts accepted 6 of 11
+strata serve: prompt 132 tokens = 0 reused + 132 read in 4154 ms (31.8 tok/s), 23 generated in 854 ms (26.9 tok/s), drafts accepted 9 of 15
+strata serve: prompt 126 tokens = 0 reused + 126 read in 4088 ms (30.8 tok/s), 21 generated in 882 ms (23.8 tok/s), drafts accepted 6 of 15
+strata serve: prompt 133 tokens = 0 reused + 133 read in 4143 ms (32.1 tok/s), 35 generated in 1232 ms (28.4 tok/s), drafts accepted 14 of 19
+strata serve: prompt 131 tokens = 0 reused + 131 read in 4154 ms (31.5 tok/s), 35 generated in 1518 ms (23.1 tok/s), drafts accepted 9 of 22
+strata serve: prompt 126 tokens = 0 reused + 126 read in 4119 ms (30.6 tok/s), 20 generated in 824 ms (24.3 tok/s), drafts accepted 5 of 13
+strata serve: prompt 130 tokens = 0 reused + 130 read in 4125 ms (31.5 tok/s), 23 generated in 949 ms (24.2 tok/s), drafts accepted 6 of 13
+strata-poly: host RAM pressure (avail=3038 MiB < soft_floor=3072 MiB): released 289 MiB of engine host buffers
+strata serve: prompt 129 tokens = 0 reused + 129 read in 3992 ms (32.3 tok/s), 21 generated in 851 ms (24.7 tok/s), drafts accepted 6 of 12
+strata-poly: host RAM pressure (avail=2987 MiB < soft_floor=3072 MiB): released 341 MiB of engine host buffers
+strata serve: prompt 127 tokens = 0 reused + 127 read in 4081 ms (31.1 tok/s), 21 generated in 631 ms (33.3 tok/s), drafts accepted 11 of 13
+strata-poly: host RAM pressure (avail=2981 MiB < soft_floor=3072 MiB): released 346 MiB of engine host buffers
+strata serve: prompt 135 tokens = 0 reused + 135 read in 4838 ms (27.9 tok/s), 25 generated in 1000 ms (25.0 tok/s), drafts accepted 9 of 16
+strata-poly: host RAM pressure (avail=3218 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata serve: prompt 127 tokens = 0 reused + 127 read in 4073 ms (31.2 tok/s), 15 generated in 645 ms (23.2 tok/s), drafts accepted 5 of 11
+strata serve: prompt 126 tokens = 0 reused + 126 read in 4057 ms (31.1 tok/s), 17 generated in 670 ms (25.4 tok/s), drafts accepted 6 of 11
+strata serve: prompt 127 tokens = 0 reused + 127 read in 4095 ms (31.0 tok/s), 22 generated in 760 ms (28.9 tok/s), drafts accepted 9 of 12
+strata serve: prompt 129 tokens = 0 reused + 129 read in 4122 ms (31.3 tok/s), 20 generated in 740 ms (27.0 tok/s), drafts accepted 6 of 9
+strata serve: prompt 130 tokens = 0 reused + 130 read in 4149 ms (31.3 tok/s), 21 generated in 756 ms (27.8 tok/s), drafts accepted 8 of 11
+strata-poly: host RAM pressure (avail=3055 MiB < soft_floor=3072 MiB): released 272 MiB of engine host buffers
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4142 ms (30.9 tok/s), 27 generated in 1228 ms (22.0 tok/s), drafts accepted 7 of 17
+strata-poly: host RAM pressure (avail=2770 MiB < soft_floor=3072 MiB): released 558 MiB of engine host buffers
+strata serve: prompt 131 tokens = 0 reused + 131 read in 4211 ms (31.1 tok/s), 21 generated in 909 ms (23.1 tok/s), drafts accepted 6 of 13
+strata-poly: host RAM pressure (avail=2748 MiB < soft_floor=3072 MiB): released 579 MiB of engine host buffers
+strata serve: prompt 129 tokens = 0 reused + 129 read in 4163 ms (31.0 tok/s), 25 generated in 974 ms (25.7 tok/s), drafts accepted 9 of 12
+strata-poly: host RAM pressure (avail=3047 MiB < soft_floor=3072 MiB): released 280 MiB of engine host buffers
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4170 ms (30.7 tok/s), 28 generated in 941 ms (29.7 tok/s), drafts accepted 14 of 17
+strata serve: prompt 132 tokens = 0 reused + 132 read in 4194 ms (31.5 tok/s), 28 generated in 1179 ms (23.8 tok/s), drafts accepted 9 of 20
+strata serve: prompt 138 tokens = 0 reused + 138 read in 5983 ms (23.1 tok/s), 19 generated in 670 ms (28.4 tok/s), drafts accepted 8 of 11
+strata serve: prompt 135 tokens = 0 reused + 135 read in 4165 ms (32.4 tok/s), 19 generated in 677 ms (28.0 tok/s), drafts accepted 8 of 12
+strata serve: prompt 134 tokens = 0 reused + 134 read in 4064 ms (33.0 tok/s), 15 generated in 637 ms (23.5 tok/s), drafts accepted 4 of 11
+strata serve: prompt 130 tokens = 0 reused + 130 read in 4154 ms (31.3 tok/s), 20 generated in 721 ms (27.8 tok/s), drafts accepted 7 of 11
+strata serve: prompt 134 tokens = 0 reused + 134 read in 4158 ms (32.2 tok/s), 17 generated in 671 ms (25.3 tok/s), drafts accepted 5 of 10

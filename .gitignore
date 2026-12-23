@@ -6,6 +6,6 @@ __pycache__/
 .venv-lama/
 dist/
 build/
-reports/
+reports/**/*.tmp
 *.egg-info/
 Manga-test-dep/

@@ -1,0 +1,18 @@
+[strata] 2026-12-22 23:13:15 engine started: C:\AI\PolyStrata\terminal\engine-poly\strata-poly.exe --serve --model F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf --max-context 8192 --expert-profile C:\AI\PolyStrata-data\packs\qwen36-qwen3.6-35b-a3b-ud-q2_k_xl\expert-profile.txt --tail-skip 0 --no-draft
+strata-poly: STRATA_POLY_TRIM_STACK: cuobjdump absent at build time; keeping GPU stack limit 1024 B/thread
+strata-poly: STRATA_POLY_WIDE_MMA=1: unsupported GPU (< SM80); falling back to stock native_mmvq
+strata-poly: STRATA_GDN_MMA: unchanged (unsupported shape, architecture or shared memory)
+strata-poly: post-cache VRAM audit: +48 MiB (graphs=48 MiB) -> effective reserve 432 MiB
+strata-poly: STRATA_POLY_TRIM_STACK: PCIe H2D probe 12.4 GB/s -> expert swaps 16 (base 64)
+strata-poly: 10.9 GiB of RAM available for a 9.0 GiB pinned copy of the experts outside VRAM: prompts are staged from the mapped files
+strata-poly: loaded in 2.5 s; 978 of 10240 routed experts in VRAM (0.9 GiB), 8 CPU threads
+strata-poly: ready for requests (context 8192); an engine that waits for one uses no CPU
+strata-poly: host RAM pressure (avail=2161 MiB < soft_floor=3072 MiB): released 1167 MiB of engine host buffers
+strata serve: prompt 128 tokens = 0 reused + 128 read in 4773 ms (26.8 tok/s), 32 generated in 1510 ms (21.2 tok/s), drafts accepted 4 of 8
+strata-poly: host RAM pressure (avail=2869 MiB < soft_floor=3072 MiB): released 459 MiB of engine host buffers
+strata serve: prompt 199 tokens = 0 reused + 199 read in 7425 ms (26.8 tok/s), 128 generated in 5012 ms (25.5 tok/s), drafts accepted 3 of 5
+strata-poly: host RAM pressure (avail=2841 MiB < soft_floor=3072 MiB): released 487 MiB of engine host buffers
+strata-poly: host RAM pressure (avail=3103 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata-poly: host RAM pressure (avail=3132 MiB < soft_floor=3072 MiB): released 256 MiB of engine host buffers
+strata serve: prompt 199 tokens = 0 reused + 199 read in 6528 ms (30.5 tok/s), 128 generated in 5373 ms (23.8 tok/s), drafts accepted 1 of 6
+strata serve: prompt 199 tokens = 0 reused + 199 read in 6252 ms (31.8 tok/s), 128 generated in 4903 ms (26.1 tok/s), drafts accepted 0 of 1

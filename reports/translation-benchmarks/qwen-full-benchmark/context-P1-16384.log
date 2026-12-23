@@ -1,0 +1,25 @@
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+ready: http://127.0.0.1:18080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 16384 tokens)
+       Monitor: http://127.0.0.1:18080/ in a browser; close this window to stop the model
+[strata] reading the prompt: 242 of 9,953 tokens, 8 s so far
+[strata] reading the prompt: 485 of 9,953 tokens, 17 s so far
+[strata] reading the prompt: 728 of 9,953 tokens, 26 s so far
+[strata] reading the prompt: 728 of 9,953 tokens, 36 s so far
+[strata] reading the prompt: 1,213 of 9,953 tokens, 45 s so far
+[strata] reading the prompt: 1,456 of 9,953 tokens, 54 s so far
+[strata] reading the prompt: 1,699 of 9,953 tokens, 63 s so far
+[strata] reading the prompt: 1,699 of 9,953 tokens, 73 s so far
+[strata] reading the prompt: 2,184 of 9,953 tokens, 82 s so far
+[strata] reading the prompt: 2,427 of 9,953 tokens, 91 s so far
+[strata] reading the prompt: 2,670 of 9,953 tokens, 100 s so far
+[strata] reading the prompt: 2,670 of 9,953 tokens, 110 s so far
+[strata] reading the prompt: 3,155 of 9,953 tokens, 120 s so far
+[strata] reading the prompt: 3,398 of 9,953 tokens, 129 s so far
+[strata] reading the prompt: 3,640 of 9,953 tokens, 139 s so far
+[strata] reading the prompt: 3,640 of 9,953 tokens, 149 s so far
+[strata] reading the prompt: 3,883 of 9,953 tokens, 150 s so far
+[strata] reading the prompt: 4,126 of 9,953 tokens, 160 s so far
+[strata] reading the prompt: 4,369 of 9,953 tokens, 169 s so far
+[strata] reading the prompt: 4,611 of 9,953 tokens, 179 s so far
+[strata] reading the prompt: 4,611 of 9,953 tokens, 189 s so far

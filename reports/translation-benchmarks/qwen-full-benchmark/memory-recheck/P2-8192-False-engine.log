@@ -1,0 +1,12 @@
+[strata] 2026-12-23 00:07:08 engine started: C:\AI\PolyStrata\terminal\engine-poly\strata-poly.exe --serve --model F:\MyFiles\AiModels\Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf --max-context 8192 --expert-profile C:\AI\PolyStrata-data\packs\qwen36-qwen3.6-35b-a3b-ud-q2_k_xl\expert-profile.txt --tail-skip 0
+strata-poly: STRATA_POLY_TRIM_STACK: cuobjdump absent at build time; keeping GPU stack limit 1024 B/thread
+strata-poly: STRATA_POLY_WIDE_MMA=1: unsupported GPU (< SM80); falling back to stock native_mmvq
+strata-poly: STRATA_GDN_MMA: unchanged (unsupported shape, architecture or shared memory)
+strata-poly: post-cache VRAM audit: +80 MiB (graphs=48 MiB, draft=32 MiB) -> effective reserve 464 MiB
+strata-poly: STRATA_POLY_TRIM_STACK: PCIe H2D probe 12.5 GB/s -> expert swaps 16 (base 64)
+strata-poly: no pinned copy of the experts outside VRAM: no memory for it
+strata-poly: loaded in 4.6 s; 899 of 10496 routed experts in VRAM (0.9 GiB), 8 CPU threads
+strata-poly: ready for requests (context 8192); an engine that waits for one uses no CPU
+strata-poly: host RAM pressure (avail=2336 MiB < soft_floor=3072 MiB): released 992 MiB of engine host buffers
+strata-poly: host RAM pressure (avail=2555 MiB < soft_floor=3072 MiB): released 773 MiB of engine host buffers
+strata serve: prompt 198 tokens = 0 reused + 198 read in 7483 ms (26.5 tok/s), 128 generated in 5167 ms (24.8 tok/s), drafts accepted 59 of 85
